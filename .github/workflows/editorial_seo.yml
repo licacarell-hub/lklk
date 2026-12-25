@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "raw_articles.json"
+  schedule:
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
