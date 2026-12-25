@@ -9,9 +9,14 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-# Ganti BLOG_ID dengan ID blog Liputan Kabar Kota di URL dashboard Blogger
-BLOG_ID = "ISI_BLOG_ID_LIPUTANKABARKOTA"
-CHROME_PROFILE_DIR = r"F:\PERS\MEDIA PERS\Liputan Kabar Kota\post\porgh\auto-berita-blogger\chrome_bot_profile_lkk"
+BLOG_ID = "727239341501858476"
+
+BASE_DIR = r"F:\PERS\MEDIA PERS\Liputan Kabar Kota\post\porgh\auto-berita-blogger"
+CHROME_PROFILES = [
+    os.path.join(BASE_DIR, "chrome_profile"),
+    os.path.join(BASE_DIR, "chrome_profile_2"),
+]
+
 QUEUE_FILE = "queue.json"
 POSTED_LOG = "posted_ids.json"
 
@@ -45,15 +50,42 @@ def safe_quit_driver(driver):
         pass
 
 
-def create_driver():
-    clean_profile_locks(CHROME_PROFILE_DIR)
+def create_driver(profile_dir: str):
+    clean_profile_locks(profile_dir)
     opts = Options()
-    opts.add_argument(f"--user-data-dir={CHROME_PROFILE_DIR}")
+    opts.add_argument(f"--user-data-dir={profile_dir}")
     opts.add_argument("--disable-gpu")
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
     opts.add_argument("--window-size=1366,900")
     return webdriver.Chrome(options=opts)
+
+
+def is_limit_or_auth_error(driver) -> bool:
+    """Deteksi apakah akun terkena limit posting Blogger atau minta login ulang."""
+    try:
+        url = (driver.current_url or "").lower()
+        if "accounts.google.com" in url or "servicelogin" in url:
+            return True
+        page_text = driver.execute_script(
+            "return document.body ? document.body.innerText.toLowerCase() : '';"
+        )
+        keywords = [
+            "reached the maximum",
+            "limit",
+            "batas",
+            "too many",
+            "terlalu banyak",
+            "quota",
+            "kuota",
+            "try again later",
+            "coba lagi nanti",
+            "cannot publish",
+            "tidak dapat mempublikasikan",
+        ]
+        return any(k in page_text for k in keywords)
+    except Exception:
+        return False
 
 
 def build_post_html(item: dict) -> str:
@@ -87,18 +119,30 @@ def build_post_html(item: dict) -> str:
     return "\n".join(parts)
 
 
-def post_to_blogger(driver, item: dict) -> bool:
+def post_to_blogger(driver, item: dict) -> str:
+    """
+    Return:
+      "OK"    -> berhasil publish
+      "LIMIT" -> akun kena limit / sesi habis (harus ganti profil ke akun berikutnya)
+      "FAIL"  -> gagal biasa
+    """
     wait = WebDriverWait(driver, 25)
     driver.get(f"https://www.blogger.com/blog/posts/{BLOG_ID}")
     time.sleep(3)
 
-    new_btn = wait.until(
-        EC.element_to_be_clickable(
-            (By.XPATH, "//span[contains(.,'Postingan baru') or contains(.,'New post')]/ancestor::*[@role='button' or self::button]")
+    if is_limit_or_auth_error(driver):
+        return "LIMIT"
+
+    try:
+        new_btn = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//span[contains(.,'Postingan baru') or contains(.,'New post')]/ancestor::*[@role='button' or self::button]")
+            )
         )
-    )
-    new_btn.click()
-    time.sleep(4)
+        new_btn.click()
+        time.sleep(4)
+    except Exception:
+        return "LIMIT"
 
     title_input = wait.until(
         EC.presence_of_element_located((By.CSS_SELECTOR, "input[aria-label='Judul'], input[aria-label='Title']"))
@@ -137,7 +181,7 @@ def post_to_blogger(driver, item: dict) -> bool:
     )
     if not injected:
         print("  [WARN] CodeMirror tidak ditemukan. Pastikan editor Blogger disetel ke Tampilan HTML.")
-        return False
+        return "FAIL"
     time.sleep(1.5)
 
     labels = item.get("labels", [])
@@ -166,7 +210,11 @@ def post_to_blogger(driver, item: dict) -> bool:
     )
     confirm_btn.click()
     time.sleep(4)
-    return True
+
+    if is_limit_or_auth_error(driver):
+        return "LIMIT"
+
+    return "OK"
 
 
 def main():
@@ -192,21 +240,40 @@ def main():
     if not pending:
         return
 
-    driver = None
-    try:
-        driver = create_driver()
-        for item in pending:
-            print(f"[UPLOAD] {item['seo_title']}")
-            if post_to_blogger(driver, item):
-                posted_ids.add(item["id"])
-                with open(POSTED_LOG, "w", encoding="utf-8") as f:
-                    json.dump(list(posted_ids), f, indent=2)
-                print("  [OK] Berhasil dipublikasikan.")
-            else:
-                print("  [SKIP] Gagal upload.")
-    finally:
-        safe_quit_driver(driver)
-        clean_profile_locks(CHROME_PROFILE_DIR)
+    idx = 0
+    for profile_dir in CHROME_PROFILES:
+        if idx >= len(pending):
+            break
+
+        profile_name = os.path.basename(profile_dir)
+        print(f"\n[AKUN] Membuka profil: {profile_name} ({profile_dir})")
+        driver = None
+        try:
+            driver = create_driver(profile_dir)
+            while idx < len(pending):
+                item = pending[idx]
+                print(f"[UPLOAD via {profile_name}] {item['seo_title']}")
+                status = post_to_blogger(driver, item)
+
+                if status == "OK":
+                    posted_ids.add(item["id"])
+                    with open(POSTED_LOG, "w", encoding="utf-8") as f:
+                        json.dump(list(posted_ids), f, indent=2)
+                    print("  [OK] Berhasil dipublikasikan.")
+                    idx += 1
+                elif status == "LIMIT":
+                    print(f"  [LIMIT/LOGIN] {profile_name} kena limit atau butuh login. Ganti ke akun berikutnya...")
+                    break
+                else:
+                    print("  [SKIP] Gagal upload item ini, lanjut item berikutnya.")
+                    idx += 1
+        except Exception as e:
+            print(f"  [ERR] {profile_name} bermasalah: {e}. Ganti ke akun berikutnya...")
+        finally:
+            safe_quit_driver(driver)
+            clean_profile_locks(profile_dir)
+
+    print(f"\n[SELESAI] Sisa belum ter-upload: {max(0, len(pending) - idx)}")
 
 
 if __name__ == "__main__":
