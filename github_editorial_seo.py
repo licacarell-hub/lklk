@@ -7,6 +7,8 @@ from datetime import datetime, timedelta
 RAW_FILE = "raw_articles.json"
 QUEUE_FILE = "queue.json"
 MAX_AGE_DAYS = 10
+BATCH_LIMIT = int(os.getenv("BATCH_LIMIT", "8"))
+
 OLLAMA_URL = (os.getenv("OLLAMA_URL") or "http://127.0.0.1:11434/api/generate").strip()
 OLLAMA_MODEL = (os.getenv("OLLAMA_MODEL") or "llama3.2:3b").strip()
 
@@ -16,14 +18,17 @@ def call_ollama(prompt: str) -> str:
         "model": OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
-        "options": {"temperature": 0.2},
+        "options": {
+            "temperature": 0.2,
+            "num_ctx": 4096,
+        },
     }).encode("utf-8")
     req = urllib.request.Request(
         OLLAMA_URL,
         data=payload,
         headers={"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=180) as resp:
+    with urllib.request.urlopen(req, timeout=240) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data.get("response", "").strip()
 
@@ -89,8 +94,13 @@ def extract_json_block(text: str) -> dict | None:
         return None
 
 
+def save_queue(queue: list):
+    with open(QUEUE_FILE, "w", encoding="utf-8") as f:
+        json.dump(queue, f, ensure_ascii=False, indent=2)
+
+
 def main():
-    print(f"[INFO] Ollama endpoint: {OLLAMA_URL} | Model: {OLLAMA_MODEL}")
+    print(f"[INFO] Ollama: {OLLAMA_URL} | Model: {OLLAMA_MODEL} | Batch limit: {BATCH_LIMIT}")
     if not os.path.exists(RAW_FILE):
         print("raw_articles.json belum ada.")
         return
@@ -110,28 +120,33 @@ def main():
             except json.JSONDecodeError:
                 queue = []
 
-    new_edited = 0
+    pending = []
     for art in raw_articles:
         if art.get("id") in processed_ids:
             continue
         if len(art.get("raw_content", "")) < 450:
             continue
-
         pub_str = art.get("published_at")
         if pub_str:
             try:
                 if datetime.fromisoformat(pub_str[:19]) < cutoff_dt:
-                    print(f"[SKIP-LAMA] >{MAX_AGE_DAYS} hari: {art['raw_title']}")
                     continue
             except ValueError:
                 pass
+        pending.append(art)
 
+    print(f"[INFO] Total antrean belum diedit: {len(pending)} | Diproses siklus ini: {min(len(pending), BATCH_LIMIT)}")
+    if not pending:
+        return
+
+    new_edited = 0
+    for art in pending[:BATCH_LIMIT]:
         try:
             prompt = build_editorial_prompt(art)
             raw_resp = call_ollama(prompt)
             edited = extract_json_block(raw_resp)
             if not edited or not edited.get("article_html"):
-                print(f"[SKIP] Output JSON tidak valid untuk: {art['raw_title']}")
+                print(f"[SKIP] Output JSON tidak valid: {art['raw_title']}")
                 continue
 
             schema = build_newsarticle_schema(edited, art)
@@ -155,15 +170,13 @@ def main():
             }
             queue.append(item)
             processed_ids.add(art["id"])
+            save_queue(queue)
             new_edited += 1
-            print(f"[OK-KEJ-SEO] {item['seo_title']}")
+            print(f"[OK {new_edited}/{min(len(pending), BATCH_LIMIT)}] {item['seo_title']}")
         except Exception as e:
             print(f"[ERR] {art.get('raw_title')}: {e}")
 
-    with open(QUEUE_FILE, "w", encoding="utf-8") as f:
-        json.dump(queue, f, ensure_ascii=False, indent=2)
-
-    print(f"\n[SELESAI] Artikel ter-edit KEJ+SEO baru: {new_edited} | Total queue: {len(queue)}")
+    print(f"\n[SELESAI] Baru diedit siklus ini: {new_edited} | Total queue.json: {len(queue)} | Sisa antrean: {max(0, len(pending) - BATCH_LIMIT)}")
 
 
 if __name__ == "__main__":
