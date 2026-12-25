@@ -189,5 +189,162 @@
     "published_at": "2026-12-19T15:15:14",
     "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Kartini Night #5 Buka Peluang UMKM Jepara Naik Kelas\", \"description\": \"Kartini Night #5 di Jepara membuka peluang UMKM naik kelas dengan promosi potensi lokal dan dukungan masyarakat.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/55282424-f1a0-48c3-a9b2-286783fd81e0.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/866204f6-957c-48ae-adb2-b5dd830f29cb-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/370d0278-ca2b-49d5-8fe4-6f0c13e0cac0-1024x576.jpeg\"], \"datePublished\": \"2026-12-19T15:15:14\", \"dateModified\": \"2026-12-25T20:17:33.702533\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
     "processed_at": "2026-12-25T20:17:33.702574"
+  },
+  {
+    "id": "2312039c7085",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/jepara-siapkan-langkah-menuju-swasti-saba-wistara-2027-pengurus-kabupaten-kota-sehat-dilantik/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/33974681-eb1f-4238-9992-e11425d89e6b.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/b510ef8e-7f41-45a8-85fb-0f537f9878b0-1024x682.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/d1d04f09-198c-4dd9-826f-09484f93cc17-1024x682.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/389007ac-78fd-424f-b6bd-f1865c85a2f3-1024x682.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/40068644-3b29-4b85-afae-9b633867abe5-1024x682.jpeg"
+    ],
+    "seo_title": "Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik",
+    "meta_description": "Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.",
+    "focus_keywords": [
+      "Jepara",
+      "Swasti Saba Wistara",
+      "Kabupaten Kota Sehat"
+    ],
+    "labels": [
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "image_caption": "Pelantikan Pengurus Forum Kabupaten Jepara Sehat (FKJS) Periode 2026-2030",
+    "image_alt": "Pelantikan Pengurus FKJS",
+    "article_html": "<p>Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.</p><p>Menurut Bupati Jepara H. Witiarso Utomo, membangun Kabupaten Jepara Sehat merupakan tanggung jawab bersama. Pembangunan yang dilaksanakan harus memberi dampak pada kualitas kehidupan masyarakat.</p><p>Keberadaan pengurus diharapkan mengoptimalkan sinergi antara pemerintah daerah, dunia usaha, lembaga masyarakat, dan berbagai pemangku kepentingan dalam mendukung penyelenggaraan Kabupaten Kota Sehat.</p><p>Menurut Ketua FKJ Periode 2026-2030, Dwi Susilowati, Kabupaten Jepara pernah mendapatkan penghargaan Swasti Saba Padapa pada 2009, meningkat menjadi Swasti Saba Wiwerda pada 2011, 2013, dan 2015.</p><p>“Kami berharap seluruh pihak dapat bergerak bersama, karena keberhasilan Kabupaten Jepara menuju Swasti Saba Wistara 2027 merupakan tanggung jawab dan hasil kerja bersama,”terangnya.</p>",
+    "published_at": "2026-12-21T08:40:29",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik\", \"description\": \"Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/33974681-eb1f-4238-9992-e11425d89e6b.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/b510ef8e-7f41-45a8-85fb-0f537f9878b0-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/d1d04f09-198c-4dd9-826f-09484f93cc17-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/389007ac-78fd-424f-b6bd-f1865c85a2f3-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/40068644-3b29-4b85-afae-9b633867abe5-1024x682.jpeg\"], \"datePublished\": \"2026-12-21T08:40:29\", \"dateModified\": \"2026-12-25T23:25:19.750309\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-25T23:25:19.750368"
+  },
+  {
+    "id": "98941066be34",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/peringatan-hari-ibu-ke-98-di-jepara-seluruh-petugas-perempuan-serukan-ruang-aman-dan-setara/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a7fb329-678e-4285-a628-7a43aa5a0e77.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/28ea21c4-dde2-4d1d-9112-c86140137973-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/ba83bc21-2e49-46ae-966d-0d5c35d8d91c-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/829e1b12-1390-447a-afc9-756434daf43d-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/012cb897-2aa1-4d96-8d3c-3f2eee73983e-1024x576.jpeg"
+    ],
+    "seo_title": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan Serukan Ruang Aman dan Setara",
+    "meta_description": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh petugas perempuan menjadi perempuan yang berdaya dan berkontribusi pada pembangunan Jepara.",
+    "focus_keywords": [
+      "Hari Ibu",
+      "Perempuan Berdaya",
+      "Pembangunan Jepara"
+    ],
+    "labels": [
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "image_caption": "Upacara peringatan Hari Ibu ke-98 di Jepara",
+    "image_alt": "Upacara peringatan Hari Ibu ke-98 di Jepara",
+    "article_html": "<p>Upacara peringatan Hari Ibu ke-98 di Jepara berlangsung di Halaman Kantor Sekretariat Daerah (Setda) Jepara. Seluruh petugas upacara merupakan perempuan.</p><p>Ketua Tim Penggerak Pemberdayaan dan Kesejahteraan Keluarga (TP PKK) Kabupaten Jepara, Ny. Laila Saidah Witiarso Utomo, bertindak selaku Inspektur Upacara. Ia mengingatkan bahwa peringatan Hari Ibu ke-98 berakar dari Kongres Perempuan Indonesia pertama pada 22 Desember 1928.</p><p>“Semangat perjuangan tersebut terus kita warisi sebagai penghargaan atas kontribusi perempuan dalam perjalanan Indonesia,” ujarnya. Ia menjelaskan bahwa tahun ini Hari Ibu mengusung tema “Perempuan Berdaya, Indonesia Berjaya; Menyongsong Indonesia Emas 2045”.</p><p>Di Kabupaten Jepara sendiri, kiprah perempuan terlihat luas di berbagai sektor. Perempuan berperan sebagai pendidik dalam keluarga, penggerak KKM, pelaku industri kerajinan, pelestari budaya, tenaga profesional, hingga menjadi pemimpin di berbagai bidang. Potensi dan kontribusi tersebut, lanjut Ny. Laila, harus terus mendapat ruang dan dukungan.</p><p>Menurutnya, upaya pemberdayaan harus berjalan seiring dengan perlindungan. Berbagai persoalan seperti kekerasan, diskriminasi, dan hambatan lain yang masih dihadapi perempuan serta anak dinilai harus menjadi perhatian bersama. “Kita perlu memastikan lingkungan keluarga, tempat kerja, pendidikan, dan masyarakat menjadi tempat yang aman, adil, serta memberikan kesempatan untuk berkembang,” tegasnya.</p><p>Menutup amanatnya, Ny. Laila menyampaikan apresiasi kepada berbagai organisasi perempuan, organisasi kemasyarakatan, dan komunitas yang selama ini hadir menjadi mitra pemberdayaan. Ia pun mengajak seluruh elemen untuk terus memperkuat kerja sama agar perempuan Jepara makin berdaya.</p>",
+    "published_at": "2026-12-22T04:22:56",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan Serukan Ruang Aman dan Setara\", \"description\": \"Peringatan Hari Ibu ke-98 di Jepara: Seluruh petugas perempuan menjadi perempuan yang berdaya dan berkontribusi pada pembangunan Jepara.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/0a7fb329-678e-4285-a628-7a43aa5a0e77.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/28ea21c4-dde2-4d1d-9112-c86140137973-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/ba83bc21-2e49-46ae-966d-0d5c35d8d91c-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/829e1b12-1390-447a-afc9-756434daf43d-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/012cb897-2aa1-4d96-8d3c-3f2eee73983e-1024x576.jpeg\"], \"datePublished\": \"2026-12-22T04:22:56\", \"dateModified\": \"2026-12-25T23:27:51.429602\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-25T23:27:51.429646"
+  },
+  {
+    "id": "c64f613691fb",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/satpol-pp-dan-damkar-jepara-ajak-masyarakat-hidup-sehat-lewat-senam-bersama/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/3ac4fcae-404c-4ea9-82ba-dd6ac7264026.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a719864-beb4-4e8b-8be1-99bb83d59b8e-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/788a003e-9f14-4f48-bf7b-99fd980dad56-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/55508f22-aac6-494b-b172-6bde5968ddc3-1024x576.jpeg"
+    ],
+    "seo_title": "Satpol PP dan Damkar Jepara Ajak Masyarakat Hidup Sehat Lewat Senam Bersama",
+    "meta_description": "Kegiatan senam bersama di Jepara ajak masyarakat hidup sehat dengan olahraga gratis, melalui agenda rutin olahraga Pemkab Jepara.",
+    "focus_keywords": [
+      "senam bersama",
+      "Jepara",
+      "Pemerintahan",
+      "kesehatan"
+    ],
+    "labels": [
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "image_caption": "Ratusan warga mengikuti kegiatan senam bersama di halaman parkir Kolam Renang GBK Jepara",
+    "image_alt": "Senam bersama di Jepara, ajak masyarakat hidup sehat dengan olahraga gratis",
+    "article_html": "<p>Di Jepara, kegiatan senam bersama ajak masyarakat hidup sehat dengan olahraga gratis, melalui agenda rutin olahraga Pemkab Jepara. Ratusan warga mengikuti kegiatan ini di halaman parkir Kolam Renang GBK Jepara, Minggu (20/12/2026).</p><p>Senam bersama tersebut merupakan bagian dari agenda rutin olahraga setiap Minggu pagi yang dilaksanakan secara bergiliran oleh Organisasi Perangkat Daerah (OPD) di lingkungan Pemerintah Kabupaten Jepara. Mengusung slogan “Awak Sehat, Ayo Mangkat”, kegiatan ini mengajak masyarakat untuk membiasakan pola hidup sehat melalui olahraga bersama.</p><p>Antusiasme peserta terlihat sejak pagi. Suasana semakin meriah dengan kehadiran dua instruktur senam, Lina Ling dan Kiss Deva, yang memandu peserta dengan gerakan energik dan mudah diikuti.</p><p>Kepala Satpol PP dan Damkar Kabupaten Jepara, Samiadji, mengatakan kegiatan ini bertujuan mengajak masyarakat lebih aktif berolahraga sekaligus menjaga kebugaran tubuh, terutama bagi Aparatur Sipil Negara (ASN) di lingkungan Pemkab Jepara.</p><p>“Melalui kegiatan ini, kami ingin mengajak masyarakat untuk gemar berolahraga dan menjaga kesehatan, termasuk teman-teman ASN di Kabupaten Jepara,” ujarnya.</p><p>Samiadji berharap kegiatan senam bersama ke depan dapat semakin ramai dan menarik minat lebih banyak masyarakat. Ia juga mengusulkan agar pelaku usaha mikro, kecil, dan menengah (UMKM) lokal dilibatkan untuk meramaikan kegiatan sekaligus menyediakan kuliner bagi peserta setelah berolahraga.</p><p>Dengan demikian, kegiatan ini tidak hanya menjadi sarana menjaga kesehatan, tetapi juga dapat memberikan ruang promosi bagi produk dan kuliner UMKM Jepara.</p><p>Setelah senam selesai, acara dilanjutkan dengan pembagian berbagai doorprize menarik kepada peserta. Seluruh rangkaian kegiatan berlangsung meriah, tertib, dan lancar hingga selesai.</p>",
+    "published_at": "2026-12-20T01:20:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Satpol PP dan Damkar Jepara Ajak Masyarakat Hidup Sehat Lewat Senam Bersama\", \"description\": \"Kegiatan senam bersama di Jepara ajak masyarakat hidup sehat dengan olahraga gratis, melalui agenda rutin olahraga Pemkab Jepara.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/3ac4fcae-404c-4ea9-82ba-dd6ac7264026.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/0a719864-beb4-4e8b-8be1-99bb83d59b8e-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/788a003e-9f14-4f48-bf7b-99fd980dad56-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/55508f22-aac6-494b-b172-6bde5968ddc3-1024x576.jpeg\"], \"datePublished\": \"2026-12-20T01:20:00\", \"dateModified\": \"2026-12-25T23:32:24.146866\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-25T23:32:24.146920"
+  },
+  {
+    "id": "c2d08393b120",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/siaran-pers/detail/momen-hari-ibu-menkomdigi-apresiasi-perjuangan-perempuan-lintas-generasi-dalam-musyawarah-ibu-bangsa-2026",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2NkNWE5YWJlLWZhODgtNDJiNS1iZDY0LTVhNWZmNWQwYjhlOC5qcGc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE5LzY5MDkxOGUxLTAwZjktNDVmNi04MWE3LTEyN2VlNWYwODk4OS5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIzLzlmN2QxMjUyLWViNjItNDI1Mi1hNjE5LWI3OTEwOTI5YmY1Ni5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIxLzA3ZGE0NzAyLWJkNmQtNDhiNi1hYTcyLTNiZWY1ZWEwNzIwZi5qcGVn"
+    ],
+    "seo_title": "Momen Hari Ibu: Menkomdigi Apresiasi Perjuangan Perempuan Lintas Generasi",
+    "meta_description": "Menteri Komunikasi dan Digital Meutya Hafid menghadiri Musyawarah Ibu Bangsa 2026, mengapresiasi perjuangan perempuan Indonesia lintas generasi",
+    "focus_keywords": [
+      "perempuan Indonesia",
+      "perjuangan perempuan",
+      "Musyawarah Ibu Bangsa 2026",
+      "Menkomdigi Meutya Hafid"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Menteri Komunikasi dan Digital Meutya Hafid menghadiri Musyawarah Ibu Bangsa 2026",
+    "image_alt": "Menteri Komunikasi dan Digital Meutya Hafid menghadiri Musyawarah Ibu Bangsa 2026",
+    "article_html": "<p>Musyawarah Ibu Bangsa 2026 diselenggarakan di Gedung Nusantara V, Kompleks Parlemen, Jakarta, Selasa (22/12/2026). Menteri Komunikasi dan Digital Meutya Hafid menghadiri acara tersebut dan mengapresiasi perjuangan perempuan Indonesia lintas generasi.</p><p>Menkomdigi Meutya Hafid menyampaikan apresiasi dan penghormatan kepada seluruh perempuan pendahulu yang telah berjuang membuka jalan bagi kemajuan perempuan Indonesia. Perjuangan para tokoh perempuan sejak Kongres Perempuan Indonesia 1928 menjadi bagian penting dalam perjalanan sejarah bangsa dan fondasi bagi semakin luasnya kesempatan perempuan untuk mengambil peran dalam pembangunan.</p><p>Menkomdigi Meutya juga menyoroti pentingnya peran perempuan dalam menghadapi transformasi digital. Perempuan perlu memiliki kesempatan yang setara untuk mengakses teknologi, meningkatkan keterampilan digital, mengembangkan inovasi, serta mengambil peran dalam ekonomi digital.</p><p>Musyawarah Ibu Bangsa 2026 diselenggarakan sebagai bagian dari rangkaian menuju satu abad Kongres Perempuan Indonesia pada 2028. Sejumlah agenda turut dilaksanakan, antara lain penyampaian hasil riset kemajuan perempuan di 12 sektor, peluncuran modul Care Economy dan Care Leadership, serta peluncuran Gerakan 1.000 Care Leaders.</p>",
+    "published_at": "2026-12-22T13:30:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Momen Hari Ibu: Menkomdigi Apresiasi Perjuangan Perempuan Lintas Generasi\", \"description\": \"Menteri Komunikasi dan Digital Meutya Hafid menghadiri Musyawarah Ibu Bangsa 2026, mengapresiasi perjuangan perempuan Indonesia lintas generasi\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2NkNWE5YWJlLWZhODgtNDJiNS1iZDY0LTVhNWZmNWQwYjhlOC5qcGc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE5LzY5MDkxOGUxLTAwZjktNDVmNi04MWE3LTEyN2VlNWYwODk4OS5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIzLzlmN2QxMjUyLWViNjItNDI1Mi1hNjE5LWI3OTEwOTI5YmY1Ni5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIxLzA3ZGE0NzAyLWJkNmQtNDhiNi1hYTcyLTNiZWY1ZWEwNzIwZi5qcGVn\"], \"datePublished\": \"2026-12-22T13:30:00\", \"dateModified\": \"2026-12-25T23:34:51.657315\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-25T23:34:51.657361"
+  },
+  {
+    "id": "5a89c44a19da",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/siaran-pers/detail/lindungi-hak-pelanggan-komdigi-minta-operator-seluler-lebih-transparan-soal-sisa-kuota-internet",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzU1YzJhMTA2LTA2ZDItNDE0Yy1hNjBhLWUxMzc3ZTNlNmI5YS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzdlNjFkMDE5LWQ3NGUtNDFjNi1hOWQ3LWQ1MTRmYTY5ODJhNS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4LzBhY2Q1MjYwLTEyNTYtNGZkMy04ZWRhLWQ4OGQ1MzM5MWY3NC5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn",
+      "https://www.komdigi.go.id/no-image.png"
+    ],
+    "seo_title": "Komdigi Minta Operator Seluler Lebih Transparan Soal Sisa Kuota Internet",
+    "meta_description": "Komdigi meminta operator seluler meningkatkan transparansi dan memberikan pilihan layanan yang sesuai dengan kebutuhan pelanggan, termasuk dalam pengelolaan sisa kuota internet.",
+    "focus_keywords": [
+      "sisa kuota internet",
+      "operator seluler",
+      "transparansi",
+      "kebutuhan pelanggan"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Komdigi meminta operator seluler meningkatkan transparansi dan memberikan pilihan layanan yang sesuai dengan kebutuhan pelanggan.",
+    "image_alt": "Sumber: Kementerian Komunikasi dan Digital (Kemkomdigi) RI",
+    "article_html": "<p>Komdigi meminta operator seluler meningkatkan transparansi dan memberikan pilihan layanan yang sesuai dengan kebutuhan pelanggan, termasuk dalam pengelolaan sisa kuota internet.</p><p>Langkah ini merupakan bagian dari upaya Komdigi memperkuat pelindungan hak pelanggan sekaligus mendorong industri telekomunikasi yang sehat, kompetitif, dan berorientasi pada kebutuhan masyarakat.</p>",
+    "published_at": "2026-12-22T11:00:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Komdigi Minta Operator Seluler Lebih Transparan Soal Sisa Kuota Internet\", \"description\": \"Komdigi meminta operator seluler meningkatkan transparansi dan memberikan pilihan layanan yang sesuai dengan kebutuhan pelanggan, termasuk dalam pengelolaan sisa kuota internet.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzU1YzJhMTA2LTA2ZDItNDE0Yy1hNjBhLWUxMzc3ZTNlNmI5YS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzdlNjFkMDE5LWQ3NGUtNDFjNi1hOWQ3LWQ1MTRmYTY5ODJhNS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4LzBhY2Q1MjYwLTEyNTYtNGZkMy04ZWRhLWQ4OGQ1MzM5MWY3NC5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn\", \"https://www.komdigi.go.id/no-image.png\"], \"datePublished\": \"2026-12-22T11:00:00\", \"dateModified\": \"2026-12-25T23:36:19.621863\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-25T23:36:19.621915"
   }
 ]
