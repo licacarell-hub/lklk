@@ -20,7 +20,33 @@ def sync_queue_from_github():
     subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
 
 
+def clean_profile_locks(profile_dir: str):
+    """Hapus file lock sisa crash pada folder profil Chrome bot."""
+    for name in ("SingletonLock", "SingletonCookie", "SingletonSocket"):
+        lock_path = os.path.join(profile_dir, name)
+        if os.path.exists(lock_path):
+            try:
+                os.remove(lock_path)
+            except OSError:
+                pass
+
+
+def safe_quit_driver(driver):
+    """Tutup Chrome & ChromeDriver secara bersih tanpa crash."""
+    if driver is None:
+        return
+    try:
+        driver.close()
+    except Exception:
+        pass
+    try:
+        driver.quit()
+    except Exception:
+        pass
+
+
 def create_driver():
+    clean_profile_locks(CHROME_PROFILE_DIR)
     opts = Options()
     opts.add_argument(f"--user-data-dir={CHROME_PROFILE_DIR}")
     opts.add_argument("--disable-gpu")
@@ -166,8 +192,9 @@ def main():
     if not pending:
         return
 
-    driver = create_driver()
+    driver = None
     try:
+        driver = create_driver()
         for item in pending:
             print(f"[UPLOAD] {item['seo_title']}")
             if post_to_blogger(driver, item):
@@ -178,7 +205,8 @@ def main():
             else:
                 print("  [SKIP] Gagal upload.")
     finally:
-        driver.quit()
+        safe_quit_driver(driver)
+        clean_profile_locks(CHROME_PROFILE_DIR)
 
 
 if __name__ == "__main__":

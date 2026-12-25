@@ -72,6 +72,19 @@ def create_headless_driver():
     return driver
 
 
+def safe_quit_driver(driver):
+    if driver is None:
+        return
+    try:
+        driver.close()
+    except Exception:
+        pass
+    try:
+        driver.quit()
+    except Exception:
+        pass
+
+
 def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
     driver.get(url)
     time.sleep(wait_sec)
@@ -254,10 +267,11 @@ def main():
             except json.JSONDecodeError:
                 existing = []
 
-    driver = create_headless_driver()
+    driver = None
     new_count = 0
 
     try:
+        driver = create_headless_driver()
         source_list = []
         if isinstance(sources, dict):
             for grp in sources.values():
@@ -299,7 +313,7 @@ def main():
             except Exception as e:
                 print(f"  [ERR-SRC] {list_url}: {e}")
     finally:
-        driver.quit()
+        safe_quit_driver(driver)
 
     with open(RAW_OUTPUT, "w", encoding="utf-8") as f:
         json.dump(existing, f, ensure_ascii=False, indent=2)
