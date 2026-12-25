@@ -1,0 +1,36 @@
+name: Editorial KEJ & SEO Processor
+
+on:
+  push:
+    paths:
+      - "raw_articles.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  editorial-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Editorial KEJ & SEO Processor
+        env:
+          OLLAMA_URL: ${{ secrets.OLLAMA_URL }}
+          OLLAMA_MODEL: ${{ secrets.OLLAMA_MODEL }}
+        run: python github_editorial_seo.py
+
+      - name: Commit & Push queue.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue.json
+          git commit -m "feat(editorial): update queue.json with KEJ & SEO" || exit 0
+          git push

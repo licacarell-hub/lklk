@@ -1,0 +1,85 @@
+{
+  "jepara": [
+    {
+      "name": "Pemkab Jepara",
+      "url": "https://jepara.go.id/berita/",
+      "base_domain": "jepara.go.id",
+      "category": "Pemerintahan",
+      "region": "Jepara"
+    },
+    {
+      "name": "Diskominfo Jepara",
+      "url": "https://diskominfo.jepara.go.id/",
+      "base_domain": "jepara.go.id",
+      "category": "Pemerintahan",
+      "region": "Jepara"
+    },
+    {
+      "name": "Polres Jepara",
+      "url": "https://tribratanews.jateng.polri.go.id/category/polres-jepara/",
+      "base_domain": "polri.go.id",
+      "category": "Hukum & Kamtibmas",
+      "region": "Jepara"
+    },
+    {
+      "name": "PPID Jepara",
+      "url": "https://ppid.jepara.go.id/category/berita/",
+      "base_domain": "jepara.go.id",
+      "category": "Layanan Publik",
+      "region": "Jepara"
+    }
+  ],
+  "jawa_tengah": [
+    {
+      "name": "Pemprov Jawa Tengah",
+      "url": "https://jatengprov.go.id/berita-utama/",
+      "base_domain": "jatengprov.go.id",
+      "category": "Pemerintahan",
+      "region": "Jawa Tengah"
+    },
+    {
+      "name": "Humas Jateng",
+      "url": "https://humas.jatengprov.go.id/",
+      "base_domain": "jatengprov.go.id",
+      "category": "Pemerintahan",
+      "region": "Jawa Tengah"
+    },
+    {
+      "name": "Polda Jawa Tengah",
+      "url": "https://tribratanews.jateng.polri.go.id/",
+      "base_domain": "polri.go.id",
+      "category": "Hukum & Kamtibmas",
+      "region": "Jawa Tengah"
+    }
+  ],
+  "nasional": [
+    {
+      "name": "Sekretariat Presiden RI",
+      "url": "https://www.presidenri.go.id/siaran-pers/",
+      "base_domain": "presidenri.go.id",
+      "category": "Nasional",
+      "region": "Indonesia"
+    },
+    {
+      "name": "Kementerian Komdigi RI",
+      "url": "https://www.komdigi.go.id/berita",
+      "base_domain": "komdigi.go.id",
+      "category": "Teknologi & Kebijakan",
+      "region": "Indonesia"
+    },
+    {
+      "name": "Kementerian Keuangan RI",
+      "url": "https://www.kemenkeu.go.id/informasi-publik/publikasi/berita-utama",
+      "base_domain": "kemenkeu.go.id",
+      "category": "Ekonomi",
+      "region": "Indonesia"
+    },
+    {
+      "name": "Kementerian Ketenagakerjaan RI",
+      "url": "https://kemnaker.go.id/news",
+      "base_domain": "kemnaker.go.id",
+      "category": "Ketenagakerjaan",
+      "region": "Indonesia"
+    }
+  ]
+}
