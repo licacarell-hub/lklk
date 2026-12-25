@@ -7,11 +7,11 @@ from datetime import datetime, timedelta
 RAW_FILE = "raw_articles.json"
 QUEUE_FILE = "queue.json"
 MAX_AGE_DAYS = 10
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1")
+OLLAMA_URL = (os.getenv("OLLAMA_URL") or "http://127.0.0.1:11434/api/generate").strip()
+OLLAMA_MODEL = (os.getenv("OLLAMA_MODEL") or "llama3.2:3b").strip()
 
 
-def call_llm(prompt: str) -> str:
+def call_ollama(prompt: str) -> str:
     payload = json.dumps({
         "model": OLLAMA_MODEL,
         "prompt": prompt,
@@ -90,6 +90,7 @@ def extract_json_block(text: str) -> dict | None:
 
 
 def main():
+    print(f"[INFO] Ollama endpoint: {OLLAMA_URL} | Model: {OLLAMA_MODEL}")
     if not os.path.exists(RAW_FILE):
         print("raw_articles.json belum ada.")
         return
@@ -127,7 +128,7 @@ def main():
 
         try:
             prompt = build_editorial_prompt(art)
-            raw_resp = call_llm(prompt)
+            raw_resp = call_ollama(prompt)
             edited = extract_json_block(raw_resp)
             if not edited or not edited.get("article_html"):
                 print(f"[SKIP] Output JSON tidak valid untuk: {art['raw_title']}")
