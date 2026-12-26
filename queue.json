@@ -346,5 +346,221 @@
     "published_at": "2026-12-22T11:00:00",
     "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Komdigi Minta Operator Seluler Lebih Transparan Soal Sisa Kuota Internet\", \"description\": \"Komdigi meminta operator seluler meningkatkan transparansi dan memberikan pilihan layanan yang sesuai dengan kebutuhan pelanggan, termasuk dalam pengelolaan sisa kuota internet.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzU1YzJhMTA2LTA2ZDItNDE0Yy1hNjBhLWUxMzc3ZTNlNmI5YS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzdlNjFkMDE5LWQ3NGUtNDFjNi1hOWQ3LWQ1MTRmYTY5ODJhNS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4LzBhY2Q1MjYwLTEyNTYtNGZkMy04ZWRhLWQ4OGQ1MzM5MWY3NC5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn\", \"https://www.komdigi.go.id/no-image.png\"], \"datePublished\": \"2026-12-22T11:00:00\", \"dateModified\": \"2026-12-25T23:36:19.621863\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
     "processed_at": "2026-12-25T23:36:19.621915"
+  },
+  {
+    "id": "4f70e998f62a",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/rayakan-hari-ibu-senior-yoga-jepara-gelar-latihan-bersama-dengan-dresscode-celemek-dapur/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/ef0fe553-2db3-4d81-a969-df338997c384.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/2f42a057-aca6-4e74-b017-77ddbaab8acc-1024x768.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/a640ec69-3b7f-4013-94f0-a0d649b22752-1024x768.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/88b2fb9d-17be-4391-97d6-182b0dc1316b-1024x768.jpeg"
+    ],
+    "seo_title": "Rayakan Hari Ibu, Senior Yoga Jepara Gelar Latihan Bersama dengan Dresscode Celemek Dapur",
+    "meta_description": "Senior Yoga Jepara menggelar latihan yoga bersama dengan dresscode celemek dapur untuk memperingati Hari Ibu ke-98",
+    "focus_keywords": [
+      "Senior Yoga Jepara",
+      "Hari Ibu",
+      "Latihan Yoga",
+      "Celemek Dapur"
+    ],
+    "labels": [
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "image_caption": "Senior Yoga Jepara menggelar latihan yoga bersama dengan dresscode celemek dapur di halaman Kantor Perpustakaan Daerah Jepara",
+    "image_alt": "Latihan yoga Senior Yoga Jepara dengan dresscode celemek dapur",
+    "article_html": "<p>Senior Yoga Jepara menggelar latihan yoga bersama dengan dresscode celemek dapur untuk memperingati Hari Ibu ke-98. Kegiatan ini dipandu oleh Coach Renny dan diadakan di halaman Kantor Perpustakaan Daerah Jepara, Minggu (20/12/2026).</p><p>Para peserta mengenakan pakaian olahraga bebas dan rapi dengan dresscode apron atau celemek dapur yang identik dengan aktivitas ibu-ibu saat memasak. Konsep tersebut disambut antusias oleh peserta.</p><p>Coach Renny menyampaikan apresiasi dan terima kasih kepada Dinas Kearsipan dan Perpustakaan Kabupaten Jepara yang telah memberikan kesempatan kepada komunitas Senior Yoga untuk memanfaatkan aula Perpusda sebagai tempat latihan rutin.</p><p>“Mereka, peserta Senior Yoga, selalu bersemangat. Kesadaran untuk berlatih yoga dan menjaga kesehatan serta kebugaran tubuh sudah menjadi kebutuhan dan bagian dari gaya hidup mereka,” jelas Renny.</p><p>Melalui kebersamaan tersebut, para peserta berharap dapat terus menjaga semangat berolahraga dan menjalani pola hidup sehat pada 2027.</p>",
+    "published_at": "2026-12-20T06:25:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Rayakan Hari Ibu, Senior Yoga Jepara Gelar Latihan Bersama dengan Dresscode Celemek Dapur\", \"description\": \"Senior Yoga Jepara menggelar latihan yoga bersama dengan dresscode celemek dapur untuk memperingati Hari Ibu ke-98\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/ef0fe553-2db3-4d81-a969-df338997c384.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/2f42a057-aca6-4e74-b017-77ddbaab8acc-1024x768.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/a640ec69-3b7f-4013-94f0-a0d649b22752-1024x768.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/88b2fb9d-17be-4391-97d6-182b0dc1316b-1024x768.jpeg\"], \"datePublished\": \"2026-12-20T06:25:00\", \"dateModified\": \"2026-12-26T04:01:50.256062\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:01:50.256122"
+  },
+  {
+    "id": "e01fda564ac3",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/siaran-pers/detail/hari-ibu-dirjen-fifi-ingatkan-peran-keluarga-menjaga-anak-di-ruang-digital",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QwYzg0ODk4LTNhMWYtNDkwMy1hZTA4LTU2ZjkwY2RmYzBkZS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzQ3Njg5ODYwLTUwNmQtNGQxYi1hYjdiLTg4YWM0ZTZhMDEyNS5wbmc=",
+      "https://www.komdigi.go.id/no-image.png",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn"
+    ],
+    "seo_title": "Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya mengingatkan peran keluarga dalam menjaga keselamatan anak di ruang digital",
+    "meta_description": "Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya mengingatkan peran keluarga dalam menjaga keselamatan anak di ruang digital. Kementerian Komunikasi dan Digital tidak hanya bertanggung jawab membangun konektivitas, tetapi juga memastikan internet memberikan manfaat dan tidak menjadi pintu masuk ancaman bagi masyarakat.",
+    "focus_keywords": [
+      "Direktur Jenderal Komunikasi Publik dan Media",
+      "Kementerian Komunikasi dan Digital",
+      "peran keluarga",
+      "keselamatan anak",
+      "ruang digital"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya",
+    "image_alt": "Fifi Aleyda Yahya",
+    "article_html": "<p> Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya mengingatkan peran keluarga dalam menjaga keselamatan anak di ruang digital. Kementerian Komunikasi dan Digital tidak hanya bertanggung jawab membangun konektivitas, tetapi juga memastikan internet memberikan manfaat dan tidak menjadi pintu masuk ancaman bagi masyarakat. Fifi Aleyda Yahya mengingatkan bahwa keluarga memiliki peran penting dalam menjaga keselamatan anak sekaligus menjadi bagian dari upaya bela negara di era digital. Ibu adalah sosok yang pertama kali mengajarkan kita berbicara, mengenal kebaikan, membedakan yang benar dan salah, serta mencintai keluarga dan tanah air. Dari seorang ibu, kita belajar tentang pengorbanan. Dari seorang ibu, kita belajar tentang keteguhan. Dan dari seorang ibu, kita belajar bahwa menjaga masa depan harus dimulai sejak hari ini. Kementerian Komunikasi dan Digital tidak hanya bertanggung jawab membangun konektivitas, tetapi juga memastikan internet memberikan manfaat dan tidak menjadi pintu masuk ancaman bagi masyarakat. Fifi Aleyda Yahya mengingatkan bahwa pelindungan ruang digital bukan semata persoalan teknologi, melainkan bagian dari upaya menjaga keluarga dan ketahanan bangsa. Karena itu, Kementerian Komunikasi dan Digital tidak hanya bertanggung jawab membangun konektivitas, tetapi juga memastikan internet memberikan manfaat dan tidak menjadi pintu masuk ancaman bagi masyarakat. Fifi Aleyda Yahya mengingatkan bahwa tanggung jawab menjaga masa depan bangsa harus dijalankan bersama oleh keluarga, pemerintah, dan seluruh elemen masyarakat. Pada akhirnya, Hari Ibu mengingatkan kita bahwa masa depan bangsa tumbuh dari keluarga. Sementara Hari Bela Negara mengingatkan bahwa masa depan ini harus kita jaga bersama. Keduanya bertemu pada satu tanggung jawab, memastikan generasi berikutnya mewarisi Indonesia yang lebih baik daripada yang kita terima hari ini.</p>",
+    "published_at": "2026-12-22T10:00:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya mengingatkan peran keluarga dalam menjaga keselamatan anak di ruang digital\", \"description\": \"Direktur Jenderal Komunikasi Publik dan Media Kementerian Komunikasi dan Digital Fifi Aleyda Yahya mengingatkan peran keluarga dalam menjaga keselamatan anak di ruang digital. Kementerian Komunikasi dan Digital tidak hanya bertanggung jawab membangun konektivitas, tetapi juga memastikan internet memberikan manfaat dan tidak menjadi pintu masuk ancaman bagi masyarakat.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QwYzg0ODk4LTNhMWYtNDkwMy1hZTA4LTU2ZjkwY2RmYzBkZS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzQ3Njg5ODYwLTUwNmQtNGQxYi1hYjdiLTg4YWM0ZTZhMDEyNS5wbmc=\", \"https://www.komdigi.go.id/no-image.png\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyL2QxNTEwZGI1LTI4YjUtNGYzYi1hMGU3LTVmNmNjMjNhN2QyOC5qcGVn\"], \"datePublished\": \"2026-12-22T10:00:00\", \"dateModified\": \"2026-12-26T04:04:50.662150\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:04:50.662209"
+  },
+  {
+    "id": "f4404fe36f12",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/siaran-pers/detail/kemkomdigi-siapkan-motor-sigap-box-untuk-jaga-komunikasi-di-lokasi-bencana",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzFiZmEzMWJjLWFkMGItNDJmZS1hMjBiLWYzMTBkNGM0NzkzMC5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzYzZTljZGQyLWIyMzItNGM0Zi04ZTUxLWU0MTE1NWNiZWM2Ny5wbmc=",
+      "https://www.komdigi.go.id/no-image.png",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIxLzY4NTNiZTIzLTgzYWQtNDAyZS05MTQ5LTcxODNlYTQyZjkxNS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIzLzM5NGU0NjY1LWEzZTgtNGYwNy05NTMxLTVhODg2ZjEwMjAxOS5qcGVn"
+    ],
+    "seo_title": "Kemkomdigi Siapkan Motor SIGAP Box untuk Jaga Komunikasi di Lokasi Bencana",
+    "meta_description": "Kemkomdigi menyiapkan motor SIGAP Box sebagai sarana komunikasi darurat ketika jaringan telekomunikasi terputus akibat bencana. Motor ini dilengkapi radio komunikasi analog, antena repeater, koneksi internet satelit, dan panel surya.",
+    "focus_keywords": [
+      "motor SIGAP Box",
+      "komunikasi darurat",
+      "bencana"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Kemkomdigi menyiapkan motor SIGAP Box sebagai sarana komunikasi darurat ketika jaringan telekomunikasi terputus akibat bencana.",
+    "image_alt": "Motor SIGAP Box",
+    "article_html": "<p>Kemkomdigi menyiapkan motor SIGAP Box sebagai sarana komunikasi darurat ketika jaringan telekomunikasi terputus akibat bencana. Motor ini dilengkapi radio komunikasi analog, antena repeater, koneksi internet satelit, dan panel surya.</p><p>Direktur Jenderal Infrastruktur Digital Kemkomdigi Wayan Toni Supriyanto menjelaskan motor SIGAP Box memungkinkan petugas dan masyarakat tetap berkomunikasi ketika jaringan operator tidak berfungsi.</p>",
+    "published_at": "2026-12-22T01:00:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Kemkomdigi Siapkan Motor SIGAP Box untuk Jaga Komunikasi di Lokasi Bencana\", \"description\": \"Kemkomdigi menyiapkan motor SIGAP Box sebagai sarana komunikasi darurat ketika jaringan telekomunikasi terputus akibat bencana. Motor ini dilengkapi radio komunikasi analog, antena repeater, koneksi internet satelit, dan panel surya.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzFiZmEzMWJjLWFkMGItNDJmZS1hMjBiLWYzMTBkNGM0NzkzMC5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzYzZTljZGQyLWIyMzItNGM0Zi04ZTUxLWU0MTE1NWNiZWM2Ny5wbmc=\", \"https://www.komdigi.go.id/no-image.png\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIxLzY4NTNiZTIzLTgzYWQtNDAyZS05MTQ5LTcxODNlYTQyZjkxNS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIzLzM5NGU0NjY1LWEzZTgtNGYwNy05NTMxLTVhODg2ZjEwMjAxOS5qcGVn\"], \"datePublished\": \"2026-12-22T01:00:00\", \"dateModified\": \"2026-12-26T04:06:16.294235\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:06:16.294279"
+  },
+  {
+    "id": "955e01e14fd6",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/artikel-gpr/detail/hoaks-isu-permohonan-suntik-mati-3-warga-di-pn-batam",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI0LzNjYjNlZmUwLTFkYTUtNDVlMC05NDYyLWNjY2U0YjM4NmJhOS5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4L2Q1M2JiOTQzLTcxOWEtNGYzMi04ZTAwLTk5YTA2NTZlMzUzYS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4LzBiNmVlZjlmLTZlZjgtNDg5Yi1iNzY3LWIwZTk1MjExODYwNS5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4L2YwMTNmNDcxLWFiYTItNDMxZi04YjY1LTE5YWE3OGU5ZTQ4MS5qcGVn"
+    ],
+    "seo_title": "Tiga Warga Batam Tidak Mengajukan Permohonan Suntik Mati",
+    "meta_description": "Tiga warga lanjut usia Batam tidak mengajukan permohonan suntik mati, menurut Kepri",
+    "focus_keywords": [
+      "suntik mati",
+      "Batam",
+      "Kepri"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Tiga warga lanjut usia Batam tidak pernah mengajukan permohonan suntik mati",
+    "image_alt": "Tiga warga lanjut usia Batam",
+    "article_html": "<p>Tiga warga lanjut usia Batam tidak mengajukan permohonan suntik mati, menurut Kepri.</p><p>Dilansir dari detik.com, ketiga warga Kampung Aceh, Muka Kuning, Kota Batam bernama Amri, Suhartini, dan Sugiono yang berusia 70-72 tahun, tidak pernah mengajukan permohonan pengakhiran hidup melalui tindakan medis.</p><p>Ketiga warga tersebut berada di pengadilan karena menyaksikan persidangan bukan untuk mengajukan suntik mati. Ketika dikonfirmasi ke pihak keluarga, anak-anak dari ketiga warga tersebut juga mengaku terkejut saat mengetahui pemberitaan itu dan memastikan bahwa orang tua mereka tidak pernah meminta permohonan untuk suntik mati.</p>",
+    "published_at": "2026-12-24T05:23:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Tiga Warga Batam Tidak Mengajukan Permohonan Suntik Mati\", \"description\": \"Tiga warga lanjut usia Batam tidak mengajukan permohonan suntik mati, menurut Kepri\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI0LzNjYjNlZmUwLTFkYTUtNDVlMC05NDYyLWNjY2U0YjM4NmJhOS5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4L2Q1M2JiOTQzLTcxOWEtNGYzMi04ZTAwLTk5YTA2NTZlMzUzYS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4LzBiNmVlZjlmLTZlZjgtNDg5Yi1iNzY3LWIwZTk1MjExODYwNS5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4L2YwMTNmNDcxLWFiYTItNDMxZi04YjY1LTE5YWE3OGU5ZTQ4MS5qcGVn\"], \"datePublished\": \"2026-12-24T05:23:00\", \"dateModified\": \"2026-12-26T04:07:13.294034\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:07:13.294079"
+  },
+  {
+    "id": "e1461bc794db",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/artikel-gpr/detail/pesan-natal-2026-menag-ajak-umat-rawat-persaudaraan-dan-kepedulian",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI0LzM4MzZlNDdhLWQ2YmYtNDQzYS05NjVlLWMyNjYwZjg5NzMzMi5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4L2NjNTY2N2I0LTc4YzYtNDQxMS04MzM5LWIxYmEzZDZmZjcwMC5wbmc=",
+      "https://www.komdigi.go.id/no-image.png",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE3LzkwNmFlZmIyLWRmYjAtNGE3NC1iMDcwLTUyOTc5MmFiODg5Yy53ZWJw"
+    ],
+    "seo_title": "Pesan Natal 2026, Menag Ajak Umat Rawat Persaudaraan dan Kepedulian",
+    "meta_description": "Pesan Menag tentang Natal 2026 dan pentingnya persaudaraan dan kepedulian",
+    "focus_keywords": [
+      "Natal 2026",
+      "Menag",
+      "persaudaraan",
+      "kepedulian"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Pesan Natal 2026 dari Menag",
+    "image_alt": "Pesan Natal 2026 dari Menag",
+    "article_html": "<p>Menag mengajak umat Indonesia untuk merawat persaudaraan dan kepedulian dalam momentum Natal 2026 dan Tahun Baru 2027. Menag mengatakan, tema Natal 2026 adalah &quot;Terang Itu Bercahaya di Dalam Kegelapan&quot; yang mengingatkan bahwa harapan selalu dapat tumbuh di tengah kesulitan ketika masyarakat saling menjaga dan menguatkan.</p><p>Menag berharap kehangatan Natal dapat menjangkau setiap keluarga, termasuk umat Kristiani yang sedang berduka, terdampak bencana, maupun harus merayakan Natal jauh dari orang-orang tercinta.</p><p>Menag mengucapkan Selamat Natal 2026 kepada seluruh umat Kristiani dan Tahun Baru 2027 kepada seluruh masyarakat Indonesia.</p>",
+    "published_at": "2026-12-24T04:01:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Pesan Natal 2026, Menag Ajak Umat Rawat Persaudaraan dan Kepedulian\", \"description\": \"Pesan Menag tentang Natal 2026 dan pentingnya persaudaraan dan kepedulian\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI0LzM4MzZlNDdhLWQ2YmYtNDQzYS05NjVlLWMyNjYwZjg5NzMzMi5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4L2NjNTY2N2I0LTc4YzYtNDQxMS04MzM5LWIxYmEzZDZmZjcwMC5wbmc=\", \"https://www.komdigi.go.id/no-image.png\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE3LzkwNmFlZmIyLWRmYjAtNGE3NC1iMDcwLTUyOTc5MmFiODg5Yy53ZWJw\"], \"datePublished\": \"2026-12-24T04:01:00\", \"dateModified\": \"2026-12-26T04:08:25.927105\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:08:25.927159"
+  },
+  {
+    "id": "294f51f54efe",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/artikel-gpr/detail/diplomasi-pemerintah-di-miami-buka-penguatan-industri-keamanan-siber",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE5L2UwNjY3N2M3LTkyM2QtNDQ1Mi1iZTBhLTRkYzM2NDAxNTJiMy5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA0LzZkMjM4MWUzLWUwODYtNGY4Zi04Yjc0LWJkZmQwMGQ3MzBjNC5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzExLzhlNTBlYzk1LTRlNmUtNDNjNS1iOGExLWM1ZjEzMTcwMWFjNy5wbmc=",
+      "https://www.komdigi.go.id/no-image.png"
+    ],
+    "seo_title": "Diplomasi Pemerintah di Miami Buka Penguatan Industri Keamanan Siber",
+    "meta_description": "Diplomasi Pemerintah di Miami membuka peluang untuk memperkuat ketahanan siber Indonesia dengan kesepakatan strategis senilai USD3,4 miliar.",
+    "focus_keywords": [
+      "keamanan siber",
+      "indonesia",
+      "penguatan industri"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Kunjungan Presiden Prabowo di KTT G20 Miami membuka peluang untuk memperkuat ketahanan siber Indonesia.",
+    "image_alt": "Kunjungan Presiden Prabowo di KTT G20 Miami",
+    "article_html": "<p>Presiden Prabowo Subianto menghadiri kunjungan kerja di KTT G20 Miami, di mana dihasilkan kesepakatan strategis senilai USD3,4 miliar untuk memperkuat ketahanan siber Indonesia.</p><p>Kesepakatan strategis ini membuka peluang bagi Indonesia untuk mengakselerasi kemampuan teknologi dan sumber daya manusia dalam memperkuat pertahanan siber negara.</p><p>Menurut Menteri Komunikasi dan Digital Meutya Hafid, keamanan siber merupakan kebutuhan strategis setiap negara dan hasil diplomasi Presiden Prabowo membuka peluang bagi Indonesia untuk mengakselerasi kemampuan teknologi dan sumber daya manusia dalam memperkuat pertahanan siber negara.</p>",
+    "published_at": "2026-12-19T04:41:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Diplomasi Pemerintah di Miami Buka Penguatan Industri Keamanan Siber\", \"description\": \"Diplomasi Pemerintah di Miami membuka peluang untuk memperkuat ketahanan siber Indonesia dengan kesepakatan strategis senilai USD3,4 miliar.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE5L2UwNjY3N2M3LTkyM2QtNDQ1Mi1iZTBhLTRkYzM2NDAxNTJiMy5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA0LzZkMjM4MWUzLWUwODYtNGY4Zi04Yjc0LWJkZmQwMGQ3MzBjNC5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzExLzhlNTBlYzk1LTRlNmUtNDNjNS1iOGExLWM1ZjEzMTcwMWFjNy5wbmc=\", \"https://www.komdigi.go.id/no-image.png\"], \"datePublished\": \"2026-12-19T04:41:00\", \"dateModified\": \"2026-12-26T04:09:50.232160\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:09:50.232202"
+  },
+  {
+    "id": "198cf614bc8d",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/artikel-gpr/detail/pemerintah-jamin-pasokan-energi-dan-stabilitas-harga-melalui-posko-nataru",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4L2YwMTNmNDcxLWFiYTItNDMxZi04YjY1LTE5YWE3OGU5ZTQ4MS5qcGVn",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4LzFkMGJhNThlLWI0OWQtNDMyNC05ZmY5LWQwY2RmNDcwODViYy5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA3LzVmOWFmNWI0LWQ0NjQtNGRhMy05MDdiLWIzYzJlODNhNmJhMS5wbmc=",
+      "https://www.komdigi.go.id/no-image.png"
+    ],
+    "seo_title": "Pemerintah Jamin Pasokan Energi dan Stabilitas Harga Melalui Posko Nataru",
+    "meta_description": "Pemerintah menjamin pasokan energi dan stabilisasi harga BBM, LPG, dan listrik selama libur Natal dan Tahun Baru 2026.",
+    "focus_keywords": [
+      "Pemerintah",
+      "Pasokan Energi",
+      "Stabilitas Harga",
+      "Nataru"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Posko Nasional Sektor ESDM Periode Natal 2026 dan Tahun Baru 2027 di Kantor Badan Pengatur Hilir Minyak dan Gas Bumi (BPH Migas), Jakarta.",
+    "image_alt": "Posko Nasional Sektor ESDM",
+    "article_html": "<p>Pemerintah menjamin pasokan energi dan stabilisasi harga BBM, LPG, dan listrik selama libur Natal dan Tahun Baru 2026.</p><p>Menurut Menteri Energi dan Sumber Daya Mineral (ESDM) Bahlil Lahadalia, pemerintah berupaya menjaga daya beli masyarakat sekaligus memastikan kebutuhan energi selama masa libur akhir tahun terpenuhi.</p><p>Stabilitas harga tersebut menjadi penting ketika aktivitas masyarakat meningkat, sementara tekanan harga minyak dunia masih dipengaruhi perkembangan geopolitik global.</p><p>Bahlil juga mengapresiasi PT Pertamina (persero) dan badan usaha swasta yang turut menjaga stabilitas harga dan pasokan energi nasional.</p><p>Posko Nasional Sektor ESDM dibentuk berdasarkan Keputusan Menteri ESDM Nomor 469 Tahun 2026 untuk menjaga keandalan pasokan dan kelancaran distribusi energi selama periode libur Nataru.</p>",
+    "published_at": "2026-12-18T13:02:00",
+    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Pemerintah Jamin Pasokan Energi dan Stabilitas Harga Melalui Posko Nataru\", \"description\": \"Pemerintah menjamin pasokan energi dan stabilisasi harga BBM, LPG, dan listrik selama libur Natal dan Tahun Baru 2026.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzE4L2YwMTNmNDcxLWFiYTItNDMxZi04YjY1LTE5YWE3OGU5ZTQ4MS5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA4LzFkMGJhNThlLWI0OWQtNDMyNC05ZmY5LWQwY2RmNDcwODViYy5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzA3LzVmOWFmNWI0LWQ0NjQtNGRhMy05MDdiLWIzYzJlODNhNmJhMS5wbmc=\", \"https://www.komdigi.go.id/no-image.png\"], \"datePublished\": \"2026-12-18T13:02:00\", \"dateModified\": \"2026-12-26T04:12:03.823055\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
+    "processed_at": "2026-12-26T04:12:03.823097"
   }
 ]
