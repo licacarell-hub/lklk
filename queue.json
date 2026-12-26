@@ -783,5 +783,37 @@
     "published_at": "2026-12-24T16:04:00",
     "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Jokowi Kunjung Korban Gempa NTT, Tidak Dicegah Kapolri\", \"description\": \"Jokowi kunjung korban gempa NTT, tidak dicegah Kapolri. Kunjungan Jokowi ke NTT dilakukan untuk menyalurkan bantuan.\", \"image\": [\"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI1LzVjYWNmMDkxLWI1ZTgtNDc2Yy1iOTVjLTZlNjdjZmY5NTM4Yi5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI1L2UxOGQ0OGY0LTFlZjktNDI4NS04ZmU5LWNiMmI3ZGJiNThhMS5wbmc=\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzU1MTczNjM2LTIwZjAtNDZhMi1hMWM3LTFiOWE0MWQ0YTYxNi5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI0Lzk4ODlmZTQyLTZkM2UtNGM0YS04OWQwLWU1MGVhNmUyMDRlYi5qcGVn\", \"https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzE1NzdiMDYxLWNiYWQtNGNmNy1iOTJiLWUzMWUxNWFjNTYyNS5wbmc=\"], \"datePublished\": \"2026-12-24T16:04:00\", \"dateModified\": \"2026-12-26T10:56:50.762448\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
     "processed_at": "2026-12-26T10:56:50.762494"
+  },
+  {
+    "id": "6cd223e557c8",
+    "region": "Indonesia",
+    "category": "Teknologi & Kebijakan",
+    "source_url": "https://www.komdigi.go.id/berita/berita-hoaks/detail/hoaks-jokowi-laporkan-mahfud-md-ke-polisi-pada-desember-2026",
+    "source_name": "Kementerian Komdigi RI",
+    "images": [
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI2LzBhZGM5YjA5LTk1MjEtNDAwNy1iY2I3LWRmN2U1ZGVjMjMyOS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI2LzNlMWE1ODc3LWQ2ODUtNGUyZC04NDExLTNjZTc4Y2M0ZTgzYy5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI1LzYwNzE2NDM0LWU3OGEtNGI1Yi1iMTVkLWQxYjQyYjMwNjk1ZS5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzI1LzNjZTdhZWVjLTk1YzMtNDkxOS1iOTExLWFiYThjOGQ4ZTJjNy5wbmc=",
+      "https://web.komdigi.go.id/resource/dXBsb2Fkcy8yMDI2LzEyLzIyLzE1NzdiMDYxLWNiYWQtNGNmNy1iOTJiLWUzMWUxNWFjNTYyNS5wbmc="
+    ],
+    "seo_title": "Jokowi Laporkan Mahfud MD ke Polisi pada Desember 2026: Hoaks yang Menghantam Kredit Presiden",
+    "meta_description": "Ringkasan berita tentang klaim Jokowi melaporkan Mahfud MD ke polisi yang ternyata tidak benar, menurut sumber Kementerian Komdigi RI.",
+    "focus_keywords": [
+      "Jokowi",
+      "Mahfud MD",
+      "polisi",
+      "hoaks",
+      "kebenaran"
+    ],
+    "labels": [
+      "Indonesia",
+      "Teknologi & Kebijakan"
+    ],
+    "image_caption": "Foto Jokowi yang digunakan dalam unggahan hoaks yang mengeklaim dia melaporkan Mahfud MD ke polisi.",
+    "image_alt": "Foto Jokowi yang digunakan dalam unggahan hoaks.",
+    "article_html": "<p><strong>Jepara, Liputan Kabar Kota</strong> — Klaim bahwa Jokowi melaporkan Mahfud MD ke polisi atas tuduhan pencemaran nama baik ternyata tidak benar. Dilansir dari kompas.com, setelah dilakukan penelusuran, foto dalam unggahan tersebut identik dengan artikel dari tribunnews.com pada 20 Mei 2025 ketika Jokowi dimintai keterangan oleh Bareskrim Polri tentang kasus dugaan ijazah palsu. Hingga Desember 2026, tidak ditemukan pemberitaan dari media kredibel yang mengonfirmasi adanya laporan polisi dari Jokowi terhadap Mahfud MD.</p><h2>Hoaks yang Menghantam Kredit Presiden</h2><p>Unggahan tersebut menyebar di media sosial dan membuat banyak orang percaya bahwa Jokowi melaporkan Mahfud MD ke polisi. Namun, setelah dilakukan penelusuran, tidak ditemukan bukti yang mendukung klaim tersebut. Ini adalah contoh hoaks yang dapat menghantam kredit presiden dan mempengaruhi kepercayaan masyarakat.</p>",
+    "published_at": "2026-12-25T16:03:00",
+    "processed_at": "2026-12-26T14:21:13.060693"
   }
 ]
