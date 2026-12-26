@@ -1,0 +1,10 @@
+pc_poster/
+chrome_profile*/
+__pycache__/
+*.pyc
+.env
+ollama.log
+error_blogger.png
+*.zip
+.vscode/
+error_*.png

@@ -2,13 +2,19 @@ import json
 import os
 import re
 import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 import hashlib
 from urllib.parse import urljoin, urlparse
 from datetime import datetime, timedelta, timezone
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, CData, NavigableString
 from selenium import webdriver
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.chrome.options import Options
+
+import berita_utils as bu
 
 SOURCES_FILE = "sources.json"
 RAW_OUTPUT = "raw_articles.json"
@@ -17,34 +23,17 @@ MAX_AGE_DAYS = 10
 MAX_ARTICLES_PER_SOURCE = 50
 
 BLOCKED_URL_PATTERNS = re.compile(
-    r"(profil|visi-misi|struktur|organisasi|unduhan|download|layanan|"
-    r"pengumuman-lelang|lpse|jdih|produk-hukum|agenda|galeri|foto|video|"
-    r"kontak|hubungi|privacy|kebijakan|sitemap|login|register|search|cari|"
-    r"kategori|category|tag|author|page/\d+|wp-json|feed|rss|index\.php|"
-    r"informasi-setiap-saat|informasi-serta-merta|informasi-dikecualikan|"
-    r"sengketa-informasi|penyalahgunaan-wewenang|pengadaan-barang)",
+    r"(^|/)(profil|visi-misi|struktur-organisasi|unduhan|download|layanan|agenda|galeri|foto|video|"
+    r"kontak|hubungi-kami|privacy-policy|sitemap|login|register|search|cari|kategori|category|tag|author|"
+    r"page/\d+|wp-json|feed|rss|jdih|lpse|produk-hukum|informasi-setiap-saat|informasi-serta-merta|"
+    r"informasi-dikecualikan)(/|$)",
     re.IGNORECASE,
 )
 
 BLOCKED_TITLE_PATTERNS = re.compile(
-    r"^(informasi setiap saat|informasi serta merta|informasi dikecualikan|"
+    r"^(tugas dan fungsi|profil |visi dan misi|struktur organisasi|informasi setiap saat|informasi serta merta|informasi dikecualikan|"
     r"informasi pengadaan barang dan jasa|sk penetapan ppid|"
     r"alur mekanisme penyelesaian sengketa|tata cara pengaduan)",
-    re.IGNORECASE,
-)
-
-GARBAGE_LINE_PATTERNS = re.compile(
-    r"(©|copyright|hak cipta|all rights reserved|"
-    r"alamat\s*:|telepon\s*:|telp\.|email\s*:|fax\s*:|jalan\s+raya|"
-    r"bagikan artikel|share this|baca juga|artikel terkait|tag\s*:|"
-    r"komentar|tinggalkan balasan|powered by|privacy policy|syarat dan ketentuan|"
-    r"klik di sini|download aplikasi|ikuti kami|pengunjung hari ini|"
-    r"berita lainnya|arsip berita|terpopuler|pilihan redaksi)",
-    re.IGNORECASE,
-)
-
-TRAILING_ATTR_PATTERN = re.compile(
-    r"\s*\([^)]{2,45}(diskom|humas|jateng|jepara|polri|kemen|ri|red|tim)[^)]{0,30}\)\s*$",
     re.IGNORECASE,
 )
 
@@ -87,7 +76,10 @@ def safe_quit_driver(driver):
 
 
 def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
-    driver.get(url)
+    try:
+        driver.get(url)
+    except TimeoutException:
+        print("  [WARN] Halaman lambat, memakai isi yang sudah termuat.")
     time.sleep(wait_sec)
     # Scroll bertahap untuk memicu lazy-load paragraf & gambar berita
     for pos in (0.25, 0.5, 0.75, 1.0):
@@ -110,6 +102,14 @@ def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
         time.sleep(0.8)
     except Exception:
         pass
+    # Tunggu sampai teks halaman berhenti bertambah (situs yang dirender JavaScript)
+    last = -1
+    for _ in range(12):
+        size = driver.execute_script("return document.body ? document.body.innerText.length : 0")
+        if size == last and size > 500:
+            break
+        last = size
+        time.sleep(1)
     return driver.page_source
 
 
@@ -132,6 +132,11 @@ def is_valid_news_url(url: str, base_domain: str) -> bool:
 
 
 def extract_published_date(soup: BeautifulSoup, url: str) -> datetime | None:
+    for script in soup.find_all("script", type="application/ld+json"):
+        m = re.search(r'"datePublished"\s*:\s*"(\d{4})-(\d{2})-(\d{2})', script.get_text())
+        if m:
+            return datetime(*map(int, m.groups()))
+
     meta_selectors = [
         ("meta", {"property": "article:published_time"}),
         ("meta", {"name": "article:published_time"}),
@@ -181,44 +186,81 @@ def extract_published_date(soup: BeautifulSoup, url: str) -> datetime | None:
     return None
 
 
-def clean_paragraph(text: str) -> str:
-    text = " ".join(text.split())
-    text = TRAILING_ATTR_PATTERN.sub("", text).strip()
-    return text
+BLOCK_TAGS = {"p", "div", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote",
+              "table", "tr", "section", "article", "figure", "figcaption", "main"}
+NOISE = ("script, style, noscript, iframe, nav, footer, header, aside, figcaption, .sidebar, .related, "
+         ".baca-juga, .share, .social, .sharedaddy, .jp-relatedposts, .breadcrumb, .comments, "
+         ".comment-list, .pagination, .page-links, .ads, .advertisement, .widget")
 
 
 def extract_paragraphs_from_container(container) -> list[str]:
-    """Ekstrak paragraf secara utuh termasuk <p>, <h2>, <h3>, <blockquote>, <li>, dan teks panjang."""
-    paras = []
-    seen = set()
-    for el in container.find_all(["p", "h2", "h3", "blockquote", "li"]):
-        # Hindari duplikasi jika <p> berada di dalam <blockquote> atau <li>
-        if el.name == "p" and el.find_parent(["blockquote", "li"]):
-            continue
-        txt = clean_paragraph(el.get_text(" ", strip=True))
-        # Ambang batas diturunkan ke 18 char agar kutipan/kalimat pendek tetap ikut utuh
-        if len(txt) < 18:
-            continue
-        if GARBAGE_LINE_PATTERNS.search(txt):
-            continue
-        norm = txt.lower()
-        if norm not in seen:
-            seen.add(norm)
-            paras.append(txt)
-    return paras
+    """Ambil SEMUA teks berurutan, termasuk yang dipisah <br> atau ditaruh langsung di <div>."""
+    blocks, buf, link_len = [], [], 0
+
+    def flush():
+        nonlocal link_len
+        text = " ".join("".join(buf).split())
+        # Blok pendek yang hampir seluruhnya tautan = daftar berita lain
+        if text and not (len(text) < 200 and link_len > 0.8 * len(text)):
+            blocks.append(text)
+        buf.clear()
+        link_len = 0
+
+    def walk(node, in_link=False):
+        nonlocal link_len
+        for child in node.children:
+            if isinstance(child, NavigableString):
+                if type(child) in (NavigableString, CData):
+                    buf.append(str(child))
+                    if in_link:
+                        link_len += len(child.strip())
+            elif child.name == "br":
+                flush()
+            else:
+                is_block = child.name in BLOCK_TAGS
+                if is_block:
+                    flush()
+                walk(child, in_link or child.name == "a")
+                if is_block:
+                    flush()
+
+    walk(container)
+    flush()
+    return bu.clean_paragraphs(blocks)
 
 
-def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime) -> dict | None:
+def find_content(soup):
+    """Selector khusus isi artikel didahulukan; <main>/<article> hanya cadangan."""
+    selectors = ["div[itemprop='articleBody']", ".govspeak", ".field--name-field-text-column", ".entry-content", ".post-content", ".td-post-content",
+                 ".article-content", ".detail-content", ".isi-berita", ".content-detail",
+                 ".single-content", ".news-content", ".body-content", "article", "main", "body"]
+    for sel in selectors:
+        found = [(c, extract_paragraphs_from_container(c)) for c in soup.select(sel)]
+        if found:
+            container, paras = max(found, key=lambda x: sum(map(len, x[1])))
+            if sum(map(len, paras)) >= 500:
+                return container, paras
+    return None, []
+
+
+def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime,
+                    extra_pages=()) -> dict | None:
     soup = BeautifulSoup(html, "html.parser")
-    pub_dt = extract_published_date(soup, url)
-    if pub_dt and pub_dt < cutoff_dt:
+    pub_dt = source_meta.get("feed_date") or extract_published_date(soup, url)
+    if not pub_dt:
+        print("    alasan: tanggal terbit tidak ditemukan")
+        return None
+    if pub_dt < cutoff_dt:
         return None
 
-    title_el = soup.select_one("h1") or soup.select_one("meta[property='og:title']")
+    title_el = soup.select_one("meta[property='og:title']") or soup.select_one("h1")
+    h1 = soup.select_one("h1")
+    if h1 and len(h1.get_text(strip=True)) >= 20:
+        title_el = h1
     if not title_el:
         return None
-    title = title_el.get("content", "").strip() if title_el.name == "meta" else title_el.get_text(" ", strip=True)
-    title = re.sub(r"\s+", " ", title).strip()
+    title = title_el.get("content", "") if title_el.name == "meta" else title_el.get_text(" ", strip=True)
+    title = " ".join(title.split())
     if len(title) < 20 or BLOCKED_TITLE_PATTERNS.search(title):
         return None
 
@@ -227,84 +269,78 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime)
     if og_img and og_img.get("content"):
         images.append(urljoin(url, og_img["content"].strip()))
 
-    # Hapus elemen noise dengan hati-hati (tidak menghapus tag <article> atau <main>)
-    for noise in soup.select(
-        "script, style, noscript, iframe, nav, footer, header, aside, "
-        ".sidebar, .related, .baca-juga, .share, .social, .breadcrumb, "
-        ".comments, .comment-list, .pagination, .ads, .advertisement, .widget"
-    ):
+    for noise in soup.select(NOISE):
         noise.decompose()
-
-    selectors = [
-        "article .entry-content",
-        "article .post-content",
-        "div.entry-content",
-        "div.post-content",
-        "div.article-content",
-        "div.detail-content",
-        "div.isi-berita",
-        "div.content-detail",
-        "div.td-post-content",
-        "div.single-content",
-        "div.news-content",
-        "div.body-content",
-        "div[itemprop='articleBody']",
-        "main article",
-        "article",
-        "main",
-    ]
-
-    best_paras = []
-    best_len = 0
-    best_container = None
-
-    for sel in selectors:
-        for container in soup.select(sel):
-            paras = extract_paragraphs_from_container(container)
-            total_len = sum(len(p) for p in paras)
-            if total_len > best_len:
-                best_len = total_len
-                best_paras = paras
-                best_container = container
-
-    # Fallback jika selector utama gagal menemukan teks lengkap (cari div dengan total <p> terpanjang)
-    if best_len < 450:
-        for div in soup.find_all("div"):
-            p_tags = div.find_all("p", recursive=False)
-            if len(p_tags) >= 3:
-                paras = extract_paragraphs_from_container(div)
-                total_len = sum(len(p) for p in paras)
-                if total_len > best_len:
-                    best_len = total_len
-                    best_paras = paras
-                    best_container = div
-
-    if best_container:
-        for img in best_container.find_all("img"):
-            src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
-            if src:
-                full_img = urljoin(url, src.strip())
-                low = full_img.lower()
-                if full_img not in images and not any(k in low for k in ("logo", "icon", "avatar", "banner", "emoji", "gravatar")):
-                    images.append(full_img)
-
-    best_content = "\n\n".join(best_paras)
-    valid_paras = [p for p in best_paras if len(p.strip()) >= 30]
-    if len(best_content) < 400 or len(valid_paras) < 3:
+    container, paras = find_content(soup)
+    if not container:
+        print("    alasan: isi berita kurang dari 500 karakter")
         return None
+    for img in container.find_all("img"):
+        src = img.get("data-src") or img.get("data-lazy-src") or img.get("src") or ""
+        if src and not src.startswith("data:"):
+            images.append(urljoin(url, src.strip()))
+    images = [i for i in dict.fromkeys(images)
+              if not re.search(r"logo|icon|avatar|banner|emoji|gravatar|default", i, re.I)]
 
+    for page_html in extra_pages:  # artikel WordPress yang dibagi beberapa halaman
+        page = BeautifulSoup(page_html, "html.parser")
+        for noise in page.select(NOISE):
+            noise.decompose()
+        paras = bu.clean_paragraphs(paras + find_content(page)[1])
+
+    if len(paras) < 3:
+        print("    alasan: paragraf kurang dari 3")
+        return None
     return {
+        "versi": bu.VERSI,
+        "bahasa": source_meta.get("bahasa", "id"),
+        "negara": source_meta.get("negara", "Indonesia"),
         "id": hashlib.md5(url.encode("utf-8")).hexdigest()[:12],
         "source": source_meta.get("name", "Sumber"),
         "category": source_meta.get("category", "Berita"),
         "region": source_meta.get("region", "Indonesia"),
         "url": url,
         "raw_title": title,
-        "raw_content": best_content,
-        "images": images[:6],
-        "published_at": pub_dt.isoformat() if pub_dt else datetime.now().isoformat(),
+        "raw_content": "\n\n".join(paras),
+        "images": images[:3],
+        "published_at": pub_dt.isoformat(),
         "scraped_at": datetime.now().isoformat(),
     }
+
+
+def scrape_one(driver, url, src, cutoff_dt):
+    html = load_full_html(driver, url, wait_sec=2)
+    links = BeautifulSoup(html, "html.parser").select(".page-links a[href], a.post-page-numbers[href]")
+    pages = [p for p in dict.fromkeys(urljoin(url, a["href"]) for a in links) if p != url]
+    extra = [load_full_html(driver, p, wait_sec=2) for p in pages[:5]]
+    return extract_article(html, url, src, cutoff_dt, extra)
+
+
+def read_feed(feed_url):
+    """Baca RSS/Atom resmi -> {url: tanggal terbit (UTC)}."""
+    req = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0 LiputanKabarKota"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        root = ET.fromstring(resp.read())
+    items = {}
+    for node in root.iter():
+        if node.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        link, date = "", None
+        for child in node:
+            tag = child.tag.split("}")[-1]
+            if tag == "link":
+                link = (child.get("href") or child.text or "").strip()
+            elif tag in ("pubDate", "published", "updated") and child.text and not date:
+                try:
+                    text = child.text.strip()
+                    dt = (parsedate_to_datetime(text) if tag == "pubDate"
+                          else datetime.fromisoformat(text.replace("Z", "+00:00")))
+                    date = dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
+                except (ValueError, TypeError):
+                    pass
+        if link and date:
+            items[link] = date
+    return items
 
 
 def main():
@@ -324,7 +360,7 @@ def main():
         with open(RAW_OUTPUT, "r", encoding="utf-8") as f:
             try:
                 existing = json.load(f)
-                seen_urls = {a["url"] for a in existing if "url" in a}
+                seen_urls = {a["url"] for a in existing if a.get("versi") == bu.VERSI}
             except json.JSONDecodeError:
                 existing = []
 
@@ -349,6 +385,27 @@ def main():
             base_domain = src.get("base_domain") or urlparse(list_url).netloc
             print(f"\n[SCAN] {name} ({src.get('region', '-')}) -> {list_url}")
 
+            if src.get("feed"):
+                try:
+                    recent = datetime.now() - timedelta(days=3)
+                    fresh = [(u, d) for u, d in read_feed(src["feed"]).items() if d >= recent and u not in seen_urls]
+                    print(f"  {len(fresh)} berita baru di feed")
+                    for art_url, date in fresh[:5]:
+                        try:
+                            art = scrape_one(driver, art_url, {**src, "feed_date": date}, recent)
+                            if art:
+                                existing = [a for a in existing if a.get("url") != art_url] + [art]
+                                seen_urls.add(art_url)
+                                new_count += 1
+                                print(f"  [OK] {art['raw_title'][:65]}")
+                            else:
+                                print(f"  [SKIP] {art_url}")
+                        except Exception as e:
+                            print(f"  [ERR-ART] {art_url}: {e}")
+                except Exception as e:
+                    print(f"  [ERR-SRC] feed {src['feed']}: {e}")
+                continue
+
             try:
                 index_html = load_full_html(driver, list_url, wait_sec=3)
                 index_soup = BeautifulSoup(index_html, "html.parser")
@@ -358,12 +415,19 @@ def main():
                     if is_valid_news_url(full_url, base_domain) and full_url not in seen_urls and full_url not in links:
                         links.append(full_url)
 
+                # Scrape ulang data lama (mungkin terpotong) dari sumber yang sama
+                links = [a["url"] for a in existing
+                         if a.get("source") == name and a.get("versi") != bu.VERSI] + links
+                links = list(dict.fromkeys(links))
+                print(f"  Ditemukan {len(links)} tautan calon berita")
+                if not links:
+                    print("  [PERIKSA] 0 tautan: alamat daftar berita di sources.json mungkin sudah berubah")
+
                 for art_url in links[:MAX_ARTICLES_PER_SOURCE]:
                     try:
-                        art_html = load_full_html(driver, art_url, wait_sec=2)
-                        art = extract_article(art_html, art_url, src, cutoff_dt)
+                        art = scrape_one(driver, art_url, src, cutoff_dt)
                         if art:
-                            existing.append(art)
+                            existing = [a for a in existing if a.get("url") != art_url] + [art]
                             seen_urls.add(art_url)
                             new_count += 1
                             print(f"  [OK] {art['raw_title'][:65]}... ({len(art['raw_content'])} char | {art['published_at'][:10]})")

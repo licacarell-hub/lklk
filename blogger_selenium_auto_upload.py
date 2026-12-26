@@ -1,10 +1,12 @@
 import base64
 import html
+import io
 import json
 import mimetypes
 import os
 import re
 import subprocess
+import sys
 import time
 import urllib.request
 from urllib.parse import urlparse
@@ -16,9 +18,11 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+import config
+
 BLOG_ID = "727239341501858476"
 
-BASE_DIR = r"F:\PERS\MEDIA PERS\Liputan Kabar Kota\post\porgh\auto-berita-blogger"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CHROME_PROFILES = [
     os.path.join(BASE_DIR, "chrome_profile"),
     os.path.join(BASE_DIR, "chrome_profile_2"),
@@ -29,10 +33,14 @@ RAW_FILE = "raw_articles.json"
 POSTED_LOG = "posted_ids.json"
 
 
-def sync_queue_from_github():
-    """Ambil queue.json terbaru langsung dari GitHub tanpa error unstaged changes."""
+def load_queue_from_github() -> list:
+    """Baca queue.json hasil GitHub Actions tanpa mengubah file lokal (bebas konflik git)."""
     subprocess.run(["git", "fetch", "origin", "main"], check=False)
-    subprocess.run(["git", "checkout", "origin/main", "--", QUEUE_FILE], check=False)
+    remote = subprocess.run(["git", "show", f"origin/main:{QUEUE_FILE}"], capture_output=True, check=False)
+    if remote.returncode != 0:
+        print("[ERR] Tidak bisa membaca queue.json dari GitHub.")
+        return []
+    return json.loads(remote.stdout.decode("utf-8"))
 
 
 def clean_profile_locks(profile_dir: str):
@@ -60,7 +68,7 @@ def safe_quit_driver(driver):
         pass
 
 
-def create_driver(profile_dir: str):
+def create_driver(profile_dir: str, headless: bool = config.HEADLESS):
     clean_profile_locks(profile_dir)
     opts = Options()
     opts.add_argument(f"--user-data-dir={profile_dir}")
@@ -68,7 +76,24 @@ def create_driver(profile_dir: str):
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
     opts.add_argument("--window-size=1366,900")
-    return webdriver.Chrome(options=opts)
+    opts.add_argument("--lang=id-ID")
+    if headless:
+        opts.add_argument("--headless=new")
+    driver = webdriver.Chrome(options=opts)
+    if headless:  # samarkan tanda "HeadlessChrome" agar sesi login tetap dikenali
+        ua = driver.execute_script("return navigator.userAgent").replace("HeadlessChrome", "Chrome")
+        driver.execute_cdp_cmd("Network.setUserAgentOverride", {"userAgent": ua})
+    driver.set_page_load_timeout(60)
+    return driver
+
+
+def login():
+    """Sekali saja: buka tiap profil dengan jendela terlihat untuk login manual."""
+    for profile_dir in CHROME_PROFILES:
+        driver = create_driver(profile_dir, headless=False)
+        driver.get(f"https://www.blogger.com/blog/posts/{BLOG_ID}")
+        input(f"Login di jendela {os.path.basename(profile_dir)}, lalu tekan Enter di sini... ")
+        safe_quit_driver(driver)
 
 
 def is_limit_or_auth_error(driver) -> bool:
@@ -104,40 +129,6 @@ def strip_html(text: str) -> str:
     return re.sub(r"<[^>]+>", " ", text or "").strip()
 
 
-def load_raw_map() -> dict:
-    """Muat raw_articles.json sebagai cadangan isi berita penuh berdasarkan id atau url."""
-    raw_map = {}
-    if not os.path.exists(RAW_FILE):
-        return raw_map
-    try:
-        with open(RAW_FILE, "r", encoding="utf-8") as f:
-            raw_list = json.load(f)
-        for art in raw_list:
-            if art.get("id"):
-                raw_map[art["id"]] = art
-            if art.get("url"):
-                raw_map[art["url"]] = art
-    except Exception:
-        pass
-    return raw_map
-
-
-def build_full_html_from_raw(raw_art: dict) -> str:
-    region = (raw_art.get("region") or "Indonesia").upper()
-    raw_content = (raw_art.get("raw_content") or "").strip()
-    paras = [p.strip() for p in re.split(r"\n\s*\n+", raw_content) if len(p.strip()) >= 18]
-    if not paras:
-        return ""
-    html_parts = []
-    for i, p in enumerate(paras):
-        esc = html.escape(p)
-        if i == 0:
-            html_parts.append(f"<p><strong>{html.escape(region)}, Liputan Kabar Kota</strong> — {esc}</p>")
-        else:
-            html_parts.append(f"<p>{esc}</p>")
-    return "\n".join(html_parts)
-
-
 def download_image_as_data_uri(img_url: str) -> str | None:
     """Unduh gambar dan konversi ke base64 data URI agar pasti tampil di Blogger."""
     try:
@@ -159,8 +150,18 @@ def download_image_as_data_uri(img_url: str) -> str | None:
             data = resp.read()
             if not data or len(data) < 1024:
                 return None
-            if len(data) > 2_500_000:
-                return img_url
+            try:  # perkecil foto besar agar unggah ke Blogger stabil
+                from PIL import Image, ImageOps
+                im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+                im.thumbnail((1280, 1280))
+                out = io.BytesIO()
+                im.save(out, "JPEG", quality=85)
+                return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode("ascii")
+            except ImportError:
+                pass
+            except Exception as e:
+                print(f"  [WARN] Bukan gambar valid: {e}")
+                return None
             content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
             if not content_type.startswith("image/"):
                 guessed, _ = mimetypes.guess_type(img_url)
@@ -182,12 +183,11 @@ def resolve_valid_image_src(images: list) -> str | None:
         data_uri = download_image_as_data_uri(url)
         if data_uri:
             return data_uri
-    first = images[0].strip() if isinstance(images[0], str) else ""
-    return first if first.startswith("http") else None
+    return None  # tidak memakai hotlink dari situs sumber
 
 
-def build_post_html(item: dict, raw_map: dict) -> str:
-    """Bangun full HTML artikel bersih TANPA schema JSON-LD. Jika hasil queue pendek, gabungkan dengan isi penuh raw_articles.json."""
+def build_post_html(item: dict) -> str | None:
+    """Bangun full HTML artikel bersih TANPA schema JSON-LD dan TANPA double dateline."""
     parts = []
     title = html.escape(item.get("seo_title", "").strip())
     alt = html.escape(item.get("image_alt", item.get("seo_title", "")).strip())
@@ -195,6 +195,8 @@ def build_post_html(item: dict, raw_map: dict) -> str:
 
     images = item.get("images", [])
     img_src = resolve_valid_image_src(images)
+    if not img_src:
+        return None
     if img_src:
         fig_html = (
             f'<figure class="separator" style="clear:both;text-align:center;margin:0 0 18px 0;">'
@@ -212,14 +214,7 @@ def build_post_html(item: dict, raw_map: dict) -> str:
     article_html = (item.get("article_html") or "").strip()
     article_html = re.sub(r"<script[^>]*ld\+json[^>]*>.*?</script>", "", article_html, flags=re.IGNORECASE | re.DOTALL).strip()
 
-    # Cek apakah hasil edit terpotong dibanding raw_articles.json
-    raw_art = raw_map.get(item.get("id")) or raw_map.get(item.get("source_url"))
-    if raw_art:
-        raw_len = len(strip_html(raw_art.get("raw_content", "")))
-        cur_len = len(strip_html(article_html))
-        if raw_len > 0 and cur_len < int(raw_len * 0.65):
-            print(f"  [MERGE-RAW] Isi queue pendek ({cur_len}/{raw_len} char), menggabungkan dengan isi penuh hasil scrape.")
-            article_html = build_full_html_from_raw(raw_art)
+    article_html = re.sub(r"<img\b[^>]*>", "", article_html, flags=re.IGNORECASE)  # hanya 1 foto
 
     if article_html:
         parts.append(article_html)
@@ -359,6 +354,29 @@ def inject_full_html(driver, html_content: str) -> bool:
     return False
 
 
+def fill_labels(driver, labels) -> bool:
+    selector = "textarea[aria-label*='label' i], input[aria-label*='label' i]"
+
+    def visible():
+        return [e for e in driver.find_elements(By.CSS_SELECTOR, selector) if e.is_displayed()]
+
+    if not visible():
+        driver.execute_script("""
+            const el = Array.from(document.querySelectorAll('span, div'))
+                .find(e => (e.innerText || '').trim().toLowerCase() === 'label' && e.offsetParent);
+            if (el) el.click();
+        """)
+        time.sleep(1)
+    fields = visible()
+    if not fields:
+        return False
+    fields[0].click()
+    fields[0].send_keys(", ".join(labels) + ",")
+    fields[0].send_keys(Keys.TAB)
+    time.sleep(1)
+    return True
+
+
 def fill_search_description(driver, meta_desc: str):
     if not meta_desc:
         return
@@ -386,7 +404,151 @@ def fill_search_description(driver, meta_desc: str):
         pass
 
 
-def post_to_blogger(driver, item: dict, raw_map: dict) -> str:
+def handle_base64_modal_if_present(driver, max_wait: int = 25):
+    """Tutup popup 'Mengupload gambar base64' dan tunggu hingga upload ke server Blogger selesai."""
+    clicked_modal = False
+    for _ in range(5):
+        found = driver.execute_script("""
+            const dialogs = Array.from(document.querySelectorAll('div[role="dialog"], div[role="alertdialog"]'));
+            for (const dlg of dialogs) {
+                const txt = (dlg.innerText || '').toLowerCase();
+                if (txt.includes('base64') || txt.includes('mengupload gambar') || txt.includes('uploading')) {
+                    const btns = Array.from(dlg.querySelectorAll('div[role="button"], button, span'));
+                    for (const el of btns) {
+                        const bt = (el.innerText || el.textContent || '').trim().toLowerCase();
+                        if (bt === 'konfirmasi' || bt === 'confirm' || bt === 'ok') {
+                            const target = el.closest('[role="button"], button') || el;
+                            target.click();
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        """)
+        if found:
+            clicked_modal = True
+            print("  [DEBUG] Popup 'Mengupload gambar base64' terdeteksi & dikonfirmasi. Menunggu upload selesai...")
+            break
+        time.sleep(1)
+
+    if not clicked_modal:
+        return
+
+    end_time = time.time() + max_wait
+    while time.time() < end_time:
+        still_uploading = driver.execute_script("""
+            const dialogs = Array.from(document.querySelectorAll('div[role="dialog"], div[role="alertdialog"]'));
+            for (const dlg of dialogs) {
+                const txt = (dlg.innerText || '').toLowerCase();
+                if (txt.includes('base64') || txt.includes('mengupload gambar') || txt.includes('uploading')) {
+                    return true;
+                }
+            }
+            const cmEl = document.querySelector('.CodeMirror');
+            if (cmEl && cmEl.CodeMirror) {
+                const val = cmEl.CodeMirror.getValue() || '';
+                if (val.includes('data:image/')) return true;
+            }
+            return false;
+        """)
+        if not still_uploading:
+            print("  [DEBUG] Upload gambar base64 ke server Blogger selesai.")
+            break
+        time.sleep(1.5)
+
+
+def photo_on_blogger(driver) -> bool:
+    """True bila editor berisi tepat 1 foto yang sudah dihosting Blogger."""
+    srcs = driver.execute_script("""
+        const el = document.querySelector('.CodeMirror');
+        if (!el || !el.CodeMirror) return [];
+        const doc = new DOMParser().parseFromString(el.CodeMirror.getValue(), 'text/html');
+        return Array.from(doc.images).map(i => i.getAttribute('src') || '');
+    """)
+    return len(srcs) == 1 and bool(re.search(r"blogger\.googleusercontent\.com|bp\.blogspot\.com", srcs[0]))
+
+
+def click_publish_and_confirm(driver) -> bool:
+    """Klik Publikasikan di pojok kanan atas, tangani popup base64 jika muncul, lalu Konfirmasi publikasi."""
+    for attempt in range(2):
+        handle_base64_modal_if_present(driver, max_wait=20)
+
+        # Cari tombol Publikasikan tanpa batasan rect.top < 150
+        clicked_pub = driver.execute_script("""
+            const candidates = Array.from(document.querySelectorAll('div[role="button"], button, span'));
+            for (const el of candidates) {
+                const txt = (el.innerText || el.textContent || '').trim().toLowerCase();
+                const aria = (el.getAttribute('aria-label') || '').trim().toLowerCase();
+                if (
+                    aria === 'publikasikan' ||
+                    aria === 'publish' ||
+                    txt.includes('publikasikan') ||
+                    txt.includes('publish')
+                ) {
+                    const target = el.closest('[role="button"], button') || el;
+                    const rect = target.getBoundingClientRect();
+                    if (rect.width > 40 && rect.height > 20 && rect.left > window.innerWidth * 0.5 && rect.top < 300) {
+                        target.click();
+                        return true;
+                    }
+                }
+            }
+            return false;
+        """)
+        if not clicked_pub:
+            print("  [DEBUG] Tombol Publikasikan tidak ditemukan.")
+            return False
+
+        time.sleep(2.5)
+        handle_base64_modal_if_present(driver, max_wait=60)
+        if not photo_on_blogger(driver):
+            print("  [DEBUG] Foto belum tersimpan di server Blogger; publikasi ditahan (tetap draf).")
+            driver.find_element(By.TAG_NAME, "body").send_keys(Keys.ESCAPE)
+            time.sleep(5)
+            continue
+
+        dialog_type = driver.execute_script("""
+            const dialogs = Array.from(document.querySelectorAll('div[role="dialog"], div[role="alertdialog"]'));
+            for (const dlg of dialogs) {
+                const txt = (dlg.innerText || '').toLowerCase();
+                const btns = Array.from(dlg.querySelectorAll('div[role="button"], button, span'));
+                const confirmBtn = btns.find(el => {
+                    const bt = (el.innerText || el.textContent || '').trim().toLowerCase();
+                    return bt === 'konfirmasi' || bt === 'confirm';
+                });
+                if (!confirmBtn) continue;
+                const target = confirmBtn.closest('[role="button"], button') || confirmBtn;
+                target.click();
+                if (txt.includes('base64') || txt.includes('mengupload gambar') || txt.includes('uploading')) {
+                    return 'BASE64';
+                }
+                return 'PUBLISH';
+            }
+            return 'NONE';
+        """)
+
+        if dialog_type == "BASE64":
+            print("  [DEBUG] Dialog base64 muncul saat klik Publikasikan, menunggu selesai lalu coba publish ulang...")
+            handle_base64_modal_if_present(driver, max_wait=25)
+            continue
+        elif dialog_type == "PUBLISH":
+            time.sleep(4)
+            return True
+        else:
+            time.sleep(2)
+            if "/blog/posts/" in (driver.current_url or ""):
+                return True
+
+    print("  [DEBUG] Tombol Konfirmasi publikasi tidak ditemukan setelah 2 percobaan.")
+    return False
+
+
+def post_to_blogger(driver, item: dict) -> str:
+    html_content = build_post_html(item)
+    if not html_content:
+        print("  [SKIP] Foto tidak bisa diunduh; berita tidak dipublikasikan tanpa foto.")
+        return "FAIL"
     wait = WebDriverWait(driver, 30)
     driver.get(f"https://www.blogger.com/blog/posts/{BLOG_ID}")
     time.sleep(4)
@@ -421,40 +583,25 @@ def post_to_blogger(driver, item: dict, raw_map: dict) -> str:
         print("  [WARN] Gagal pindah ke Tampilan HTML / CodeMirror tidak ditemukan.")
         return "FAIL"
 
-    html_content = build_post_html(item, raw_map)
     if not inject_full_html(driver, html_content):
         return "FAIL"
     time.sleep(2)
 
-    labels = item.get("labels", [])
-    if labels:
-        try:
-            label_input = driver.find_element(By.CSS_SELECTOR, "input[aria-label*='label' i], input[aria-label*='Label' i]")
-            label_input.click()
-            label_input.send_keys(", ".join(labels))
-            label_input.send_keys(Keys.ENTER)
-            time.sleep(1)
-        except Exception:
-            pass
+    if not fill_labels(driver, item.get("labels", [])):
+        print("  [WARN] Kolom label tidak ditemukan; berita ditahan sebagai draf.")
+        return "FAIL"
 
     fill_search_description(driver, item.get("meta_description", ""))
 
-    try:
-        pub_btn = wait.until(
-            EC.element_to_be_clickable(
-                (By.XPATH, "//span[contains(.,'Publikasikan') or contains(.,'Publish')]/ancestor::*[@role='button' or self::button]")
-            )
-        )
-        driver.execute_script("arguments[0].click();", pub_btn)
-        time.sleep(2.5)
+    if item.get("status") == "draf":
+        time.sleep(20)  # beri waktu simpan otomatis Blogger
+        return "DRAFT"
 
-        confirm_btn = wait.until(
-            EC.element_to_be_clickable(
-                (By.XPATH, "//div[@role='dialog']//span[contains(.,'Konfirmasi') or contains(.,'Confirm')]/ancestor::*[@role='button' or self::button]")
-            )
-        )
-        driver.execute_script("arguments[0].click();", confirm_btn)
-        time.sleep(4)
+    try:
+        if not click_publish_and_confirm(driver):
+            if is_limit_or_auth_error(driver):
+                return "LIMIT"
+            return "FAIL"
     except Exception as e:
         print(f"  [DEBUG] Gagal menekan tombol Publikasikan/Konfirmasi: {e}")
         if is_limit_or_auth_error(driver):
@@ -468,16 +615,7 @@ def post_to_blogger(driver, item: dict, raw_map: dict) -> str:
 
 
 def main():
-    sync_queue_from_github()
-
-    if not os.path.exists(QUEUE_FILE):
-        print("queue.json tidak ditemukan.")
-        return
-
-    with open(QUEUE_FILE, "r", encoding="utf-8") as f:
-        queue = json.load(f)
-
-    raw_map = load_raw_map()
+    queue = load_queue_from_github()
 
     posted_ids = set()
     if os.path.exists(POSTED_LOG):
@@ -487,8 +625,8 @@ def main():
             except json.JSONDecodeError:
                 posted_ids = set()
 
-    pending = [q for q in queue if q.get("id") not in posted_ids]
-    print(f"[INFO] Total queue: {len(queue)} | Belum di-upload: {len(pending)} | Raw backup loaded: {len(raw_map)//2}")
+    pending = [q for q in queue if q.get("versi") == 3 and q.get("id") not in posted_ids]
+    print(f"[INFO] Total queue: {len(queue)} | Belum di-upload: {len(pending)}")
     if not pending:
         return
 
@@ -505,18 +643,22 @@ def main():
             while idx < len(pending):
                 item = pending[idx]
                 print(f"[UPLOAD via {profile_name}] {item['seo_title']}")
-                status = post_to_blogger(driver, item, raw_map)
+                status = post_to_blogger(driver, item)
 
-                if status == "OK":
+                if status in ("OK", "DRAFT"):
                     posted_ids.add(item["id"])
                     with open(POSTED_LOG, "w", encoding="utf-8") as f:
                         json.dump(list(posted_ids), f, indent=2)
-                    print("  [OK] Berhasil dipublikasikan.")
+                    print("  [OK] Berhasil dipublikasikan." if status == "OK" else "  [DRAF] Disimpan sebagai draf, mohon ditinjau.")
                     idx += 1
                 elif status == "LIMIT":
                     print(f"  [LIMIT/LOGIN] {profile_name} kena limit atau butuh login. Ganti ke akun berikutnya...")
                     break
                 else:
+                    try:
+                        driver.save_screenshot(f"error_{item['id']}.png")
+                    except Exception:
+                        pass
                     print("  [SKIP] Gagal upload item ini, lanjut item berikutnya.")
                     idx += 1
         except Exception as e:
@@ -529,4 +671,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    login() if "--login" in sys.argv else main()

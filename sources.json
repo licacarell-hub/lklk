@@ -81,5 +81,34 @@
       "category": "Ketenagakerjaan",
       "region": "Indonesia"
     }
+  ],
+  "internasional": [
+    {
+      "name": "The White House (Amerika Serikat)",
+      "feed": "https://www.whitehouse.gov/news/feed/",
+      "url": "https://www.whitehouse.gov/news/feed/",
+      "category": "Internasional",
+      "region": "Internasional",
+      "negara": "Amerika Serikat",
+      "bahasa": "en"
+    },
+    {
+      "name": "GOV.UK (Pemerintah Inggris)",
+      "feed": "https://www.gov.uk/search/news-and-communications.atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom",
+      "category": "Internasional",
+      "region": "Internasional",
+      "negara": "Inggris",
+      "bahasa": "en"
+    },
+    {
+      "name": "UN News (PBB)",
+      "feed": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "category": "Internasional",
+      "region": "Internasional",
+      "negara": "Dunia",
+      "bahasa": "en"
+    }
   ]
 }
