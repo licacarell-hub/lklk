@@ -1,11 +1,13 @@
 import json
 import os
 import re
+import ssl
 import time
+import hashlib
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.utils import parsedate_to_datetime
-import hashlib
 from urllib.parse import urljoin, urlparse
 from datetime import datetime, timedelta, timezone
 
@@ -20,8 +22,21 @@ SOURCES_FILE = "sources.json"
 RAW_OUTPUT = "raw_articles.json"
 
 MAX_AGE_DAYS = 10
-MAX_ARTICLES_PER_SOURCE = 100
-MAX_FEED_PER_SOURCE = 50
+MAX_ARTICLES_PER_SOURCE = 50
+MAX_FEED_PER_SOURCE = 25
+MAX_WORKERS = 8
+
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
+}
 
 BLOCKED_URL_PATTERNS = re.compile(
     r"(^|/)(profil|visi-misi|struktur-organisasi|unduhan|download|layanan|agenda|galeri|foto|video|"
@@ -46,6 +61,18 @@ INDO_MONTHS = {
 }
 
 
+def fetch_html_fast(url: str, timeout: int = 12) -> str | None:
+    """Ambil HTML super cepat via HTTP tanpa membuka Chrome."""
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            if resp.status == 200:
+                return resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return None
+    return None
+
+
 def create_headless_driver():
     opts = Options()
     opts.add_argument("--headless=new")
@@ -53,13 +80,10 @@ def create_headless_driver():
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
     opts.add_argument("--window-size=1366,768")
-    opts.add_argument(
-        "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-    )
+    opts.add_argument(f"user-agent={HEADERS['User-Agent']}")
     opts.page_load_strategy = "eager"
     driver = webdriver.Chrome(options=opts)
-    driver.set_page_load_timeout(45)
+    driver.set_page_load_timeout(30)
     return driver
 
 
@@ -74,7 +98,6 @@ def safe_quit_driver(driver):
         driver.quit()
     except Exception:
         pass
-
 
 
 def is_driver_alive(driver) -> bool:
@@ -95,41 +118,18 @@ def ensure_driver(driver):
     return driver
 
 
-def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
+def load_full_html(driver, url: str, wait_sec: int = 1) -> str:
+    """Fallback Selenium cepat (tanpa tunggu 12 detik)."""
     try:
         driver.get(url)
     except TimeoutException:
-        print("  [WARN] Halaman lambat, memakai isi yang sudah termuat.")
+        pass
     time.sleep(wait_sec)
-    # Scroll bertahap untuk memicu lazy-load paragraf & gambar berita
-    for pos in (0.25, 0.5, 0.75, 1.0):
-        driver.execute_script(f"window.scrollTo(0, document.body.scrollHeight * {pos});")
-        time.sleep(0.5)
-    # Klik tombol "Baca Selengkapnya" / "Read More" / "Lihat Semua" bila ada di dalam artikel
     try:
-        driver.execute_script("""
-            const btns = Array.from(document.querySelectorAll('button, a'));
-            for (const b of btns) {
-                const t = (b.innerText || '').trim().toLowerCase();
-                if (t === 'baca selengkapnya' || t === 'selengkapnya' || t === 'load more' || t === 'read more') {
-                    const rect = b.getBoundingClientRect();
-                    if (rect.width > 0 && rect.height > 0 && rect.top < 3000) {
-                        b.click();
-                    }
-                }
-            }
-        """)
-        time.sleep(0.8)
+        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+        time.sleep(0.3)
     except Exception:
         pass
-    # Tunggu sampai teks halaman berhenti bertambah (situs yang dirender JavaScript)
-    last = -1
-    for _ in range(12):
-        size = driver.execute_script("return document.body ? document.body.innerText.length : 0")
-        if size == last and size > 500:
-            break
-        last = size
-        time.sleep(1)
     return driver.page_source
 
 
@@ -220,7 +220,6 @@ def extract_paragraphs_from_container(container) -> list[str]:
     def flush():
         nonlocal link_len
         text = " ".join("".join(buf).split())
-        # Blok pendek yang hampir seluruhnya tautan = daftar berita lain
         if text and not (len(text) < 200 and link_len > 0.8 * len(text)):
             blocks.append(text)
         buf.clear()
@@ -250,10 +249,10 @@ def extract_paragraphs_from_container(container) -> list[str]:
 
 
 def find_content(soup):
-    """Selector khusus isi artikel didahulukan; <main>/<article> hanya cadangan."""
-    selectors = ["div[itemprop='articleBody']", ".govspeak", ".field--name-field-text-column", ".entry-content", ".post-content", ".td-post-content",
-                 ".article-content", ".detail-content", ".isi-berita", ".content-detail",
-                 ".single-content", ".news-content", ".body-content", "article", "main", "body"]
+    selectors = ["div[itemprop='articleBody']", ".govspeak", ".field--name-field-text-column",
+                 ".entry-content", ".post-content", ".td-post-content", ".article-content",
+                 ".detail-content", ".isi-berita", ".content-detail", ".single-content",
+                 ".news-content", ".body-content", "article", "main", "body"]
     for sel in selectors:
         found = [(c, extract_paragraphs_from_container(c)) for c in soup.select(sel)]
         if found:
@@ -267,10 +266,7 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime,
                     extra_pages=()) -> dict | None:
     soup = BeautifulSoup(html, "html.parser")
     pub_dt = source_meta.get("feed_date") or extract_published_date(soup, url)
-    if not pub_dt:
-        print("    alasan: tanggal terbit tidak ditemukan")
-        return None
-    if pub_dt < cutoff_dt:
+    if not pub_dt or pub_dt < cutoff_dt:
         return None
 
     title_el = soup.select_one("meta[property='og:title']") or soup.select_one("h1")
@@ -293,7 +289,6 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime,
         noise.decompose()
     container, paras = find_content(soup)
     if not container:
-        print("    alasan: isi berita kurang dari 500 karakter")
         return None
     for img in container.find_all("img"):
         src = img.get("data-src") or img.get("data-lazy-src") or img.get("src") or ""
@@ -302,14 +297,13 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime,
     images = [i for i in dict.fromkeys(images)
               if not re.search(r"logo|icon|avatar|banner|emoji|gravatar|default", i, re.I)]
 
-    for page_html in extra_pages:  # artikel WordPress yang dibagi beberapa halaman
+    for page_html in extra_pages:
         page = BeautifulSoup(page_html, "html.parser")
         for noise in page.select(NOISE):
             noise.decompose()
         paras = bu.clean_paragraphs(paras + find_content(page)[1])
 
     if len(paras) < 3:
-        print("    alasan: paragraf kurang dari 3")
         return None
     return {
         "versi": bu.VERSI,
@@ -328,18 +322,22 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime,
     }
 
 
-def scrape_one(driver, url, src, cutoff_dt):
-    html = load_full_html(driver, url, wait_sec=2)
-    links = BeautifulSoup(html, "html.parser").select(".page-links a[href], a.post-page-numbers[href]")
-    pages = [p for p in dict.fromkeys(urljoin(url, a["href"]) for a in links) if p != url]
-    extra = [load_full_html(driver, p, wait_sec=2) for p in pages[:5]]
-    return extract_article(html, url, src, cutoff_dt, extra)
+def fetch_and_extract_fast(art_url: str, src: dict, cutoff_dt: datetime, feed_date=None):
+    html_text = fetch_html_fast(art_url, timeout=12)
+    if not html_text or len(html_text) < 800:
+        return None
+    meta = {**src, "feed_date": feed_date} if feed_date else src
+    return extract_article(html_text, art_url, meta, cutoff_dt)
 
 
-def read_feed(feed_url):
-    """Baca RSS/Atom resmi -> {url: tanggal terbit (UTC)}."""
-    req = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0 LiputanKabarKota"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+def scrape_one_selenium(driver, url: str, src: dict, cutoff_dt: datetime):
+    html_text = load_full_html(driver, url, wait_sec=1)
+    return extract_article(html_text, url, src, cutoff_dt)
+
+
+def read_feed(feed_url: str):
+    req = urllib.request.Request(feed_url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20, context=SSL_CTX) as resp:
         root = ET.fromstring(resp.read())
     items = {}
     for node in root.iter():
@@ -372,7 +370,7 @@ def main():
         sources = json.load(f)
 
     cutoff_dt = datetime.now() - timedelta(days=MAX_AGE_DAYS)
-    print(f"[INFO] Scrape {MAX_AGE_DAYS} hari terakhir (sejak {cutoff_dt.strftime('%Y-%m-%d')}) | Maks/sumber: {MAX_ARTICLES_PER_SOURCE}")
+    print(f"[INFO] Mode HYBRID CEPAT (HTTP {MAX_WORKERS} thread + Fallback Selenium) | {MAX_AGE_DAYS} hari terakhir | Maks/sumber: {MAX_ARTICLES_PER_SOURCE}")
 
     existing = []
     seen_urls = set()
@@ -388,7 +386,6 @@ def main():
     new_count = 0
 
     try:
-        driver = create_headless_driver()
         source_list = []
         if isinstance(sources, dict):
             for grp in sources.values():
@@ -404,68 +401,74 @@ def main():
                 continue
             base_domain = src.get("base_domain") or urlparse(list_url).netloc
             print(f"\n[SCAN] {name} ({src.get('region', '-')}) -> {list_url}")
-            driver = ensure_driver(driver)
 
+            # 1. FEED INTERNASIONAL (RSS/Atom) - Super cepat 8 thread
             if src.get("feed"):
                 try:
                     recent = datetime.now() - timedelta(days=3)
                     fresh = [(u, d) for u, d in read_feed(src["feed"]).items() if d >= recent and u not in seen_urls]
                     print(f"  {len(fresh)} berita baru di feed")
-                    for art_url, date in fresh[:MAX_FEED_PER_SOURCE]:
-                        try:
-                            driver = ensure_driver(driver)
-                            art = scrape_one(driver, art_url, {**src, "feed_date": date}, recent)
-                            if art:
-                                existing = [a for a in existing if a.get("url") != art_url] + [art]
-                                seen_urls.add(art_url)
-                                new_count += 1
-                                print(f"  [OK] {art['raw_title'][:65]}")
-                            else:
-                                print(f"  [SKIP] {art_url}")
-                        except Exception as e:
-                            print(f"  [ERR-ART] {art_url}: {e}")
-                            if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
-                                driver = ensure_driver(None)
+                    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+                        futures = {
+                            pool.submit(fetch_and_extract_fast, u, src, recent, d): (u, d)
+                            for u, d in fresh[:MAX_FEED_PER_SOURCE]
+                        }
+                        for fut in as_completed(futures):
+                            art_url, _ = futures[fut]
+                            try:
+                                art = fut.result()
+                                if art:
+                                    existing = [a for a in existing if a.get("url") != art_url] + [art]
+                                    seen_urls.add(art_url)
+                                    new_count += 1
+                                    print(f"  [OK-FEED] {art['raw_title'][:65]}")
+                            except Exception as e:
+                                print(f"  [ERR-FEED] {art_url}: {e}")
                 except Exception as e:
                     print(f"  [ERR-SRC] feed {src['feed']}: {e}")
                 continue
 
-            try:
-                index_html = load_full_html(driver, list_url, wait_sec=3)
-                index_soup = BeautifulSoup(index_html, "html.parser")
-                links = []
-                for a in index_soup.find_all("a", href=True):
-                    full_url = urljoin(list_url, a["href"].split("#")[0].strip())
-                    if is_valid_news_url(full_url, base_domain) and full_url not in seen_urls and full_url not in links:
-                        links.append(full_url)
+            # 2. HALAMAN INDEKS LOKAL/NASIONAL - HTTP dulu, fallback Selenium jika gagal
+            index_html = fetch_html_fast(list_url, timeout=12)
+            if not index_html or len(index_html) < 1000:
+                try:
+                    driver = ensure_driver(driver)
+                    index_html = load_full_html(driver, list_url, wait_sec=2)
+                except Exception as e:
+                    print(f"  [ERR-SRC] {list_url}: {e}")
+                    continue
 
-                # Scrape ulang data lama (mungkin terpotong) dari sumber yang sama
-                links = [a["url"] for a in existing
-                         if a.get("source") == name and a.get("versi") != bu.VERSI] + links
-                links = list(dict.fromkeys(links))
-                print(f"  Ditemukan {len(links)} tautan calon berita")
-                if not links:
-                    print("  [PERIKSA] 0 tautan: alamat daftar berita di sources.json mungkin sudah berubah")
+            index_soup = BeautifulSoup(index_html, "html.parser")
+            links = []
+            for a in index_soup.find_all("a", href=True):
+                full_url = urljoin(list_url, a["href"].split("#")[0].strip())
+                if is_valid_news_url(full_url, base_domain) and full_url not in seen_urls and full_url not in links:
+                    links.append(full_url)
 
-                for art_url in links[:MAX_ARTICLES_PER_SOURCE]:
+            links = [a["url"] for a in existing
+                     if a.get("source") == name and a.get("versi") != bu.VERSI] + links
+            links = list(dict.fromkeys(links))
+            print(f"  Ditemukan {len(links)} tautan calon berita")
+            if not links:
+                continue
+
+            # 3. TARIK ARTIKEL PARALEL 8 THREAD VIA HTTP
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+                futures = {
+                    pool.submit(fetch_and_extract_fast, u, src, cutoff_dt): u
+                    for u in links[:MAX_ARTICLES_PER_SOURCE]
+                }
+                for fut in as_completed(futures):
+                    art_url = futures[fut]
                     try:
-                        driver = ensure_driver(driver)
-                        art = scrape_one(driver, art_url, src, cutoff_dt)
+                        art = fut.result()
                         if art:
                             existing = [a for a in existing if a.get("url") != art_url] + [art]
                             seen_urls.add(art_url)
                             new_count += 1
-                            print(f"  [OK] {art['raw_title'][:65]}... ({len(art['raw_content'])} char | {art['published_at'][:10]})")
-                        else:
-                            print(f"  [SKIP] >{MAX_AGE_DAYS} hari / non-berita / konten pendek: {art_url}")
+                            print(f"  [OK-FAST] {art['raw_title'][:65]}... ({len(art['raw_content'])} char | {art['published_at'][:10]})")
                     except Exception as e:
                         print(f"  [ERR-ART] {art_url}: {e}")
-                        if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
-                            driver = ensure_driver(None)
-            except Exception as e:
-                print(f"  [ERR-SRC] {list_url}: {e}")
-                if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
-                    driver = ensure_driver(None)
     finally:
         safe_quit_driver(driver)
 

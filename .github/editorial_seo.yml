@@ -1,0 +1,74 @@
+name: Editorial KEJ & SEO Processor
+
+on:
+  push:
+    paths:
+      - "raw_articles.json"
+  schedule:
+    - cron: "20 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lkk-editorial
+  cancel-in-progress: false
+
+jobs:
+  editorial-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OLLAMA_URL: http://127.0.0.1:11434/api/generate
+      OLLAMA_MODEL: qwen2.5:3b
+      OLLAMA_TRANSLATE_MODEL: qwen2.5:7b
+      OLLAMA_MODELS: /home/runner/ollama-models
+      TINJAU_LUAR_NEGERI: "1"   # "0" = berita luar negeri langsung terbit
+      BATCH_LIMIT: "4"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cek berita menunggu
+        id: cek
+        run: |
+          python -c "import github_editorial_seo as g; print('jumlah=%d' % len(g.pending_articles()[0]))" >> "$GITHUB_OUTPUT"
+
+      - name: Cache model Ollama
+        if: steps.cek.outputs.jumlah != '0'
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ollama-models
+          key: ollama-qwen25-3b-7b-v1
+
+      - name: Pasang dan jalankan Ollama
+        if: steps.cek.outputs.jumlah != '0'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
+          ollama pull "$OLLAMA_MODEL"
+          ollama pull "$OLLAMA_TRANSLATE_MODEL"
+
+      - name: Olah berita
+        if: steps.cek.outputs.jumlah != '0'
+        timeout-minutes: 90
+        run: python -u github_editorial_seo.py
+
+      - name: Simpan hasil (termasuk bila waktu habis)
+        if: always() && steps.cek.outputs.jumlah != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f queue.json ] && git add queue.json
+          [ -f gagal.json ] && git add gagal.json
+          git diff --cached --quiet && exit 0
+          git commit -m "feat(editorial): update queue.json [skip ci]"
+          git pull --rebase origin main && git push origin main
