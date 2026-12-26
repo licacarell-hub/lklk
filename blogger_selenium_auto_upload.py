@@ -1,7 +1,13 @@
+import base64
+import html
 import json
+import mimetypes
 import os
 import subprocess
 import time
+import urllib.request
+from urllib.parse import urlparse
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
@@ -22,7 +28,9 @@ POSTED_LOG = "posted_ids.json"
 
 
 def sync_queue_from_github():
-    subprocess.run(["git", "pull", "origin", "main", "--rebase"], check=False)
+    """Ambil queue.json terbaru langsung dari GitHub tanpa error unstaged changes."""
+    subprocess.run(["git", "fetch", "origin", "main"], check=False)
+    subprocess.run(["git", "checkout", "origin/main", "--", QUEUE_FILE], check=False)
 
 
 def clean_profile_locks(profile_dir: str):
@@ -62,127 +70,321 @@ def create_driver(profile_dir: str):
 
 
 def is_limit_or_auth_error(driver) -> bool:
-    """Deteksi apakah akun terkena limit posting Blogger atau minta login ulang."""
+    """Deteksi akurat apakah akun minta login ulang atau benar-benar kena limit publish Blogger."""
     try:
         url = (driver.current_url or "").lower()
         if "accounts.google.com" in url or "servicelogin" in url:
+            print(f"  [DEBUG] Redirect ke login Google: {url}")
             return True
+
         page_text = driver.execute_script(
             "return document.body ? document.body.innerText.toLowerCase() : '';"
         )
-        keywords = [
-            "reached the maximum",
-            "limit",
-            "batas",
-            "too many",
-            "terlalu banyak",
-            "quota",
-            "kuota",
-            "try again later",
-            "coba lagi nanti",
-            "cannot publish",
-            "tidak dapat mempublikasikan",
+        specific_phrases = [
+            "you have reached the maximum number of posts",
+            "you've reached the maximum number of posts",
+            "anda telah mencapai jumlah maksimum postingan",
+            "anda telah mencapai batas postingan",
+            "unable to publish right now",
+            "tidak dapat mempublikasikan saat ini",
+            "too many posts published today",
         ]
-        return any(k in page_text for k in keywords)
+        for phrase in specific_phrases:
+            if phrase in page_text:
+                print(f"  [DEBUG] Terdeteksi pesan limit Blogger: {phrase}")
+                return True
+        return False
     except Exception:
         return False
 
 
-def build_post_html(item: dict) -> str:
-    parts = []
-    images = item.get("images", [])
-    if images:
-        img_url = images[0]
-        alt = item.get("image_alt", item.get("seo_title", "")).replace('"', "'")
-        caption = item.get("image_caption", "")
-        parts.append(
-            f'<figure style="text-align:center;margin:0 0 18px 0;">'
-            f'<img src="{img_url}" alt="{alt}" style="max-width:100%;height:auto;border-radius:6px;" />'
-            + (f'<figcaption style="font-size:13px;color:#555;margin-top:6px;">{caption}</figcaption>' if caption else "")
-            + f'</figure>'
+def download_image_as_data_uri(img_url: str) -> str | None:
+    """Unduh gambar dan konversi ke base64 data URI agar pasti tampil di Blogger."""
+    try:
+        parsed = urlparse(img_url)
+        if not parsed.scheme.startswith("http"):
+            return None
+        req = urllib.request.Request(
+            img_url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+                )
+            },
         )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status != 200:
+                return None
+            data = resp.read()
+            if not data or len(data) < 1024:
+                return None
+            if len(data) > 2_500_000:
+                return img_url
+            content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
+            if not content_type.startswith("image/"):
+                guessed, _ = mimetypes.guess_type(img_url)
+                content_type = guessed if guessed and guessed.startswith("image/") else "image/jpeg"
+            b64 = base64.b64encode(data).decode("ascii")
+            return f"data:{content_type};base64,{b64}"
+    except Exception as e:
+        print(f"  [WARN] Gagal unduh gambar ({img_url}): {e}")
+        return None
 
-    parts.append(item.get("article_html", ""))
 
-    src_name = item.get("source_name", "")
-    src_url = item.get("source_url", "")
-    if src_name and src_url:
+def resolve_valid_image_src(images: list) -> str | None:
+    """Ambil gambar pertama yang valid dan bisa diunduh; fallback ke URL asli jika ada."""
+    if not images:
+        return None
+    for url in images:
+        if not isinstance(url, str) or not url.strip():
+            continue
+        url = url.strip()
+        data_uri = download_image_as_data_uri(url)
+        if data_uri:
+            return data_uri
+    first = images[0].strip() if isinstance(images[0], str) else ""
+    return first if first.startswith("http") else None
+
+
+def build_post_html(item: dict) -> str:
+    """Bangun full HTML artikel bersih TANPA schema JSON-LD (gambar, caption, alt text, isi lengkap, sumber)."""
+    parts = []
+    title = html.escape(item.get("seo_title", "").strip())
+    alt = html.escape(item.get("image_alt", item.get("seo_title", "")).strip())
+    caption = html.escape(item.get("image_caption", "").strip())
+
+    images = item.get("images", [])
+    img_src = resolve_valid_image_src(images)
+    if img_src:
+        fig_html = (
+            f'<figure class="separator" style="clear:both;text-align:center;margin:0 0 18px 0;">'
+            f'<img src="{img_src}" alt="{alt or title}" title="{title}" '
+            f'loading="lazy" style="max-width:100%;height:auto;border-radius:6px;" />'
+        )
+        if caption:
+            fig_html += (
+                f'<figcaption style="font-size:13px;color:#555;margin-top:6px;font-style:italic;">'
+                f'{caption}</figcaption>'
+            )
+        fig_html += "</figure>"
+        parts.append(fig_html)
+
+    article_html = (item.get("article_html") or "").strip()
+    if article_html:
+        parts.append(article_html)
+
+    src_name = html.escape(item.get("source_name", "").strip())
+    src_url = (item.get("source_url") or "").strip()
+    if src_name and src_url.startswith("http"):
         parts.append(
             f'<p style="font-size:13px;color:#666;margin-top:16px;">'
-            f'Sumber: <a href="{src_url}" target="_blank" rel="nofollow noopener">{src_name}</a></p>'
+            f'Sumber: <a href="{html.escape(src_url)}" target="_blank" rel="nofollow noopener">{src_name}</a></p>'
         )
 
-    schema = item.get("schema_json_ld", "")
-    if schema:
-        parts.append(f'<script type="application/ld+json">{schema}</script>')
+    return "\n".join(parts).strip()
 
-    return "\n".join(parts)
+
+def click_new_post_button(driver, timeout: int = 15) -> bool:
+    """Cari dan klik tombol '+ POSTINGAN BARU' / 'NEW POST' secara case-insensitive."""
+    end_time = time.time() + timeout
+    while time.time() < end_time:
+        clicked = driver.execute_script("""
+            const candidates = Array.from(document.querySelectorAll('div[role="button"], button, a, span'));
+            for (const el of candidates) {
+                const txt = (el.innerText || el.textContent || '').trim().toLowerCase();
+                const aria = (el.getAttribute('aria-label') || '').trim().toLowerCase();
+                if (
+                    txt === 'postingan baru' ||
+                    txt === '+ postingan baru' ||
+                    txt === 'new post' ||
+                    txt === '+ new post' ||
+                    aria.includes('postingan baru') ||
+                    aria.includes('new post')
+                ) {
+                    const target = el.closest('[role="button"], button, a') || el;
+                    const rect = target.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        target.click();
+                        return true;
+                    }
+                }
+            }
+            return false;
+        """)
+        if clicked:
+            return True
+        time.sleep(1)
+    return False
+
+
+def ensure_html_view(driver, timeout: int = 12) -> bool:
+    """Pastikan editor Blogger berada di Tampilan HTML (CodeMirror terlihat)."""
+    def is_cm_visible():
+        try:
+            return driver.execute_script("""
+                const cm = document.querySelector('.CodeMirror');
+                if (!cm) return false;
+                const rect = cm.getBoundingClientRect();
+                return rect.width > 0 && rect.height > 0;
+            """)
+        except Exception:
+            return False
+
+    if is_cm_visible():
+        print("  [DEBUG] Editor sudah di Tampilan HTML.")
+        return True
+
+    print("  [DEBUG] Editor masih di Tampilan Menulis/Editorial, berpindah ke Tampilan HTML...")
+    opened_menu = driver.execute_script("""
+        const btns = Array.from(document.querySelectorAll('[role="button"], [role="listbox"], button'));
+        for (const b of btns) {
+            const label = ((b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('data-tooltip') || '')).toLowerCase();
+            if (
+                label.includes('mode edit') ||
+                label.includes('beralih tampilan') ||
+                label.includes('switch view') ||
+                label.includes('tampilan menulis') ||
+                label.includes('compose view') ||
+                label.includes('toggle view')
+            ) {
+                const rect = b.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    b.click();
+                    return true;
+                }
+            }
+        }
+        return false;
+    """)
+
+    if opened_menu:
+        time.sleep(1)
+        driver.execute_script("""
+            const items = Array.from(document.querySelectorAll('[role="menuitem"], [role="option"], span, div'));
+            for (const el of items) {
+                const txt = (el.innerText || el.textContent || '').trim().toLowerCase();
+                if (txt === 'tampilan html' || txt === 'html view') {
+                    const target = el.closest('[role="menuitem"], [role="option"], [role="button"]') || el;
+                    target.click();
+                    return true;
+                }
+            }
+            return false;
+        """)
+
+    end_time = time.time() + timeout
+    while time.time() < end_time:
+        if is_cm_visible():
+            print("  [DEBUG] Berhasil pindah ke Tampilan HTML.")
+            return True
+        time.sleep(0.5)
+
+    return is_cm_visible()
+
+
+def inject_full_html(driver, html_content: str) -> bool:
+    """Suntikkan full HTML ke CodeMirror dan pastikan isinya benar-benar masuk."""
+    res = driver.execute_script(
+        """
+        const cmEl = document.querySelector('.CodeMirror');
+        if (!cmEl || !cmEl.CodeMirror) return { ok: false, len: 0 };
+        const cm = cmEl.CodeMirror;
+        cm.focus();
+        cm.setValue(arguments[0]);
+        cm.save();
+        cm.refresh();
+        const val = cm.getValue() || '';
+        const ta = cmEl.parentElement ? cmEl.parentElement.querySelector('textarea') : null;
+        if (ta) {
+            ta.value = val;
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+            ta.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return { ok: val.length > 50, len: val.length };
+        """,
+        html_content,
+    )
+    if res and res.get("ok"):
+        print(f"  [DEBUG] Full HTML berhasil disuntikkan ke editor ({res.get('len')} karakter).")
+        return True
+    print(f"  [WARN] Gagal menyuntikkan HTML ke CodeMirror (len={res.get('len') if res else 0}).")
+    return False
+
+
+def fill_search_description(driver, meta_desc: str):
+    """Isi kolom Deskripsi Penelusuran (SEO meta description) di panel kanan Blogger jika tersedia."""
+    if not meta_desc:
+        return
+    try:
+        driver.execute_script("""
+            const headers = Array.from(document.querySelectorAll('span, div, button'));
+            for (const el of headers) {
+                const txt = (el.innerText || '').trim().toLowerCase();
+                if (txt === 'deskripsi penelusuran' || txt === 'search description') {
+                    el.click();
+                    break;
+                }
+            }
+        """)
+        time.sleep(0.8)
+        desc_input = driver.find_elements(
+            By.CSS_SELECTOR,
+            "textarea[aria-label*='penelusuran' i], textarea[aria-label*='description' i]"
+        )
+        if desc_input:
+            desc_input[0].clear()
+            desc_input[0].send_keys(meta_desc[:155])
+            time.sleep(0.5)
+    except Exception:
+        pass
 
 
 def post_to_blogger(driver, item: dict) -> str:
     """
     Return:
       "OK"    -> berhasil publish
-      "LIMIT" -> akun kena limit / sesi habis (harus ganti profil ke akun berikutnya)
-      "FAIL"  -> gagal biasa
+      "LIMIT" -> akun benar-benar kena limit / redirect login Google
+      "FAIL"  -> gagal biasa (selector/timeout/loading)
     """
-    wait = WebDriverWait(driver, 25)
+    wait = WebDriverWait(driver, 30)
     driver.get(f"https://www.blogger.com/blog/posts/{BLOG_ID}")
-    time.sleep(3)
+    time.sleep(4)
 
     if is_limit_or_auth_error(driver):
         return "LIMIT"
 
+    print(f"  [DEBUG] URL dashboard: {driver.current_url}")
+    print(f"  [DEBUG] Title halaman: {driver.title}")
+
+    if not click_new_post_button(driver, timeout=15):
+        print(f"  [DEBUG] Tombol '+ POSTINGAN BARU' tidak ditemukan di {driver.current_url}")
+        if is_limit_or_auth_error(driver):
+            return "LIMIT"
+        return "FAIL"
+
+    print("  [DEBUG] Tombol '+ POSTINGAN BARU' berhasil diklik.")
+    time.sleep(4)
+
     try:
-        new_btn = wait.until(
-            EC.element_to_be_clickable(
-                (By.XPATH, "//span[contains(.,'Postingan baru') or contains(.,'New post')]/ancestor::*[@role='button' or self::button]")
-            )
+        title_input = wait.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "input[aria-label='Judul'], input[aria-label='Title']"))
         )
-        new_btn.click()
-        time.sleep(4)
-    except Exception:
-        return "LIMIT"
-
-    title_input = wait.until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "input[aria-label='Judul'], input[aria-label='Title']"))
-    )
-    title_input.clear()
-    title_input.send_keys(item["seo_title"])
-    time.sleep(1)
-
-    try:
-        driver.execute_script("""
-            const cm = document.querySelector('.CodeMirror');
-            if (!cm) {
-                const btns = Array.from(document.querySelectorAll('[aria-label], [data-tooltip]'));
-                const toggle = btns.find(el => {
-                    const t = (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('data-tooltip') || '');
-                    return t.toLowerCase().includes('mode') || t.toLowerCase().includes('view');
-                });
-                if (toggle) toggle.click();
-            }
-        """)
+        title_input.clear()
+        title_input.send_keys(item["seo_title"])
         time.sleep(1)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"  [DEBUG] Kolom judul tidak ditemukan: {e}")
+        return "FAIL"
+
+    if not ensure_html_view(driver, timeout=12):
+        print("  [WARN] Gagal pindah ke Tampilan HTML / CodeMirror tidak ditemukan.")
+        return "FAIL"
 
     html_content = build_post_html(item)
-    injected = driver.execute_script(
-        """
-        const cmEl = document.querySelector('.CodeMirror');
-        if (cmEl && cmEl.CodeMirror) {
-            cmEl.CodeMirror.setValue(arguments[0]);
-            return true;
-        }
-        return false;
-        """,
-        html_content,
-    )
-    if not injected:
-        print("  [WARN] CodeMirror tidak ditemukan. Pastikan editor Blogger disetel ke Tampilan HTML.")
+    if not inject_full_html(driver, html_content):
         return "FAIL"
-    time.sleep(1.5)
+    time.sleep(2)
 
     labels = item.get("labels", [])
     if labels:
@@ -195,21 +397,29 @@ def post_to_blogger(driver, item: dict) -> str:
         except Exception:
             pass
 
-    pub_btn = wait.until(
-        EC.element_to_be_clickable(
-            (By.XPATH, "//span[contains(.,'Publikasikan') or contains(.,'Publish')]/ancestor::*[@role='button' or self::button]")
-        )
-    )
-    pub_btn.click()
-    time.sleep(2)
+    fill_search_description(driver, item.get("meta_description", ""))
 
-    confirm_btn = wait.until(
-        EC.element_to_be_clickable(
-            (By.XPATH, "//div[@role='dialog']//span[contains(.,'Konfirmasi') or contains(.,'Confirm')]/ancestor::*[@role='button' or self::button]")
+    try:
+        pub_btn = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//span[contains(.,'Publikasikan') or contains(.,'Publish')]/ancestor::*[@role='button' or self::button]")
+            )
         )
-    )
-    confirm_btn.click()
-    time.sleep(4)
+        driver.execute_script("arguments[0].click();", pub_btn)
+        time.sleep(2.5)
+
+        confirm_btn = wait.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//div[@role='dialog']//span[contains(.,'Konfirmasi') or contains(.,'Confirm')]/ancestor::*[@role='button' or self::button]")
+            )
+        )
+        driver.execute_script("arguments[0].click();", confirm_btn)
+        time.sleep(4)
+    except Exception as e:
+        print(f"  [DEBUG] Gagal menekan tombol Publikasikan/Konfirmasi: {e}")
+        if is_limit_or_auth_error(driver):
+            return "LIMIT"
+        return "FAIL"
 
     if is_limit_or_auth_error(driver):
         return "LIMIT"

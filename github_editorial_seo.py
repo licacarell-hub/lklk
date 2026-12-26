@@ -20,7 +20,8 @@ def call_ollama(prompt: str) -> str:
         "stream": False,
         "options": {
             "temperature": 0.2,
-            "num_ctx": 4096,
+            "num_ctx": 8192,
+            "num_predict": 2048,
         },
     }).encode("utf-8")
     req = urllib.request.Request(
@@ -36,24 +37,25 @@ def call_ollama(prompt: str) -> str:
 def build_editorial_prompt(article: dict) -> str:
     return f"""
 Anda adalah Editor Senior di media berita Liputan Kabar Kota (https://www.liputankabarkota.com).
-Tugas Anda: menyunting ulang berita mentah berikut agar sesuai Kode Etik Jurnalistik (KEJ), kaidah 5W1H, EYD, dan SEO Google News.
+Tugas Anda: menyunting ulang berita mentah berikut secara LENGKAP DAN UTUH sesuai Kode Etik Jurnalistik (KEJ), kaidah 5W1H, EYD, dan SEO Google News.
 
 ATURAN WAJIB:
 1. Fakta 100% sesuai teks sumber. Dilarang menambah fakta, angka, nama, atau kutipan yang tidak ada di sumber.
 2. Terapkan KEJ: netral, faktual, tidak menghakimi, gunakan asas praduga tak bersalah bila ada kasus hukum.
-3. Jangan memotong isi berita. Pertahankan seluruh detail penting (tanggal, lokasi, pihak terlibat, angka, kutipan).
+3. DILARANG MERINGKAS ATAU MEMOTONG ISI BERITA. Tulis ulang seluruh paragraf sumber secara lengkap — pertahankan semua nama, jabatan, tanggal, lokasi, angka, kutipan langsung, dan detail kegiatan.
 4. Hapus embel-embel sumber lama di akhir paragraf (seperti "(Ak/Ul, Diskomdigi)" atau copyright).
-5. Gunakan Bahasa Indonesia jurnalistik yang rapi, paragraf pendek (2-3 kalimat per paragraf).
+5. Gunakan Bahasa Indonesia jurnalistik yang rapi, paragraf pendek (2-3 kalimat per paragraf), dan sisipkan subjudul <h2> yang relevan secara SEO untuk membagi bagian isi berita yang panjang.
+6. JANGAN sertakan script schema JSON-LD di dalam article_html.
 
 Keluarkan HANYA JSON valid dengan format:
 {{
-  "seo_title": "Judul SEO faktual 55-85 karakter",
+  "seo_title": "Judul SEO faktual 55-85 karakter mengandung kata kunci utama",
   "meta_description": "Ringkasan SEO 140-155 karakter mengandung kata kunci utama",
-  "focus_keywords": ["kata kunci 1", "kata kunci 2", "kata kunci 3"],
+  "focus_keywords": ["kata kunci 1", "kata kunci 2", "kata kunci 3", "kata kunci 4"],
   "labels": ["{article.get('region', 'Jepara')}", "{article.get('category', 'Berita')}"],
   "image_caption": "1 kalimat faktual menjelaskan konteks foto",
   "image_alt": "Alt text singkat deskriptif untuk SEO gambar",
-  "article_html": "<p>Paragraf pembuka 5W1H...</p><p>Paragraf isi...</p>"
+  "article_html": "<p><strong>JEPARA, Liputan Kabar Kota</strong> — Paragraf pembuka 5W1H lengkap...</p><h2>Subjudul SEO Relevan</h2><p>Paragraf isi lengkap...</p>"
 }}
 
 WILAYAH: {article.get('region', 'Indonesia')}
@@ -63,25 +65,6 @@ SUMBER INSTANSI: {article['source']}
 SUMBER ISI:
 {article['raw_content']}
 """.strip()
-
-
-def build_newsarticle_schema(edited: dict, article: dict) -> dict:
-    pub_date = article.get("published_at") or datetime.now().isoformat()
-    return {
-        "@context": "https://schema.org",
-        "@type": "NewsArticle",
-        "headline": edited.get("seo_title", article["raw_title"]),
-        "description": edited.get("meta_description", ""),
-        "image": article.get("images", []),
-        "datePublished": pub_date,
-        "dateModified": datetime.now().isoformat(),
-        "publisher": {
-            "@type": "Organization",
-            "name": "Liputan Kabar Kota",
-            "url": "https://www.liputankabarkota.com",
-        },
-        "mainEntityOfPage": "https://www.liputankabarkota.com",
-    }
 
 
 def extract_json_block(text: str) -> dict | None:
@@ -149,7 +132,6 @@ def main():
                 print(f"[SKIP] Output JSON tidak valid: {art['raw_title']}")
                 continue
 
-            schema = build_newsarticle_schema(edited, art)
             item = {
                 "id": art["id"],
                 "region": art.get("region", "Indonesia"),
@@ -165,14 +147,13 @@ def main():
                 "image_alt": edited.get("image_alt", ""),
                 "article_html": edited["article_html"],
                 "published_at": art.get("published_at", datetime.now().isoformat()),
-                "schema_json_ld": json.dumps(schema, ensure_ascii=False),
                 "processed_at": datetime.now().isoformat(),
             }
             queue.append(item)
             processed_ids.add(art["id"])
             save_queue(queue)
             new_edited += 1
-            print(f"[OK {new_edited}/{min(len(pending), BATCH_LIMIT)}] {item['seo_title']}")
+            print(f"[OK {new_edited}/{min(len(pending), BATCH_LIMIT)}] {item['seo_title']} ({len(item['article_html'])} char)")
         except Exception as e:
             print(f"[ERR] {art.get('raw_title')}: {e}")
 
