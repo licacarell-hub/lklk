@@ -20,8 +20,8 @@ SOURCES_FILE = "sources.json"
 RAW_OUTPUT = "raw_articles.json"
 
 MAX_AGE_DAYS = 10
-MAX_ARTICLES_PER_SOURCE = 50
-MAX_FEED_PER_SOURCE = 25
+MAX_ARTICLES_PER_SOURCE = 100
+MAX_FEED_PER_SOURCE = 50
 
 BLOCKED_URL_PATTERNS = re.compile(
     r"(^|/)(profil|visi-misi|struktur-organisasi|unduhan|download|layanan|agenda|galeri|foto|video|"
