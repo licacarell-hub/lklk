@@ -38,7 +38,8 @@ GARBAGE_LINE_PATTERNS = re.compile(
     r"alamat\s*:|telepon\s*:|telp\.|email\s*:|fax\s*:|jalan\s+raya|"
     r"bagikan artikel|share this|baca juga|artikel terkait|tag\s*:|"
     r"komentar|tinggalkan balasan|powered by|privacy policy|syarat dan ketentuan|"
-    r"klik di sini|download aplikasi|ikuti kami|pengunjung hari ini)",
+    r"klik di sini|download aplikasi|ikuti kami|pengunjung hari ini|"
+    r"berita lainnya|arsip berita|terpopuler|pilihan redaksi)",
     re.IGNORECASE,
 )
 
@@ -88,9 +89,27 @@ def safe_quit_driver(driver):
 def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
     driver.get(url)
     time.sleep(wait_sec)
-    for pos in (0.3, 0.65, 1.0):
+    # Scroll bertahap untuk memicu lazy-load paragraf & gambar berita
+    for pos in (0.25, 0.5, 0.75, 1.0):
         driver.execute_script(f"window.scrollTo(0, document.body.scrollHeight * {pos});")
         time.sleep(0.5)
+    # Klik tombol "Baca Selengkapnya" / "Read More" / "Lihat Semua" bila ada di dalam artikel
+    try:
+        driver.execute_script("""
+            const btns = Array.from(document.querySelectorAll('button, a'));
+            for (const b of btns) {
+                const t = (b.innerText || '').trim().toLowerCase();
+                if (t === 'baca selengkapnya' || t === 'selengkapnya' || t === 'load more' || t === 'read more') {
+                    const rect = b.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0 && rect.top < 3000) {
+                        b.click();
+                    }
+                }
+            }
+        """)
+        time.sleep(0.8)
+    except Exception:
+        pass
     return driver.page_source
 
 
@@ -168,6 +187,27 @@ def clean_paragraph(text: str) -> str:
     return text
 
 
+def extract_paragraphs_from_container(container) -> list[str]:
+    """Ekstrak paragraf secara utuh termasuk <p>, <h2>, <h3>, <blockquote>, <li>, dan teks panjang."""
+    paras = []
+    seen = set()
+    for el in container.find_all(["p", "h2", "h3", "blockquote", "li"]):
+        # Hindari duplikasi jika <p> berada di dalam <blockquote> atau <li>
+        if el.name == "p" and el.find_parent(["blockquote", "li"]):
+            continue
+        txt = clean_paragraph(el.get_text(" ", strip=True))
+        # Ambang batas diturunkan ke 18 char agar kutipan/kalimat pendek tetap ikut utuh
+        if len(txt) < 18:
+            continue
+        if GARBAGE_LINE_PATTERNS.search(txt):
+            continue
+        norm = txt.lower()
+        if norm not in seen:
+            seen.add(norm)
+            paras.append(txt)
+    return paras
+
+
 def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime) -> dict | None:
     soup = BeautifulSoup(html, "html.parser")
     pub_dt = extract_published_date(soup, url)
@@ -187,49 +227,70 @@ def extract_article(html: str, url: str, source_meta: dict, cutoff_dt: datetime)
     if og_img and og_img.get("content"):
         images.append(urljoin(url, og_img["content"].strip()))
 
+    # Hapus elemen noise dengan hati-hati (tidak menghapus tag <article> atau <main>)
     for noise in soup.select(
         "script, style, noscript, iframe, nav, footer, header, aside, "
         ".sidebar, .related, .baca-juga, .share, .social, .breadcrumb, "
-        ".comments, .comment-list, .pagination, .ads, .advertisement"
+        ".comments, .comment-list, .pagination, .ads, .advertisement, .widget"
     ):
         noise.decompose()
 
     selectors = [
-        "article .entry-content", "article .post-content", "div.entry-content",
-        "div.post-content", "div.article-content", "div.detail-content",
-        "div.isi-berita", "div.content-detail", "div.td-post-content",
-        "main article", "article", "main",
+        "article .entry-content",
+        "article .post-content",
+        "div.entry-content",
+        "div.post-content",
+        "div.article-content",
+        "div.detail-content",
+        "div.isi-berita",
+        "div.content-detail",
+        "div.td-post-content",
+        "div.single-content",
+        "div.news-content",
+        "div.body-content",
+        "div[itemprop='articleBody']",
+        "main article",
+        "article",
+        "main",
     ]
 
-    best_content = ""
+    best_paras = []
+    best_len = 0
     best_container = None
+
     for sel in selectors:
-        container = soup.select_one(sel)
-        if not container:
-            continue
-        paras = []
-        for el in container.find_all(["p", "h2", "h3", "li"]):
-            txt = clean_paragraph(el.get_text(" ", strip=True))
-            if len(txt) < 25 or GARBAGE_LINE_PATTERNS.search(txt):
-                continue
-            if txt not in paras:
-                paras.append(txt)
-        joined = "\n\n".join(paras)
-        if len(joined) > len(best_content):
-            best_content = joined
-            best_container = container
+        for container in soup.select(sel):
+            paras = extract_paragraphs_from_container(container)
+            total_len = sum(len(p) for p in paras)
+            if total_len > best_len:
+                best_len = total_len
+                best_paras = paras
+                best_container = container
+
+    # Fallback jika selector utama gagal menemukan teks lengkap (cari div dengan total <p> terpanjang)
+    if best_len < 450:
+        for div in soup.find_all("div"):
+            p_tags = div.find_all("p", recursive=False)
+            if len(p_tags) >= 3:
+                paras = extract_paragraphs_from_container(div)
+                total_len = sum(len(p) for p in paras)
+                if total_len > best_len:
+                    best_len = total_len
+                    best_paras = paras
+                    best_container = div
 
     if best_container:
         for img in best_container.find_all("img"):
-            src = img.get("src") or img.get("data-src") or ""
+            src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
             if src:
                 full_img = urljoin(url, src.strip())
                 low = full_img.lower()
-                if full_img not in images and not any(k in low for k in ("logo", "icon", "avatar", "banner", "emoji")):
+                if full_img not in images and not any(k in low for k in ("logo", "icon", "avatar", "banner", "emoji", "gravatar")):
                     images.append(full_img)
 
-    valid_paras = [p for p in best_content.split("\n\n") if len(p.strip()) >= 40]
-    if len(best_content) < 450 or len(valid_paras) < 3:
+    best_content = "\n\n".join(best_paras)
+    valid_paras = [p for p in best_paras if len(p.strip()) >= 30]
+    if len(best_content) < 400 or len(valid_paras) < 3:
         return None
 
     return {

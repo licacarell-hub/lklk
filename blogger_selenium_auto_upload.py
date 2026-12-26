@@ -3,6 +3,7 @@ import html
 import json
 import mimetypes
 import os
+import re
 import subprocess
 import time
 import urllib.request
@@ -24,6 +25,7 @@ CHROME_PROFILES = [
 ]
 
 QUEUE_FILE = "queue.json"
+RAW_FILE = "raw_articles.json"
 POSTED_LOG = "posted_ids.json"
 
 
@@ -98,6 +100,44 @@ def is_limit_or_auth_error(driver) -> bool:
         return False
 
 
+def strip_html(text: str) -> str:
+    return re.sub(r"<[^>]+>", " ", text or "").strip()
+
+
+def load_raw_map() -> dict:
+    """Muat raw_articles.json sebagai cadangan isi berita penuh berdasarkan id atau url."""
+    raw_map = {}
+    if not os.path.exists(RAW_FILE):
+        return raw_map
+    try:
+        with open(RAW_FILE, "r", encoding="utf-8") as f:
+            raw_list = json.load(f)
+        for art in raw_list:
+            if art.get("id"):
+                raw_map[art["id"]] = art
+            if art.get("url"):
+                raw_map[art["url"]] = art
+    except Exception:
+        pass
+    return raw_map
+
+
+def build_full_html_from_raw(raw_art: dict) -> str:
+    region = (raw_art.get("region") or "Indonesia").upper()
+    raw_content = (raw_art.get("raw_content") or "").strip()
+    paras = [p.strip() for p in re.split(r"\n\s*\n+", raw_content) if len(p.strip()) >= 18]
+    if not paras:
+        return ""
+    html_parts = []
+    for i, p in enumerate(paras):
+        esc = html.escape(p)
+        if i == 0:
+            html_parts.append(f"<p><strong>{html.escape(region)}, Liputan Kabar Kota</strong> — {esc}</p>")
+        else:
+            html_parts.append(f"<p>{esc}</p>")
+    return "\n".join(html_parts)
+
+
 def download_image_as_data_uri(img_url: str) -> str | None:
     """Unduh gambar dan konversi ke base64 data URI agar pasti tampil di Blogger."""
     try:
@@ -133,7 +173,6 @@ def download_image_as_data_uri(img_url: str) -> str | None:
 
 
 def resolve_valid_image_src(images: list) -> str | None:
-    """Ambil gambar pertama yang valid dan bisa diunduh; fallback ke URL asli jika ada."""
     if not images:
         return None
     for url in images:
@@ -147,8 +186,8 @@ def resolve_valid_image_src(images: list) -> str | None:
     return first if first.startswith("http") else None
 
 
-def build_post_html(item: dict) -> str:
-    """Bangun full HTML artikel bersih TANPA schema JSON-LD (gambar, caption, alt text, isi lengkap, sumber)."""
+def build_post_html(item: dict, raw_map: dict) -> str:
+    """Bangun full HTML artikel bersih TANPA schema JSON-LD. Jika hasil queue pendek, gabungkan dengan isi penuh raw_articles.json."""
     parts = []
     title = html.escape(item.get("seo_title", "").strip())
     alt = html.escape(item.get("image_alt", item.get("seo_title", "")).strip())
@@ -171,6 +210,17 @@ def build_post_html(item: dict) -> str:
         parts.append(fig_html)
 
     article_html = (item.get("article_html") or "").strip()
+    article_html = re.sub(r"<script[^>]*ld\+json[^>]*>.*?</script>", "", article_html, flags=re.IGNORECASE | re.DOTALL).strip()
+
+    # Cek apakah hasil edit terpotong dibanding raw_articles.json
+    raw_art = raw_map.get(item.get("id")) or raw_map.get(item.get("source_url"))
+    if raw_art:
+        raw_len = len(strip_html(raw_art.get("raw_content", "")))
+        cur_len = len(strip_html(article_html))
+        if raw_len > 0 and cur_len < int(raw_len * 0.65):
+            print(f"  [MERGE-RAW] Isi queue pendek ({cur_len}/{raw_len} char), menggabungkan dengan isi penuh hasil scrape.")
+            article_html = build_full_html_from_raw(raw_art)
+
     if article_html:
         parts.append(article_html)
 
@@ -186,7 +236,6 @@ def build_post_html(item: dict) -> str:
 
 
 def click_new_post_button(driver, timeout: int = 15) -> bool:
-    """Cari dan klik tombol '+ POSTINGAN BARU' / 'NEW POST' secara case-insensitive."""
     end_time = time.time() + timeout
     while time.time() < end_time:
         clicked = driver.execute_script("""
@@ -219,7 +268,6 @@ def click_new_post_button(driver, timeout: int = 15) -> bool:
 
 
 def ensure_html_view(driver, timeout: int = 12) -> bool:
-    """Pastikan editor Blogger berada di Tampilan HTML (CodeMirror terlihat)."""
     def is_cm_visible():
         try:
             return driver.execute_script("""
@@ -284,7 +332,6 @@ def ensure_html_view(driver, timeout: int = 12) -> bool:
 
 
 def inject_full_html(driver, html_content: str) -> bool:
-    """Suntikkan full HTML ke CodeMirror dan pastikan isinya benar-benar masuk."""
     res = driver.execute_script(
         """
         const cmEl = document.querySelector('.CodeMirror');
@@ -313,7 +360,6 @@ def inject_full_html(driver, html_content: str) -> bool:
 
 
 def fill_search_description(driver, meta_desc: str):
-    """Isi kolom Deskripsi Penelusuran (SEO meta description) di panel kanan Blogger jika tersedia."""
     if not meta_desc:
         return
     try:
@@ -340,13 +386,7 @@ def fill_search_description(driver, meta_desc: str):
         pass
 
 
-def post_to_blogger(driver, item: dict) -> str:
-    """
-    Return:
-      "OK"    -> berhasil publish
-      "LIMIT" -> akun benar-benar kena limit / redirect login Google
-      "FAIL"  -> gagal biasa (selector/timeout/loading)
-    """
+def post_to_blogger(driver, item: dict, raw_map: dict) -> str:
     wait = WebDriverWait(driver, 30)
     driver.get(f"https://www.blogger.com/blog/posts/{BLOG_ID}")
     time.sleep(4)
@@ -381,7 +421,7 @@ def post_to_blogger(driver, item: dict) -> str:
         print("  [WARN] Gagal pindah ke Tampilan HTML / CodeMirror tidak ditemukan.")
         return "FAIL"
 
-    html_content = build_post_html(item)
+    html_content = build_post_html(item, raw_map)
     if not inject_full_html(driver, html_content):
         return "FAIL"
     time.sleep(2)
@@ -437,6 +477,8 @@ def main():
     with open(QUEUE_FILE, "r", encoding="utf-8") as f:
         queue = json.load(f)
 
+    raw_map = load_raw_map()
+
     posted_ids = set()
     if os.path.exists(POSTED_LOG):
         with open(POSTED_LOG, "r", encoding="utf-8") as f:
@@ -446,7 +488,7 @@ def main():
                 posted_ids = set()
 
     pending = [q for q in queue if q.get("id") not in posted_ids]
-    print(f"[INFO] Total queue: {len(queue)} | Belum di-upload: {len(pending)}")
+    print(f"[INFO] Total queue: {len(queue)} | Belum di-upload: {len(pending)} | Raw backup loaded: {len(raw_map)//2}")
     if not pending:
         return
 
@@ -463,7 +505,7 @@ def main():
             while idx < len(pending):
                 item = pending[idx]
                 print(f"[UPLOAD via {profile_name}] {item['seo_title']}")
-                status = post_to_blogger(driver, item)
+                status = post_to_blogger(driver, item, raw_map)
 
                 if status == "OK":
                     posted_ids.add(item["id"])
