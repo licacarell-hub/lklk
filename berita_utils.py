@@ -58,20 +58,25 @@ DATELINE_RE = re.compile(
 )
 UPPER_DATELINE_RE = re.compile(r"^\s*([A-Z][A-Z .]{2,25}?)(?:\s*,\s*[A-Z .]{2,20})?\s*[–—]\s*")
 
+# Selaras dengan kategori/label utama liputankabarkota.com
 TOPICS = {
-    "Kesehatan": r"kesehatan|puskesmas|rumah sakit|stunting|vaksin|penyakit",
-    "Pendidikan": r"pendidikan|sekolah|siswa|mahasiswa|guru",
-    "Ekonomi": r"ekonomi|umkm|harga|sembako|investasi|perdagangan|pajak|anggaran",
-    "Pariwisata": r"wisata|wisatawan|pariwisata",
-    "Teknologi": r"digital|teknologi|internet|siber|kecerdasan buatan",
-    "Hukum": r"polisi|pengadilan|tersangka|hukum|narkoba|korupsi",
-    "Bencana": r"bencana|banjir|gempa|longsor|kebakaran",
-    "Budaya": r"budaya|seni|tradisi|wastra",
-    "Pertanian": r"pertanian|petani|pupuk|panen|nelayan",
-    "Lingkungan": r"lingkungan|sampah|iklim|emisi",
-    "Olahraga": r"olahraga|atlet|turnamen|kejuaraan",
-    "Politik": r"parlemen|pemilu|diplomasi|perang|sanksi",
+    "Kabar Kepolisian": r"polres|polda|polsek|polri|kapolres|kapolda|kamtibmas|sambang|pengamanan|operasi zebra|lalu lintas|satlantas",
+    "Hukum & Kriminal": r"tersangka|terdakwa|pengadilan|kejaksaan|pidana|penjara|narkoba|korupsi|penipuan|pencurian|pembunuhan|pemerasan|kuhp",
+    "Pemerintahan": r"pemkab|pemprov|pemkot|bupati|wabup|gubernur|walikota|sekda|diskominfo|ppid|dprd|kementerian|menteri|presiden|rkpd|apbd",
+    "Ketenagakerjaan": r"ketenagakerjaan|tenaga kerja|pekerja|buruh|umk|upah|phk|disnaker|kemnaker|serikat pekerja|lowongan kerja",
+    "Ekonomi": r"ekonomi|umkm|harga|sembako|investasi|perdagangan|pajak|anggaran|inflasi|ekspor|impor|keuangan",
+    "Kesehatan": r"kesehatan|puskesmas|rumah sakit|rsud|stunting|vaksin|penyakit|kanker|dokter|medis",
+    "Pendidikan": r"pendidikan|sekolah|siswa|mahasiswa|guru|universitas|kampus|kurikulum|belajar",
+    "Teknologi": r"digital|teknologi|internet|siber|kecerdasan buatan|\bai\b|aplikasi|portal|open data|komdigi",
+    "Olahraga": r"olahraga|atlet|turnamen|kejuaraan|lomba|popda|akuatik|lari|sepak bola",
+    "Pariwisata": r"wisata|wisatawan|pariwisata|destinasi|hotel|tiket-el",
+    "Bencana": r"bencana|banjir|gempa|longsor|kebakaran|kekeringan|cuaca ekstrem|bmkg|bnpb",
+    "Budaya": r"budaya|seni|tradisi|wastra|batik|tenun|ukir",
+    "Pertanian": r"pertanian|petani|pupuk|panen|nelayan|pangan",
+    "Lingkungan": r"lingkungan|sampah|iklim|emisi|hutan",
+    "Politik": r"parlemen|pemilu|kpu|bawaslu|diplomasi|sanksi",
 }
+
 JATENG = set(
     "Jepara Semarang Kudus Demak Pati Rembang Blora Grobogan Surakarta Solo Salatiga Magelang "
     "Pekalongan Tegal Brebes Pemalang Batang Kendal Boyolali Klaten Sukoharjo Wonogiri Karanganyar "
@@ -154,34 +159,60 @@ def detect_location(paragraphs, region="Indonesia"):
 
 
 def pick_topics(title, paragraphs):
-    """Judul berbobot 3; topik hanya dipakai bila benar-benar dibahas (skor >= 3)."""
+    """Judul berbobot 3; topik yang jelas dibahas (skor >= 2) ikut diambil."""
     lead = " ".join(paragraphs[:4]).lower()
+    title_l = title.lower()
     score = {}
     for name, pat in TOPICS.items():
         rx = rf"\b(?:{pat})\b"
-        score[name] = 3 * len(re.findall(rx, title.lower())) + len(re.findall(rx, lead))
-    return [n for n, v in sorted(score.items(), key=lambda x: -x[1]) if v >= 3][:2]
+        score[name] = 3 * len(re.findall(rx, title_l)) + len(re.findall(rx, lead))
+    return [n for n, v in sorted(score.items(), key=lambda x: -x[1]) if v >= 2][:3]
 
 
 def make_labels(article, lokasi, paragraphs, title=None):
+    """Pastikan label SELALU terisi dan selaras dengan kategori liputankabarkota.com."""
     title = title or article.get("raw_title", "")
     region = article.get("region", "Indonesia")
+    cat = (article.get("category") or "").strip()
+
     if region == "Internasional":
         labels = ["Internasional", article.get("negara", "Dunia")]
     elif region in ("Jepara", "Jawa Tengah") or lokasi in JATENG:
         labels = ["Daerah", "Jawa Tengah"]
         if lokasi in JATENG:
             labels.append(lokasi)
-        if region == "Jepara" or "Jepara" in title:
+        if region == "Jepara" or "jepara" in title.lower():
             labels.append("Jepara")
     else:
         labels = ["Nasional"]
-        if lokasi != "Indonesia":
-            labels += [PROVINSI.get(lokasi, "DKI Jakarta" if lokasi.startswith("Jakarta") else lokasi), lokasi]
-    labels += pick_topics(title, paragraphs)
+        if lokasi and lokasi != "Indonesia":
+            labels.append(PROVINSI.get(lokasi, "DKI Jakarta" if lokasi.startswith("Jakarta") else lokasi))
+            labels.append(lokasi)
+
+    # Tambahkan topik dominan dari isi & judul
+    topics = pick_topics(title, paragraphs)
+
+    # Cegah berita Humas/Kamtibmas Polri masuk ke 'Hukum & Kriminal' jika bukan tindak pidana
+    if "Kabar Kepolisian" in topics and "Hukum & Kriminal" in topics:
+        criminal_words = r"\b(tersangka|terdakwa|ditangkap|diringkus|pidana|penjara|narkoba|korupsi|penipuan|pencurian|pembunuhan|pemerasan|kuhp)\b"
+        if not re.search(criminal_words, (title + " " + " ".join(paragraphs[:3])).lower()):
+            topics.remove("Hukum & Kriminal")
+
+    labels += topics
+
+    # Fallback kategori dari sources.json bila topik masih kosong
+    if not topics and cat and cat.lower() not in ("berita", "umum"):
+        labels.append(cat)
+
     if is_hoax(article):
         labels.append("Cek Fakta")
-    return list(dict.fromkeys(labels))[:7]
+
+    # Bersihkan duplikat & pastikan TIDAK PERNAH kosong
+    labels = list(dict.fromkeys([str(x).strip() for x in labels if str(x).strip()]))
+    if not labels:
+        labels = ["Nasional", "Berita"]
+
+    return labels[:7]
 
 
 def build_article_html(lokasi, ringkasan, paragraphs):
