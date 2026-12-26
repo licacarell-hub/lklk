@@ -19,6 +19,8 @@ jobs:
   editorial-seo:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,24 +40,31 @@ jobs:
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           nohup ollama serve > /tmp/ollama.log 2>&1 &
-          sleep 5
-          ollama pull qwen2.5:3b
-          ollama pull qwen2.5:7b
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:11434/api/tags > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          ollama list | grep -q "qwen2.5:3b" || ollama pull qwen2.5:3b
+          ollama list | grep -q "qwen2.5:7b" || ollama pull qwen2.5:7b
 
       - name: Run Editorial KEJ & SEO Processor (24/7)
         env:
           OLLAMA_URL: http://127.0.0.1:11434/api/generate
           OLLAMA_MODEL: qwen2.5:3b
           OLLAMA_TRANSLATE_MODEL: qwen2.5:7b
-          BATCH_LIMIT: "15"
+          BATCH_LIMIT: "6"
           TINJAU_LUAR_NEGERI: "0"
-        run: python github_editorial_seo.py
+        run: |
+          timeout 30m python github_editorial_seo.py || echo "[INFO] Batas 30 menit tercapai, menyimpan hasil yang sudah jadi..."
 
       - name: Commit & Push queue.json
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin main || true
           git add queue.json gagal.json || true
-          git commit -m "feat(editorial): auto-process queue.json (batch 15)" || exit 0
+          git commit -m "feat(editorial): auto-process queue.json (batch 6)" || exit 0
           git push origin main
