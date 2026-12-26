@@ -21,6 +21,7 @@ RAW_OUTPUT = "raw_articles.json"
 
 MAX_AGE_DAYS = 10
 MAX_ARTICLES_PER_SOURCE = 50
+MAX_FEED_PER_SOURCE = 25
 
 BLOCKED_URL_PATTERNS = re.compile(
     r"(^|/)(profil|visi-misi|struktur-organisasi|unduhan|download|layanan|agenda|galeri|foto|video|"
@@ -73,6 +74,25 @@ def safe_quit_driver(driver):
         driver.quit()
     except Exception:
         pass
+
+
+
+def is_driver_alive(driver) -> bool:
+    if driver is None:
+        return False
+    try:
+        _ = driver.current_url
+        return True
+    except Exception:
+        return False
+
+
+def ensure_driver(driver):
+    if not is_driver_alive(driver):
+        print("  [RECOVER] ChromeDriver mati/terputus, menyalakan ulang sesi baru...")
+        safe_quit_driver(driver)
+        return create_headless_driver()
+    return driver
 
 
 def load_full_html(driver, url: str, wait_sec: int = 3) -> str:
@@ -384,14 +404,16 @@ def main():
                 continue
             base_domain = src.get("base_domain") or urlparse(list_url).netloc
             print(f"\n[SCAN] {name} ({src.get('region', '-')}) -> {list_url}")
+            driver = ensure_driver(driver)
 
             if src.get("feed"):
                 try:
                     recent = datetime.now() - timedelta(days=3)
                     fresh = [(u, d) for u, d in read_feed(src["feed"]).items() if d >= recent and u not in seen_urls]
                     print(f"  {len(fresh)} berita baru di feed")
-                    for art_url, date in fresh[:5]:
+                    for art_url, date in fresh[:MAX_FEED_PER_SOURCE]:
                         try:
+                            driver = ensure_driver(driver)
                             art = scrape_one(driver, art_url, {**src, "feed_date": date}, recent)
                             if art:
                                 existing = [a for a in existing if a.get("url") != art_url] + [art]
@@ -402,6 +424,8 @@ def main():
                                 print(f"  [SKIP] {art_url}")
                         except Exception as e:
                             print(f"  [ERR-ART] {art_url}: {e}")
+                            if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
+                                driver = ensure_driver(None)
                 except Exception as e:
                     print(f"  [ERR-SRC] feed {src['feed']}: {e}")
                 continue
@@ -425,6 +449,7 @@ def main():
 
                 for art_url in links[:MAX_ARTICLES_PER_SOURCE]:
                     try:
+                        driver = ensure_driver(driver)
                         art = scrape_one(driver, art_url, src, cutoff_dt)
                         if art:
                             existing = [a for a in existing if a.get("url") != art_url] + [art]
@@ -435,8 +460,12 @@ def main():
                             print(f"  [SKIP] >{MAX_AGE_DAYS} hari / non-berita / konten pendek: {art_url}")
                     except Exception as e:
                         print(f"  [ERR-ART] {art_url}: {e}")
+                        if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
+                            driver = ensure_driver(None)
             except Exception as e:
                 print(f"  [ERR-SRC] {list_url}: {e}")
+                if "10061" in str(e) or "Max retries exceeded" in str(e) or "session" in str(e).lower():
+                    driver = ensure_driver(None)
     finally:
         safe_quit_driver(driver)
 
