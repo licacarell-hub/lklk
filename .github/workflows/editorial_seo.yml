@@ -30,15 +30,24 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Cache Ollama models
+      - name: Cache Ollama binary & model (3b fast)
         uses: actions/cache@v4
         with:
-          path: ~/.ollama
-          key: ollama-qwen25-models
+          path: |
+            ~/.ollama
+            /usr/local/bin/ollama
+            /usr/local/lib/ollama
+          key: ollama-qwen25-3b-fast-v1
 
-      - name: Install & Start Ollama
+      - name: Install & Start Ollama (Skip if cached)
+        env:
+          OLLAMA_KEEP_ALIVE: "-1"
+          OLLAMA_NUM_PARALLEL: "2"
+          OLLAMA_FLASH_ATTENTION: "1"
         run: |
-          curl -fsSL https://ollama.com/install.sh | sh
+          if ! command -v ollama > /dev/null 2>&1; then
+            curl -fsSL https://ollama.com/install.sh | sh
+          fi
           nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -sf http://127.0.0.1:11434/api/tags > /dev/null; then
@@ -47,17 +56,16 @@ jobs:
             sleep 1
           done
           ollama list | grep -q "qwen2.5:3b" || ollama pull qwen2.5:3b
-          ollama list | grep -q "qwen2.5:7b" || ollama pull qwen2.5:7b
 
       - name: Run Editorial KEJ & SEO Processor (24/7)
         env:
           OLLAMA_URL: http://127.0.0.1:11434/api/generate
           OLLAMA_MODEL: qwen2.5:3b
-          OLLAMA_TRANSLATE_MODEL: qwen2.5:7b
+          OLLAMA_TRANSLATE_MODEL: qwen2.5:3b
           BATCH_LIMIT: "6"
           TINJAU_LUAR_NEGERI: "0"
         run: |
-          timeout 30m python github_editorial_seo.py || echo "[INFO] Batas 30 menit tercapai, menyimpan hasil yang sudah jadi..."
+          timeout 25m python -u github_editorial_seo.py || echo "[INFO] Batas 25 menit tercapai, menyimpan hasil yang sudah jadi..."
 
       - name: Commit & Push queue.json
         if: always()
@@ -66,5 +74,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin main || true
           git add queue.json gagal.json || true
-          git commit -m "feat(editorial): auto-process queue.json (batch 6)" || exit 0
+          git commit -m "feat(editorial): auto-process queue.json (fast 3b batch 6)" || exit 0
           git push origin main
