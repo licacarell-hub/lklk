@@ -1,0 +1,61 @@
+name: Editorial KEJ & SEO Processor (24/7 Nonstop)
+
+on:
+  push:
+    paths:
+      - "raw_articles.json"
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorial-ollama-24jam
+  cancel-in-progress: false
+
+jobs:
+  editorial-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama
+          key: ollama-qwen25-models
+
+      - name: Install & Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 5
+          ollama pull qwen2.5:3b
+          ollama pull qwen2.5:7b
+
+      - name: Run Editorial KEJ & SEO Processor (24/7)
+        env:
+          OLLAMA_URL: http://127.0.0.1:11434/api/generate
+          OLLAMA_MODEL: qwen2.5:3b
+          OLLAMA_TRANSLATE_MODEL: qwen2.5:7b
+          BATCH_LIMIT: "15"
+          TINJAU_LUAR_NEGERI: "0"
+        run: python github_editorial_seo.py
+
+      - name: Commit & Push queue.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          git add queue.json gagal.json || true
+          git commit -m "feat(editorial): auto-process queue.json (batch 15)" || exit 0
+          git push origin main
