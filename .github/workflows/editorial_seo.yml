@@ -42,8 +42,6 @@ jobs:
       - name: Install & Start Ollama (Skip if cached)
         env:
           OLLAMA_KEEP_ALIVE: "-1"
-          OLLAMA_NUM_PARALLEL: "2"
-          OLLAMA_FLASH_ATTENTION: "1"
         run: |
           if ! command -v ollama > /dev/null 2>&1; then
             curl -fsSL https://ollama.com/install.sh | sh
@@ -72,7 +70,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase --autostash origin main || true
-          git add queue.json gagal.json || true
-          git commit -m "feat(editorial): auto-process queue.json (fast 3b batch 6)" || exit 0
+          git add queue.json gagal.json 2>/dev/null || true
+          git diff --cached --quiet && echo "[INFO] Tidak ada perubahan baru." && exit 0
+          git commit -m "feat(editorial): auto-process queue.json (fast 3b batch 6)"
+          git pull --rebase -X ours origin main || git rebase --abort || true
           git push origin main
