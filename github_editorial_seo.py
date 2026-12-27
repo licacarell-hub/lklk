@@ -16,6 +16,7 @@ MAX_AGE_DAYS = 10
 BATCH_LIMIT = int(os.getenv("BATCH_LIMIT", "0"))  # 0 = semua
 OLLAMA_URL = (os.getenv("OLLAMA_URL") or "http://127.0.0.1:11434/api/generate").strip()
 OLLAMA_MODEL = (os.getenv("OLLAMA_MODEL") or "qwen2.5:3b").strip()
+OLLAMA_TRANSLATE_MODEL = (os.getenv("OLLAMA_TRANSLATE_MODEL") or OLLAMA_MODEL).strip()
 
 # False = berita luar negeri langsung terbit tanpa ditinjau
 TINJAU_LUAR_NEGERI = os.getenv("TINJAU_LUAR_NEGERI", "1") != "0"
@@ -28,8 +29,6 @@ Aturan judul:
 - Jangan menyatakan rencana atau dugaan sebagai hal yang sudah pasti.
 
 Aturan ringkasan:
-
-Aturan:
 1. Tepat 2 atau 3 kalimat, 200 sampai 350 karakter.
 2. Kalimat pertama memuat siapa melakukan apa; lanjutkan dengan kapan, di mana, dan hasil utamanya.
 3. Hanya gunakan fakta yang tertulis di berita. Salin nama orang, jabatan, angka, dan tanggal persis.
@@ -45,13 +44,20 @@ BERITA:
 {content}"""
 
 
-def call_ollama(prompt, model=None, num_predict=400):
+def call_ollama(prompt, model=None, num_predict=350):
     payload = json.dumps({
-        "model": model or OLLAMA_MODEL, "prompt": prompt, "stream": False, "format": "json",
-        "options": {"temperature": 0.1, "num_ctx": 8192, "num_predict": num_predict},
+        "model": model or OLLAMA_MODEL,
+        "prompt": prompt,
+        "stream": False,
+        "format": "json",
+        "options": {
+            "temperature": 0.1,
+            "num_ctx": 2048,
+            "num_predict": num_predict,
+        },
     }).encode("utf-8")
     req = urllib.request.Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=240) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         return json.loads(resp.read().decode("utf-8")).get("response", "")
 
 
@@ -96,12 +102,13 @@ def check_title(title, original, source):
 
 
 def make_title_summary(article, original, paragraphs, llm=call_ollama):
+    lead_text = "\n".join(paragraphs[:5])[:2500]
     source = original + "\n" + "\n".join(paragraphs)
     hoax, extra = bu.is_hoax(article), ""
     title, summary = "", ""
-    for _ in range(3):
+    for _ in range(2):
         try:
-            data = json.loads(llm(PROMPT.format(title=original, content="\n".join(paragraphs)[:12000], extra=extra)))
+            data = json.loads(llm(PROMPT.format(title=original, content=lead_text, extra=extra)))
             new_title = " ".join(str(data.get("judul", "")).split())
             new_summary = " ".join(str(data.get("ringkasan", "")).split())
         except Exception as e:
