@@ -1,4 +1,4 @@
-name: Editorial KEJ & SEO Processor (24/7 Nonstop)
+name: Editorial KEJ & SEO Processor (Indonesia Only)
 
 on:
   push:
@@ -55,13 +55,11 @@ jobs:
           done
           ollama list | grep -q "qwen2.5:3b" || ollama pull qwen2.5:3b
 
-      - name: Run Editorial KEJ & SEO Processor (24/7)
+      - name: Run Editorial KEJ & SEO Processor (Indonesia Only)
         env:
           OLLAMA_URL: http://127.0.0.1:11434/api/generate
           OLLAMA_MODEL: qwen2.5:3b
-          OLLAMA_TRANSLATE_MODEL: qwen2.5:3b
           BATCH_LIMIT: "6"
-          TINJAU_LUAR_NEGERI: "0"
         run: |
           timeout 25m python -u github_editorial_seo.py || echo "[INFO] Batas 25 menit tercapai, menyimpan hasil yang sudah jadi..."
 
@@ -72,6 +70,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add queue.json gagal.json 2>/dev/null || true
           git diff --cached --quiet && echo "[INFO] Tidak ada perubahan baru." && exit 0
-          git commit -m "feat(editorial): auto-process queue.json (fast 3b batch 6)"
+          git commit -m "feat(editorial): auto-process queue.json (Indonesia only)"
           git pull --rebase -X ours origin main || git rebase --abort || true
           git push origin main
