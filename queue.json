@@ -65,38 +65,6 @@
     "processed_at": "2026-12-25T20:14:27.935212"
   },
   {
-    "id": "55746c08d585",
-    "region": "Jepara",
-    "category": "Pemerintahan",
-    "source_url": "https://berita.jepara.go.id/cek-kesiapan-nataru-di-jepara-bupati-pastikan-stok-sembako-dan-lpg-aman/",
-    "source_name": "Pemkab Jepara",
-    "images": [
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a035f76-910f-4f4c-a83d-245c0d8e1285.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/8909e7d7-5827-4dff-a005-8398570adcd0-1024x576.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/f9a3c4c3-1088-42d0-bea1-e8c54412e1a8-1024x576.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/1a395436-7434-451d-9148-364eed9ec1bd-1024x576.jpeg"
-    ],
-    "seo_title": "Stok Bahan Pokok dan LPG di Jepara Dipastikan Aman Nataru",
-    "meta_description": "Bupati Jepara pastikan stok bahan pokok dan LPG aman menjelang Natal dan Tahun Baru, meski harga beberapa komoditas mulai naik.",
-    "focus_keywords": [
-      "Jepara",
-      "Pemerintahan",
-      "Nataru",
-      "Stok Bahan Pokok",
-      "LPG"
-    ],
-    "labels": [
-      "Jepara",
-      "Pemerintahan"
-    ],
-    "image_caption": "Bupati Jepara H. Witiarso Utomo memastikan stok bahan pokok dan LPG di Kabupaten Jepara.",
-    "image_alt": "Bupati Jepara H. Witiarso Utomo memastikan stok bahan pokok dan LPG di Kabupaten Jepara.",
-    "article_html": "<p>Bupati Jepara H. Witiarso Utomo memastikan stok bahan pokok dan LPG di Kabupaten Jepara menjelang Natal dan Tahun Baru (Nataru).</p><p>Stok bahan pokok dan LPG dipastikan aman, meski harga beberapa komoditas mulai naik.</p><p>Bupati juga memastikan bahwa para pemudik dapat terlayani dengan baik dan nyaman selama Nataru.</p>",
-    "published_at": "2026-12-23T08:37:36",
-    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Stok Bahan Pokok dan LPG di Jepara Dipastikan Aman Nataru\", \"description\": \"Bupati Jepara pastikan stok bahan pokok dan LPG aman menjelang Natal dan Tahun Baru, meski harga beberapa komoditas mulai naik.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/0a035f76-910f-4f4c-a83d-245c0d8e1285.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/8909e7d7-5827-4dff-a005-8398570adcd0-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/f9a3c4c3-1088-42d0-bea1-e8c54412e1a8-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/1a395436-7434-451d-9148-364eed9ec1bd-1024x576.jpeg\"], \"datePublished\": \"2026-12-23T08:37:36\", \"dateModified\": \"2026-12-25T20:15:02.646436\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
-    "processed_at": "2026-12-25T20:15:02.646484"
-  },
-  {
     "id": "c5ce9f7faf26",
     "region": "Jepara",
     "category": "Pemerintahan",
@@ -157,68 +125,6 @@
     "published_at": "2026-12-19T15:15:14",
     "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Kartini Night #5 Buka Peluang UMKM Jepara Naik Kelas\", \"description\": \"Kartini Night #5 di Jepara membuka peluang UMKM naik kelas dengan promosi potensi lokal dan dukungan masyarakat.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/55282424-f1a0-48c3-a9b2-286783fd81e0.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/866204f6-957c-48ae-adb2-b5dd830f29cb-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/370d0278-ca2b-49d5-8fe4-6f0c13e0cac0-1024x576.jpeg\"], \"datePublished\": \"2026-12-19T15:15:14\", \"dateModified\": \"2026-12-25T20:17:33.702533\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
     "processed_at": "2026-12-25T20:17:33.702574"
-  },
-  {
-    "id": "2312039c7085",
-    "region": "Jepara",
-    "category": "Pemerintahan",
-    "source_url": "https://berita.jepara.go.id/jepara-siapkan-langkah-menuju-swasti-saba-wistara-2027-pengurus-kabupaten-kota-sehat-dilantik/",
-    "source_name": "Pemkab Jepara",
-    "images": [
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/33974681-eb1f-4238-9992-e11425d89e6b.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/b510ef8e-7f41-45a8-85fb-0f537f9878b0-1024x682.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/d1d04f09-198c-4dd9-826f-09484f93cc17-1024x682.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/389007ac-78fd-424f-b6bd-f1865c85a2f3-1024x682.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/40068644-3b29-4b85-afae-9b633867abe5-1024x682.jpeg"
-    ],
-    "seo_title": "Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik",
-    "meta_description": "Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.",
-    "focus_keywords": [
-      "Jepara",
-      "Swasti Saba Wistara",
-      "Kabupaten Kota Sehat"
-    ],
-    "labels": [
-      "Jepara",
-      "Pemerintahan"
-    ],
-    "image_caption": "Pelantikan Pengurus Forum Kabupaten Jepara Sehat (FKJS) Periode 2026-2030",
-    "image_alt": "Pelantikan Pengurus FKJS",
-    "article_html": "<p>Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.</p><p>Menurut Bupati Jepara H. Witiarso Utomo, membangun Kabupaten Jepara Sehat merupakan tanggung jawab bersama. Pembangunan yang dilaksanakan harus memberi dampak pada kualitas kehidupan masyarakat.</p><p>Keberadaan pengurus diharapkan mengoptimalkan sinergi antara pemerintah daerah, dunia usaha, lembaga masyarakat, dan berbagai pemangku kepentingan dalam mendukung penyelenggaraan Kabupaten Kota Sehat.</p><p>Menurut Ketua FKJ Periode 2026-2030, Dwi Susilowati, Kabupaten Jepara pernah mendapatkan penghargaan Swasti Saba Padapa pada 2009, meningkat menjadi Swasti Saba Wiwerda pada 2011, 2013, dan 2015.</p><p>“Kami berharap seluruh pihak dapat bergerak bersama, karena keberhasilan Kabupaten Jepara menuju Swasti Saba Wistara 2027 merupakan tanggung jawab dan hasil kerja bersama,”terangnya.</p>",
-    "published_at": "2026-12-21T08:40:29",
-    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik\", \"description\": \"Pemerintah Kabupaten Jepara mempersiapkan langkah untuk mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Pengurus Kabupaten Kota Sehat dilantik untuk mendukung penyelenggaraan Kabupaten/Kota Sehat.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/33974681-eb1f-4238-9992-e11425d89e6b.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/b510ef8e-7f41-45a8-85fb-0f537f9878b0-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/d1d04f09-198c-4dd9-826f-09484f93cc17-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/389007ac-78fd-424f-b6bd-f1865c85a2f3-1024x682.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/40068644-3b29-4b85-afae-9b633867abe5-1024x682.jpeg\"], \"datePublished\": \"2026-12-21T08:40:29\", \"dateModified\": \"2026-12-25T23:25:19.750309\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
-    "processed_at": "2026-12-25T23:25:19.750368"
-  },
-  {
-    "id": "98941066be34",
-    "region": "Jepara",
-    "category": "Pemerintahan",
-    "source_url": "https://berita.jepara.go.id/peringatan-hari-ibu-ke-98-di-jepara-seluruh-petugas-perempuan-serukan-ruang-aman-dan-setara/",
-    "source_name": "Pemkab Jepara",
-    "images": [
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a7fb329-678e-4285-a628-7a43aa5a0e77.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/28ea21c4-dde2-4d1d-9112-c86140137973-1024x576.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/ba83bc21-2e49-46ae-966d-0d5c35d8d91c-1024x576.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/829e1b12-1390-447a-afc9-756434daf43d-1024x576.jpeg",
-      "https://berita.jepara.go.id/wp-content/uploads/2026/12/012cb897-2aa1-4d96-8d3c-3f2eee73983e-1024x576.jpeg"
-    ],
-    "seo_title": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan Serukan Ruang Aman dan Setara",
-    "meta_description": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh petugas perempuan menjadi perempuan yang berdaya dan berkontribusi pada pembangunan Jepara.",
-    "focus_keywords": [
-      "Hari Ibu",
-      "Perempuan Berdaya",
-      "Pembangunan Jepara"
-    ],
-    "labels": [
-      "Jepara",
-      "Pemerintahan"
-    ],
-    "image_caption": "Upacara peringatan Hari Ibu ke-98 di Jepara",
-    "image_alt": "Upacara peringatan Hari Ibu ke-98 di Jepara",
-    "article_html": "<p>Upacara peringatan Hari Ibu ke-98 di Jepara berlangsung di Halaman Kantor Sekretariat Daerah (Setda) Jepara. Seluruh petugas upacara merupakan perempuan.</p><p>Ketua Tim Penggerak Pemberdayaan dan Kesejahteraan Keluarga (TP PKK) Kabupaten Jepara, Ny. Laila Saidah Witiarso Utomo, bertindak selaku Inspektur Upacara. Ia mengingatkan bahwa peringatan Hari Ibu ke-98 berakar dari Kongres Perempuan Indonesia pertama pada 22 Desember 1928.</p><p>“Semangat perjuangan tersebut terus kita warisi sebagai penghargaan atas kontribusi perempuan dalam perjalanan Indonesia,” ujarnya. Ia menjelaskan bahwa tahun ini Hari Ibu mengusung tema “Perempuan Berdaya, Indonesia Berjaya; Menyongsong Indonesia Emas 2045”.</p><p>Di Kabupaten Jepara sendiri, kiprah perempuan terlihat luas di berbagai sektor. Perempuan berperan sebagai pendidik dalam keluarga, penggerak KKM, pelaku industri kerajinan, pelestari budaya, tenaga profesional, hingga menjadi pemimpin di berbagai bidang. Potensi dan kontribusi tersebut, lanjut Ny. Laila, harus terus mendapat ruang dan dukungan.</p><p>Menurutnya, upaya pemberdayaan harus berjalan seiring dengan perlindungan. Berbagai persoalan seperti kekerasan, diskriminasi, dan hambatan lain yang masih dihadapi perempuan serta anak dinilai harus menjadi perhatian bersama. “Kita perlu memastikan lingkungan keluarga, tempat kerja, pendidikan, dan masyarakat menjadi tempat yang aman, adil, serta memberikan kesempatan untuk berkembang,” tegasnya.</p><p>Menutup amanatnya, Ny. Laila menyampaikan apresiasi kepada berbagai organisasi perempuan, organisasi kemasyarakatan, dan komunitas yang selama ini hadir menjadi mitra pemberdayaan. Ia pun mengajak seluruh elemen untuk terus memperkuat kerja sama agar perempuan Jepara makin berdaya.</p>",
-    "published_at": "2026-12-22T04:22:56",
-    "schema_json_ld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan Serukan Ruang Aman dan Setara\", \"description\": \"Peringatan Hari Ibu ke-98 di Jepara: Seluruh petugas perempuan menjadi perempuan yang berdaya dan berkontribusi pada pembangunan Jepara.\", \"image\": [\"https://berita.jepara.go.id/wp-content/uploads/2026/12/0a7fb329-678e-4285-a628-7a43aa5a0e77.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/28ea21c4-dde2-4d1d-9112-c86140137973-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/ba83bc21-2e49-46ae-966d-0d5c35d8d91c-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/829e1b12-1390-447a-afc9-756434daf43d-1024x576.jpeg\", \"https://berita.jepara.go.id/wp-content/uploads/2026/12/012cb897-2aa1-4d96-8d3c-3f2eee73983e-1024x576.jpeg\"], \"datePublished\": \"2026-12-22T04:22:56\", \"dateModified\": \"2026-12-25T23:27:51.429602\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Liputan Kabar Kota\", \"url\": \"https://www.liputankabarkota.com\"}, \"mainEntityOfPage\": \"https://www.liputankabarkota.com\"}",
-    "processed_at": "2026-12-25T23:27:51.429646"
   },
   {
     "id": "c64f613691fb",
@@ -1055,5 +961,97 @@
     "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Defence sites will be better protected from hostile drones as restricted airspace is introduced over 155 new sites across the UK today.</div>\n<p><b>INGGRIS, Liputan Kabar Kota</b> — Defence sites will be better protected from hostile drones as restricted airspace is introduced over 155 new sites across the UK today.</p>\n<p>The new ‘anti-drone zones’ taking effect today (24 December) mean that any drone entering a zone without permission will be committing an offence under the National Security Act and personnel will be permitted to take immediate action, including destroying the drone with force, if necessary.</p>\n<p>The changes today mean that all of Defence’s most sensitive sites have restricted airspace zones with planning underway to further expand these measures across the defence estate in 2027.</p>\n<p>As the measures take effect on Christmas Eve, the Ministry of Defence has granted a special exemption to Father Christmas to transit through the new restricted airspace without facing countermeasures.</p>\n<p>The 155 sites are a mixture of MOD and industry sites. Today’s move builds from the introduction of restricted airspace over 44 sites in February.</p>\n<p>Minister for the Armed Forces, Louise Sandher-Jones MP, said:</p>\n<p>Rogue and potentially hostile drones are posing an increasing threat to the security of our defence sites throughout the UK.</p>\n<p>These measures will respond to that threat, providing clarity for personnel defending our bases and giving them power to rapidly take action.</p>\n<p>I also want to reassure the public that Santa Claus will be allowed to transit freely through the anti-drone zones.</p>\n<p>It comes after new powers became law in December to further help tackle hostile drones and strengthen security at defence sites as part of the Armed Forces Act.</p>\n<p>Specialist counter-drone units, such as the RAF Regiment, have long defended the most sensitive MOD sites from drones using state-of-the-art capabilities like the Rapid Sentry system.</p>\n<p>The new anti-drone zones, coupled with the powers in the Armed Forces Act, will allow regular personnel guarding sites at all levels of sensitivity to take out drones deemed to be a threat without the need to request police support.</p>\n<p>Restricted airspace will be introduced over further MOD and defence industry sites in 2027 as defence continues to strengthen its response to base security threats.</p>\n<p>Through the Defence Investment Plan, an additional £470 million is being invested over the next four years to strengthen the protection of military sites across the UK. The DIP will also see further investment in Directed Energy Weapons which can counter drones, additional short-range counter-drone systems, and a £240 million investment in the enhanced counter-drone system known as Project Presagium.</p>\n<p>The new powers in the Armed Forces Bill allow personnel to defeat land drones or those that can be operated on or underwater, in addition to aerial drones. Policing legislation enables interference with drones for the purpose of preventing crime and can only be used by the police and certain other agencies. The new measures allow defence personnel to protect their own sites and operations.</p>\n<p>Restricted airspace has been introduced over the following MOD and defence industry sites:</p>\n<p>Aberporth - Site 1</p>\n<p>Aberporth - Site 2</p>\n<p>Alanbrooke Barracks</p>\n<p>Aldergrove Flying Station</p>\n<p>Aldershot Garrison</p>\n<p>Anthorn</p>\n<p>Applecross</p>\n<p>Army Foundation College - Harrogate</p>\n<p>Army Headquarters (AHQ)</p>\n<p>Ashchurch</p>\n<p>Azimghur Barracks</p>\n<p>Barford St John</p>\n<p>Benbecula</p>\n<p>Benhall</p>\n<p>Bicester - Arncott</p>\n<p>Bicester - St Davids Barracks</p>\n<p>Bickleigh Barracks - Plymouth</p>\n<p>Blandford Camp</p>\n<p>Bovington Camp</p>\n<p>Brawdy</p>\n<p>Britannia Royal Naval College</p>\n<p>Brizlee Wood Radar Site</p>\n<p>Buchan - Site 1</p>\n<p>Buchan - Site 2</p>\n<p>Bude</p>\n<p>Bulford</p>\n<p>Campbeltown OFD</p>\n<p>Chetwynd Barracks</p>\n<p>Colchester Garrison</p>\n<p>CTC RM Lympstone</p>\n<p>Denison Barracks</p>\n<p>Duke of Gloucester Barracks</p>\n<p>Eskmeals</p>\n<p>Gosport OFD</p>\n<p>Headquarters Catterick Garrison</p>\n<p>Hebrides - Site 1</p>\n<p>Hebrides - Site 2</p>\n<p>HMS Caledonia</p>\n<p>HMS Calliope</p>\n<p>HMS Cambria</p>\n<p>HMS Collingwood</p>\n<p>HMS Eaglet</p>\n<p>HMS Flying Fox</p>\n<p>HMS Forward</p>\n<p>HMS Gannet</p>\n<p>HMS President</p>\n<p>HMS Raleigh</p>\n<p>HMS Sultan</p>\n<p>HMS Temeraire</p>\n<p>Imjin Barracks</p>\n<p>Imphal Barracks</p>\n<p>Institute of Naval Medicine</p>\n<p>Jupiter Point</p>\n<p>Kendrew Barracks</p>\n<p>Kyle of Lochalsh (BUTEC)</p>\n<p>Leuchars Station</p>\n<p>Loch Fyne</p>\n<p>Loch Goil</p>\n<p>Loch Striven OFD</p>\n<p>Longmoor Camp</p>\n<p>Lulworth Gunnery School</p>\n<p>MCSU Portsdown</p>\n<p>Middle Wallop</p>\n<p>MOD Boscombe Down</p>\n<p>MOD Crimond</p>\n<p>MOD Forest Manor</p>\n<p>MOD Inskip</p>\n<p>MOD Kinloss</p>\n<p>MOD Lyneham</p>\n<p>MOD St Eval</p>\n<p>MOD Stafford</p>\n<p>MOD Stafford - Site 2</p>\n<p>MOD Stafford - Site 4</p>\n<p>MOD Stafford - Site 6A</p>\n<p>Neatishead - Site 1</p>\n<p>Neatishead - Site 2</p>\n<p>Neatishead - Site 3</p>\n<p>Pendine</p>\n<p>Portland</p>\n<p>Portsdown West</p>\n<p>Prestwick</p>\n<p>RAF Barkston Heath</p>\n<p>RAF Benson</p>\n<p>RAF Boulmer - Site 1</p>\n<p>RAF Boulmer - Site 2</p>\n<p>RAF Boulmer - Site 3</p>\n<p>RAF Boulmer - Site 4</p>\n<p>RAF Brize Norton</p>\n<p>RAF Coningsby</p>\n<p>RAF Cosford</p>\n<p>RAF Cranwell</p>\n<p>RAF Halton</p>\n<p>RAF Henlow</p>\n<p>RAF High Wycombe - Site 1</p>\n<p>RAF High Wycombe - Site 2</p>\n<p>RAF High Wycombe - Site 3</p>\n<p>RAF Honington</p>\n<p>RAF Kenley</p>\n<p>RAF Kirknewton</p>\n<p>RAF Leeming</p>\n<p>RAF Little Rissington</p>\n<p>RAF Lossiemouth</p>\n<p>RAF Menwith Hill</p>\n<p>RAF Marham</p>\n<p>RAF Mona</p>\n<p>RAF Northolt</p>\n<p>RAF Odiham</p>\n<p>RAF Portreath</p>\n<p>RAF Shawbury</p>\n<p>RAF Spadeadam</p>\n<p>RAF St Mawgan</p>\n<p>RAF Syerston</p>\n<p>RAF Tern Hill</p>\n<p>RAF Valley</p>\n<p>RAF Waddington</p>\n<p>RAF Wittering</p>\n<p>RAF Woodvale</p>\n<p>Redford Cavalry Barracks</p>\n<p>Regents Park Barracks</p>\n<p>RM Condor</p>\n<p>RM Instow</p>\n<p>RMB Chivenor</p>\n<p>RMR City of London</p>\n<p>RNAS Culdrose</p>\n<p>RNAS Merryfield</p>\n<p>RNAS Yeovilton</p>\n<p>Royal Marines Barracks Stonehouse</p>\n<p>Royal Military Academy Sandhurst</p>\n<p>Salisbury Plain Centre</p>\n<p>Salisbury Plain West</p>\n<p>Saxavord - Site 1</p>\n<p>Saxavord - Site 2</p>\n<p>Saxavord - Site 3</p>\n<p>Scarborough</p>\n<p>Sealand</p>\n<p>Sheffield Forgemasters</p>\n<p>Shoeburyness</p>\n<p>Skelton</p>\n<p>South Clettraval</p>\n<p>Staxton Wold - Site 1</p>\n<p>Staxton Wold - Site 2</p>\n<p>Staxton Wold - Site 3</p>\n<p>Swanwick</p>\n<p>Swingate</p>\n<p>Thanckes OFD</p>\n<p>The Royal Citadel</p>\n<p>Tidworth/Perham Down Garrison</p>\n<p>Trenchard Lines</p>\n<p>Vauxhall Barracks</p>\n<p>Vulcan</p>\n<p>Wattisham Flying Station</p>\n<p>West Freugh</p>\n<p>Whiteley</p>\n<p>Woolwich Garrison</p>\n<p>Worthy Down</p>\n<p><i>Diterjemahkan dari siaran resmi berbahasa Inggris.</i></p>",
     "published_at": "2026-12-24T12:04:49",
     "processed_at": "2026-12-27T00:23:30.343141"
+  },
+  {
+    "versi": 3,
+    "id": "55746c08d585",
+    "lokasi": "Jepara",
+    "status": "terbit",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/cek-kesiapan-nataru-di-jepara-bupati-pastikan-stok-sembako-dan-lpg-aman/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a035f76-910f-4f4c-a83d-245c0d8e1285.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/8909e7d7-5827-4dff-a005-8398570adcd0-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/f9a3c4c3-1088-42d0-bea1-e8c54412e1a8-1024x576.jpeg"
+    ],
+    "seo_title": "Cek Kesiapan Nataru di Jepara, Bupati Pastikan Stok Sembako dan LPG Aman",
+    "meta_description": "Stok bahan pokok dan LPG di Kabupaten Jepara dipastikan aman menjelang Natal dan Tahun Baru (Nataru), meski harga sejumlah komoditas mulai naik....",
+    "labels": [
+      "Daerah",
+      "Jawa Tengah",
+      "Jepara",
+      "Pemerintahan",
+      "Ekonomi",
+      "Kabar Kepolisian"
+    ],
+    "ringkasan": "Stok bahan pokok dan LPG di Kabupaten Jepara dipastikan aman menjelang Natal dan Tahun Baru (Nataru), meski harga sejumlah komoditas mulai naik. Hal itu terlihat saat Bupati Jepara H. Witiarso Utomo, Wakil Bupati Muhammad Ibnu Hajar, dan jajaran Forkopimda turun ke lapangan, Rabu (23/12/2026).",
+    "ringkasan_oleh": "kalimat-awal",
+    "image_caption": "Foto: Pemkab Jepara",
+    "image_alt": "Cek Kesiapan Nataru di Jepara, Bupati Pastikan Stok Sembako dan LPG Aman",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Stok bahan pokok dan LPG di Kabupaten Jepara dipastikan aman menjelang Natal dan Tahun Baru (Nataru), meski harga sejumlah komoditas mulai naik. Hal itu terlihat saat Bupati Jepara H. Witiarso Utomo, Wakil Bupati Muhammad Ibnu Hajar, dan jajaran Forkopimda turun ke lapangan, Rabu (23/12/2026).</div>\n<p><b>JEPARA, Liputan Kabar Kota</b> — Stok bahan pokok dan LPG di Kabupaten Jepara dipastikan aman menjelang Natal dan Tahun Baru (Nataru), meski harga sejumlah komoditas mulai naik. Hal itu terlihat saat Bupati Jepara H. Witiarso Utomo, Wakil Bupati Muhammad Ibnu Hajar, dan jajaran Forkopimda turun ke lapangan, Rabu (23/12/2026).</p>\n<p>Rombongan mendatangi Posko Alun-alun 1, Posko Pelabuhan Kartini, Pasar Jepara I, Pantai Kartini, Pantai Bandengan, sejumlah gereja, hingga Agen LPG PT Sendangharto Mandiri. Peninjauan juga akan berlanjut ke pos pengamanan di Sambung Oyot, Kecamatan Keling.</p>\n<p>“Ini persiapan dari Polres juga tadi untuk pos-pos Nataru, memastikan supaya para pemudik itu bisa terlayani dengan baik, kemudian bisa nyaman,” ujar Mas Wiwit sapaan akrab H. Witiarso Utomo.</p>\n<p>Di pasar, kenaikan paling terasa pada cabai. Harganya yang semula Rp35.000 – Rp40.000 kini menyentuh Rp60.000 – Rp70.000. Untuk saat ini, pemerintah daerah memilih fokus menjaga pasokan.</p>\n<p>“Ya kita menjaga pasokan dulu saja, yang penting ini bisa terpenuhi sampai dengan Nataru. Mudah-mudahan nanti setelah Nataru turun kembali, tapi untuk ketersediaan stok masih cukup,” jelasnya.</p>\n<p>Meta, pedagang Pasar Jepara I, menyebut sejumlah komoditas mengalami kenaikan. Beberapa diantaranya adalah bawang merah yang kini dijual Rp35.000, tepung tapioka Rp26.000, dan tomat besar Rp25.000.</p>\n<p>“Namun stok aman, sebelum Natal harga relatif normal. Karena ini berurutan, setelah Natal dan Tahun Baru dilanjut puasa dan Lebaran,” katanya.</p>\n<p>Suasana berbeda tampak di Pelabuhan Kartini. Arus penumpang dan wisatawan masih landai. Menurut Bupati, hal ini dipengaruhi informasi cuaca buruk belakangan ini, walaupun cuaca pada Rabu tergolong cerah. Sementara itu, pusat kerajinan oleh-oleh tetap tertata dan biasanya lebih ramai saat akhir pekan.</p>\n<p>Soal wisata, Witiarso menilai kawasan Pantai Bandengan sudah cukup rapi. Ia juga telah bertemu Petinggi Bandengan untuk membahas pengelolaan pintu masuk pantai, antara Pantai Bandengan dan Pantai Praweyan agar selisih tarifnya tidak terlalu jauh.</p>\n<p>Ia pun mengajak masyarakat menghabiskan libur akhir tahun di Jepara.</p>\n<p>“Silakan berwisata ke Jepara karena Jepara cukup menarik untuk wisatawan, baik di pantainya maupun di gunungnya kita cukup komplit. Mudah-mudahan banyak berlibur ke Kabupaten Jepara,” pungkasnya.</p>\n<p>Pembaca: 246</p>",
+    "published_at": "2026-12-23T00:00:00",
+    "processed_at": "2026-12-27T04:44:12.792036"
+  },
+  {
+    "versi": 3,
+    "id": "2312039c7085",
+    "lokasi": "Jepara",
+    "status": "terbit",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/jepara-siapkan-langkah-menuju-swasti-saba-wistara-2027-pengurus-kabupaten-kota-sehat-dilantik/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/33974681-eb1f-4238-9992-e11425d89e6b.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/b510ef8e-7f41-45a8-85fb-0f537f9878b0-1024x682.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/d1d04f09-198c-4dd9-826f-09484f93cc17-1024x682.jpeg"
+    ],
+    "seo_title": "Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik",
+    "meta_description": "Pemerintah Kabupaten Jepara mulai memperkuat koordinasi dan komitmen lintas sektor dalam mewujudkan lingkungan yang bersih, sehat, aman, dan...",
+    "labels": [
+      "Daerah",
+      "Jawa Tengah",
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "ringkasan": "Pemerintah Kabupaten Jepara mulai memperkuat koordinasi dan komitmen lintas sektor dalam mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Salah satu langkah tersebut dilakukan melalui pelantikan Pengurus Forum Kabupaten Jepara Sehat (FKJS) Periode 2026-2030, di Gedung Shima, Senin (21/12/2026).",
+    "ringkasan_oleh": "kalimat-awal",
+    "image_caption": "Foto: Pemkab Jepara",
+    "image_alt": "Jepara Siapkan Langkah Menuju Swasti Saba Wistara 2027, Pengurus Kabupaten Kota Sehat Dilantik",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Pemerintah Kabupaten Jepara mulai memperkuat koordinasi dan komitmen lintas sektor dalam mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Salah satu langkah tersebut dilakukan melalui pelantikan Pengurus Forum Kabupaten Jepara Sehat (FKJS) Periode 2026-2030, di Gedung Shima, Senin (21/12/2026).</div>\n<p><b>JEPARA, Liputan Kabar Kota</b> — Pemerintah Kabupaten Jepara mulai memperkuat koordinasi dan komitmen lintas sektor dalam mewujudkan lingkungan yang bersih, sehat, aman, dan nyaman bagi masyarakat. Salah satu langkah tersebut dilakukan melalui pelantikan Pengurus Forum Kabupaten Jepara Sehat (FKJS) Periode 2026-2030, di Gedung Shima, Senin (21/12/2026).</p>\n<p>Pelantikan ini menjadi bagian dari upaya mempersiapkan Kabupaten Jepara dalam mengikuti penilaian Kabupaten/Kota Sehat (KKS) dengan target meraih penghargaan Swasti Saba Wistara pada 2027. Keberadaan pengurus diharapkan mampu mengoptimalkan sinergi antara pemerintah daerah, dunia usaha, lembaga masyarakat, dan berbagai pemangku kepentingan dalam mendukung penyelenggaraan Kabupaten Kota Sehat.</p>\n<p>Bupati Jepara H. Witiarso Utomo (Mas Wiwit) menegaskan, membangun Kabupaten Jepara Sehat merupakan tanggung jawab kita bersama. Pembangunan yang dilaksanakan harus benar-benar memberi dampak pada kualitas kehidupan masyarakat.</p>\n<p>Penghargaan adalah pengakuan atas keberhasilan kita dalam penyelenggaraan Kabupaten/Kota Sehat. Tujuan sesungguhnya terwujudnya kesejahteraan dan peningkatan kualitas hidup masyarakat Jepara.</p>\n<p>“Kabupaten Jepara Sehat harus menjadi gerakan pembangunan bersama,”ucap Mas Wiwit.</p>\n<p>Menurut Mas Wiwit, untuk meraih Penghargaan tertinggi dalam penyelenggaraan Kabupaten/Kota Sehat, Swasti Saba Wistara, maka yang harus dilakukan lompatan prestasi. Target ini harus melaksanakan rencana kerja, indikator kinerja, pembagian tanggung jawab, dukungan anggaran, serta pelaksanaan kegiatan yang terukur dan dapat dipertanggungjawabkan.</p>\n<p>Swasti Saba merupakan simbol keberhasilan dalam membangun tata kelola pemerintahan yang kolaboratif, lingkungan berkualitas, serta kehidupan yang lebih sehat dan sejahtera.</p>\n<p>Penghargaan tertinggi hanya akan memiliki makna jika masyarakat merasakan manfaatnya. Mari kita buktikan, bahwa Kabupaten Jepara mampu meraih Swasti Saba Wistara pada 2027,”tegas Mas Wiwit.</p>\n<p>Ketua FKJ Periode 2026-2030, Dwi Susilowati menjelaskan, Kabupaten Jepara pernah mendapatkan penghargaan Swasti Saba Padapa pada 2009, meningkat menjadi Swasti Saba Wiwerda pada 2011, 2013, dan 2015.</p>\n<p>Selanjutnya, pada 2017-2019, kita menjalani proses Kabupaten Open Defecation Free (ODF). Pada 2023, Kabupaten Jepara kembali memperoleh Swasti Saba Wiwerda, sedangkan pada 2025 meraih Swasti Saba Padapa.</p>\n<p>“Kami berharap seluruh pihak dapat bergerak bersama, karena keberhasilan Kabupaten Jepara menuju Swasti Saba Wistara 2027 merupakan tanggung jawab dan hasil kerja bersama.,”terangnya.</p>\n<p>Persiapan menuju Swasti Saba Wistara 2027 juga membutuhkan dukungan data, dokumentasi, inovasi, serta bukti nyata pelaksanaan program di lapangan. Dengan demikian, upaya mewujudkan Kabupaten Jepara yang sehat tidak sekadar untuk memenuhi penilaian, tetapi memberikan manfaat langsung bagi kualitas hidup masyarakat.</p>\n<p>Pemerintah Kabupaten Jepara berharap terbentuknya kepengurusan ini menjadi momentum untuk memperkuat kolaborasi seluruh elemen daerah dalam mewujudkan Jepara yang semakin sehat, bersih, nyaman, dan layak huni.</p>\n<p>Pembaca: 326</p>",
+    "published_at": "2026-12-21T00:00:00",
+    "processed_at": "2026-12-27T04:44:12.866356"
+  },
+  {
+    "versi": 3,
+    "id": "98941066be34",
+    "lokasi": "Jepara",
+    "status": "terbit",
+    "region": "Jepara",
+    "category": "Pemerintahan",
+    "source_url": "https://berita.jepara.go.id/peringatan-hari-ibu-ke-98-di-jepara-seluruh-petugas-perempuan-serukan-ruang-aman-dan-setara/",
+    "source_name": "Pemkab Jepara",
+    "images": [
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/0a7fb329-678e-4285-a628-7a43aa5a0e77.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/28ea21c4-dde2-4d1d-9112-c86140137973-1024x576.jpeg",
+      "https://berita.jepara.go.id/wp-content/uploads/2026/12/ba83bc21-2e49-46ae-966d-0d5c35d8d91c-1024x576.jpeg"
+    ],
+    "seo_title": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan, Serukan Ruang Aman dan Setara",
+    "meta_description": "Upacara peringatan Hari Ibu ke-98, Hari Bela Negara ke-78, serta Hari Kesetiakawanan Sosial Nasional (HKSN) tahun 2026 di Kabupaten Jepara...",
+    "labels": [
+      "Daerah",
+      "Jawa Tengah",
+      "Jepara",
+      "Pemerintahan"
+    ],
+    "ringkasan": "Upacara peringatan Hari Ibu ke-98, Hari Bela Negara ke-78, serta Hari Kesetiakawanan Sosial Nasional (HKSN) tahun 2026 di Kabupaten Jepara berlangsung berbeda dari upacara hari peringatan pada biasanya.",
+    "ringkasan_oleh": "kalimat-awal",
+    "image_caption": "Foto: Pemkab Jepara",
+    "image_alt": "Peringatan Hari Ibu ke-98 di Jepara: Seluruh Petugas Perempuan, Serukan Ruang Aman dan Setara",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Upacara peringatan Hari Ibu ke-98, Hari Bela Negara ke-78, serta Hari Kesetiakawanan Sosial Nasional (HKSN) tahun 2026 di Kabupaten Jepara berlangsung berbeda dari upacara hari peringatan pada biasanya.</div>\n<p><b>JEPARA, Liputan Kabar Kota</b> — Upacara peringatan Hari Ibu ke-98, Hari Bela Negara ke-78, serta Hari Kesetiakawanan Sosial Nasional (HKSN) tahun 2026 di Kabupaten Jepara berlangsung berbeda dari upacara hari peringatan pada biasanya. Dalam upacara yang digelar di Halaman Kantor Sekretariat Daerah (Setda) Jepara pada Selasa (22/12/2026) tersebut, seluruh petugas upacara merupakan perempuan.</p>\n<p>Ketua Tim Penggerak Pemberdayaan dan Kesejahteraan Keluarga (TP PKK) Kabupaten Jepara, Ny. Laila Saidah Witiarso Utomo, bertindak selaku Inspektur Upacara. Turut hadir Ketua Gabungan Organisasi Wanita (GOW) Kabupaten Jepara Ny. Syahnez Danniar Yusuf Hajar, Ketua Bhayangkari Jepara Ny. La Zeta Keris, Kepala Kejaksaan Negeri Jepara Agung Bagus Kade Kusimantara, serta Wakapolres Jepara Kompol Faris Budiman.</p>\n<p>Dalam amanatnya, Ny. Laila Saidah Witiarso Utomo mengingatkan bahwa peringatan Hari Ibu ke-98 berakar dari Kongres Perempuan Indonesia pertama pada 22 Desember 1928. Peristiwa tersebut menjadi tonggak persatuan perempuan dalam memperjuangkan hak pendidikan sekaligus kemajuan bangsa.</p>\n<p>“Semangat perjuangan tersebut terus kita warisi sebagai penghargaan atas kontribusi perempuan dalam perjalanan Indonesia,” ujarnya.</p>\n<p>Ia menjelaskan bahwa tahun ini Hari Ibu mengusung tema “Perempuan Berdaya, Indonesia Berjaya; Menyongsong Indonesia Emas 2045”. Tema tersebut menegaskan pentingnya kesempatan yang setara bagi perempuan untuk berkembang, mandiri, berkarya, dan mengambil peran dalam pembangunan.</p>\n<p>Di Kabupaten Jepara sendiri, kiprah perempuan terlihat luas di berbagai sektor. Perempuan berperan sebagai pendidik dalam keluarga, penggerak KKM, pelaku industri kerajinan, pelestari budaya, tenaga profesional, hingga menjadi pemimpin di berbagai bidang. Potensi dan kontribusi tersebut, lanjut Ny. Laila, harus terus mendapat ruang dan dukungan.</p>\n<p>Meski demikian, ia menekankan bahwa upaya pemberdayaan harus berjalan seiring dengan perlindungan. Berbagai persoalan seperti kekerasan, diskriminasi, dan hambatan lain yang masih dihadapi perempuan serta anak dinilai harus menjadi perhatian bersama.</p>\n<p>“Kita perlu memastikan lingkungan keluarga, tempat kerja, pendidikan, dan masyarakat menjadi tempat yang aman, adil, serta memberikan kesempatan untuk berkembang,” tegasnya.</p>\n<p>Menutup amanatnya, Ny. Laila menyampaikan apresiasi kepada berbagai organisasi perempuan, organisasi kemasyarakatan, dan komunitas yang selama ini hadir menjadi mitra pemberdayaan. Ia pun mengajak seluruh elemen untuk terus memperkuat kerja sama agar perempuan Jepara makin berdaya.</p>\n<p>Pembaca: 434</p>",
+    "published_at": "2026-12-22T00:00:00",
+    "processed_at": "2026-12-27T04:44:12.939983"
   }
 ]
