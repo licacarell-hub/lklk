@@ -30,30 +30,25 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Cache Ollama binary & model (3b fast)
+      - name: Cache model Ollama
         uses: actions/cache@v4
         with:
-          path: |
-            ~/.ollama
-            /usr/local/bin/ollama
-            /usr/local/lib/ollama
-          key: ollama-qwen25-3b-fast-v1
+          path: /home/runner/ollama-models
+          key: ollama-model-qwen25-3b-v2
 
-      - name: Install & Start Ollama (Skip if cached)
+      - name: Pasang dan jalankan Ollama
         env:
+          OLLAMA_MODELS: /home/runner/ollama-models
           OLLAMA_KEEP_ALIVE: "-1"
         run: |
-          if ! command -v ollama > /dev/null 2>&1; then
-            curl -fsSL https://ollama.com/install.sh | sh
-          fi
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
           nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 1 30); do
-            if curl -sf http://127.0.0.1:11434/api/tags > /dev/null; then
-              break
-            fi
+            curl -sf http://127.0.0.1:11434/api/tags > /dev/null && break
             sleep 1
           done
-          ollama list | grep -q "qwen2.5:3b" || ollama pull qwen2.5:3b
+          ollama pull qwen2.5:3b
 
       - name: Run Editorial KEJ & SEO Processor (Indonesia Only)
         env:
@@ -61,15 +56,22 @@ jobs:
           OLLAMA_MODEL: qwen2.5:3b
           BATCH_LIMIT: "6"
         run: |
-          timeout 25m python -u github_editorial_seo.py || echo "[INFO] Batas 25 menit tercapai, menyimpan hasil yang sudah jadi..."
+          code=0
+          timeout 25m python -u github_editorial_seo.py || code=$?
+          if [ "$code" = "124" ]; then echo "[INFO] Batas 25 menit, hasil yang sudah jadi tetap disimpan."; exit 0; fi
+          exit $code
+
+      - name: Log Ollama bila gagal
+        if: failure()
+        run: tail -n 80 /tmp/ollama.log || true
 
       - name: Commit & Push queue.json
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add queue.json gagal.json 2>/dev/null || true
+          for f in queue.json gagal.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && echo "[INFO] Tidak ada perubahan baru." && exit 0
           git commit -m "feat(editorial): auto-process queue.json (Indonesia only)"
-          git pull --rebase -X ours origin main || git rebase --abort || true
+          git pull --rebase origin main
           git push origin main

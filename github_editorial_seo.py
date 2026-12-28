@@ -6,6 +6,8 @@
 import json
 import os
 import re
+import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 
@@ -82,8 +84,11 @@ def call_ollama(prompt, model=None, num_predict=350):
         },
     }).encode("utf-8")
     req = urllib.request.Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        return json.loads(resp.read().decode("utf-8")).get("response", "")
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            return json.loads(resp.read().decode("utf-8")).get("response", "")
+    except urllib.error.HTTPError as e:  # tampilkan penyebab asli dari Ollama
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:500]}") from None
 
 
 def is_indonesia_article(article):
@@ -266,6 +271,7 @@ def pending_articles():
         and fails.get(a["id"], 0) < MAX_GAGAL
         and (a.get("published_at") or "") >= cutoff
     ]
+    pending.sort(key=lambda a: a.get("published_at") or "", reverse=True)  # terbaru dulu
     return pending, queue, fails
 
 
@@ -273,6 +279,11 @@ def main():
     pending, queue, fails = pending_articles()
     batch = pending[:BATCH_LIMIT] if BATCH_LIMIT else pending
     print(f"[INFO] Berita Indonesia belum diringkas: {len(pending)} | Diproses: {len(batch)} | Model: {OLLAMA_MODEL}")
+    if batch:
+        try:
+            call_ollama('Jawab hanya JSON: {"ok": true}', num_predict=20)
+        except Exception as e:
+            sys.exit(f"[ERR] Ollama tidak bisa dipakai, tidak ada berita yang diproses. {e}")
     for n, art in enumerate(batch, 1):
         item = process_article(art)
         if not item:
