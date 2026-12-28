@@ -1166,5 +1166,168 @@
     "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Server SIAK Probolinggo terserang ransomware, menyebabkan Dispendukcapil menghentikan pelayanan kependudukan sejak Kamis (24/12/2026). Gangguan berlanjut hingga Jum’at sore, akhirnya seluruh sistem dikunci. Kepala Dispendukcapil Saniwar mengatakan pihaknya bekerja sama dengan pusat untuk penanganan dan pemulihan sistem.</div>\n<p><b>DRINGU, Liputan Kabar Kota</b> — Pelayanan administrasi kependudukan di Kabupaten Probolinggo mengalami gangguan setelah server Sistem Informasi Administrasi Kependudukan (SIAK) terindikasi terserang virus ransomware sejak Kamis (24/12/2026). Akibat gangguan tersebut, Dinas Kependudukan dan Pencatatan Sipil (Dispendukcapil) Kabupaten Probolinggo terpaksa menghentikan sementara seluruh layanan administrasi kependudukan.</p>\n<p>Pada Jum’at (25/12/2026), pelayanan masih sempat berjalan. Namun, kondisi server semakin terganggu pada Jum’at sore hingga akhirnya seluruh sistem harus dikunci sementara atau lockdown untuk mencegah penyebaran virus.</p>\n<p>Kepala Dispendukcapil Kabupaten Probolinggo Saniwar mengatakan gangguan mulai dirasakan pada Kamis sore. Sebelumnya, sejumlah kabupaten/kota lain dilaporkan telah mengalami serangan serupa karena sistem server kependudukan terhubung dengan pusat melalui Direktorat Jenderal Kependudukan dan Pencatatan Sipil.</p>\n<p>&quot;Sejak Kamis sore mulai terasa gangguannya. Hari Jum’at masih bisa melakukan pelayanan, tetapi Jum’at sorenya sudah tidak bisa karena sistem mengalami kemacetan. Akhirnya seluruh server kami lockdown,&quot; ungkapnya.</p>\n<p>Ia menerangkan setelah gangguan terjadi, pihaknya langsung berkoordinasi dengan pemerintah pusat untuk melakukan penelusuran terhadap sumber masalah. &quot;Bahkan, tim Dispendukcapil tetap bekerja pada Sabtu dan Minggu untuk membantu proses penanganan dan pemulihan system,&quot; jelasnya.</p>\n<p>Menurut Saniwar, penanganan dilakukan dengan melacak satu per satu bagian sistem yang terdampak. Langkah tersebut diperlukan untuk memastikan sumber infeksi diketahui sekaligus mencegah virus menyebar ke perangkat atau server lainnya.</p>\n<p>&quot;Sejak Jum’at sore kami langsung berkoordinasi dengan pusat. Hari Sabtu dan Minggu teman-teman tetap bekerja untuk melakukan tracking dan mencari permasalahan di mana. Kami berupaya supaya virus tersebut tidak menyebar ke bagian lainnya,&quot; terangnya.</p>\n<p>Saniwar menyebut serangan tersebut teridentifikasi sebagai ransomware. Saat ini, tim teknis Dispendukcapil bersama pemerintah pusat masih melakukan proses pelacakan dan pemulihan sistem, termasuk menginstal ulang perangkat penyimpanan atau hard disk yang terdampak. &quot;Perangkat yang sudah melalui proses penanganan dan instalasi ulang akan digunakan kembali setelah dipastikan dapat mendukung operasional sistem dengan aman,&quot; tegasnya.</p>\n<p>Namun, proses penelusuran belum sepenuhnya selesai. Beberapa perangkat server di tingkat kecamatan juga masih memerlukan pemeriksaan lebih lanjut karena belum seluruhnya berhasil dilacak.</p>\n<p>&quot;Yang di Dispendukcapil kami prioritaskan terlebih dahulu. Sementara perangkat yang terdampak di kecamatan masih belum semuanya bisa kami tracking. Ini yang masih menjadi pekerjaan tim,&quot; lanjutnya.</p>\n<p>Akibat penghentian sementara sistem SIAK, seluruh layanan administrasi kependudukan ikut terdampak. &quot;Mulai dari pelayanan Kartu Tanda Penduduk elektronik (KTP-el), Kartu Keluarga (KK) hingga berbagai dokumen kependudukan lainnya belum dapat diproses selama sistem belum kembali normal,&quot; tuturnya.</p>\n<p>Saniwar menegaskan, saat ini pihaknya masih fokus melakukan koordinasi dan pemulihan agar pelayanan kepada masyarakat dapat segera dibuka kembali. &quot;Kami masih terus berkoordinasi dengan pusat dan melakukan tracking terhadap virus tersebut. Pemulihan sistem menjadi prioritas agar seluruh pelayanan administrasi kependudukan bisa kembali berjalan,&quot; pungkasnya. ***</p>",
     "published_at": "2026-12-28T18:20:00",
     "processed_at": "2026-12-28T17:42:02.192430"
+  },
+  {
+    "versi": 3,
+    "id": "bec6898aa12d",
+    "lokasi": "Dringu",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://probolinggokab.go.id/pmi-kabupaten-probolinggo-perkuat-kesiapsiagaan-bencana-lewat-implementasi-sibat-kedungdalem/",
+    "source_name": "Kabupaten Probolinggo",
+    "images": [
+      "https://probolinggokab.go.id/wp-content/uploads/WhatsApp-Image-2026-12-28-at-21.33.492.jpeg",
+      "https://probolinggokab.go.id/wp-content/uploads/WhatsApp-Image-2026-12-28-at-21.33.481-1024x576.jpeg",
+      "https://probolinggokab.go.id/wp-content/uploads/WhatsApp-Image-2026-12-28-at-21.33.491-1024x576.jpeg"
+    ],
+    "seo_title": "PMI Kab. Probolinggo: Perkuat Kesiapsiagaan Bencana Lewat SIBAT Kedungdalem",
+    "meta_description": "PMI Kabupaten Probolinggo melaksanakan kegiatan implementasi Tim Siaga Bencana Berbasis Masyarakat (SIBAT) di Dusun Satriyan, Desa Kedungdalem,...",
+    "labels": [
+      "Nasional",
+      "Dringu",
+      "Bencana"
+    ],
+    "ringkasan": "PMI Kabupaten Probolinggo melaksanakan kegiatan implementasi Tim Siaga Bencana Berbasis Masyarakat (SIBAT) di Dusun Satriyan, Desa Kedungdalem, Kecamatan Dringu. Kegiatan sosialisasi tanggap darurat bencana diharapkan meningkatkan pemahaman warga dan kesiapsiagaan masyarakat. Arif Eko Prasetyo, perangkat Desa Kedungdalem, menyampaikan apresiasi terhadap dukungan PMI dan CSR PT Paiton Energy dalam pembentukan tim SIBAT.",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kabupaten Probolinggo",
+    "image_alt": "PMI Kab. Probolinggo: Perkuat Kesiapsiagaan Bencana Lewat SIBAT Kedungdalem",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> PMI Kabupaten Probolinggo melaksanakan kegiatan implementasi Tim Siaga Bencana Berbasis Masyarakat (SIBAT) di Dusun Satriyan, Desa Kedungdalem, Kecamatan Dringu. Kegiatan sosialisasi tanggap darurat bencana diharapkan meningkatkan pemahaman warga dan kesiapsiagaan masyarakat. Arif Eko Prasetyo, perangkat Desa Kedungdalem, menyampaikan apresiasi terhadap dukungan PMI dan CSR PT Paiton Energy dalam pembentukan tim SIBAT.</div>\n<p><b>DRINGU, Liputan Kabar Kota</b> — Kesiapsiagaan menghadapi bencana perlu dibangun mulai dari lingkungan masyarakat. Untuk memperkuat kemampuan warga dalam menghadapi situasi darurat, Palang Merah Indonesia (PMI) Kabupaten Probolinggo melaksanakan kegiatan implementasi Tim Siaga Bencana Berbasis Masyarakat (SIBAT) di Dusun Satriyan RT 12 RW 09 Desa Kedungdalem Kecamatan Dringu, Senin (28/12/2026).</p>\n<p>Kegiatan tersebut diisi dengan sosialisasi tanggap darurat bencana kepada masyarakat. Melalui edukasi ini, warga diharapkan memahami langkah-langkah yang perlu dilakukan ketika terjadi bencana, sekaligus mengetahui pentingnya kesiapsiagaan dan keterlibatan masyarakat dalam penanganan keadaan darurat.</p>\n<p>Implementasi SIBAT menjadi bagian dari upaya membangun kapasitas masyarakat agar tidak hanya menjadi pihak yang menerima bantuan ketika bencana terjadi, tetapi juga memiliki kemampuan untuk melakukan tindakan awal sesuai kapasitasnya.</p>\n<p>Perangkat Desa Kedungdalem Arif Eko Prasetyo menyampaikan apresiasi kepada PMI dan CSR PT Paiton Energy atas dukungan dalam pembentukan tim SIBAT di desanya. &quot;Kami mengucapkan terima kasih kepada PMI dan CSR PT Paiton Energy. Dengan terbentuknya tim SIBAT di Desa Kedungdalem, kami berharap masyarakat memiliki kesiapan dan dapat terbantu dalam menghadapi situasi tanggap darurat bencana,&quot; ujarnya.</p>\n<p>Menurutnya, keberadaan tim tersebut menjadi dukungan bagi desa dalam meningkatkan kesiapsiagaan warga. &quot;Dengan pembekalan dan pendampingan yang telah diberikan, anggota SIBAT diharapkan mampu berperan dalam membantu masyarakat ketika menghadapi kondisi darurat,&quot; jelasnya.</p>\n<p>Sementara Pengurus PMI Kabupaten Probolinggo Yuliasto Siswiyonadi menjelaskan pembentukan tim SIBAT di Desa Kedungdalem dan Desa Dringu telah dilakukan sejak 2025 melalui dukungan program CSR PT Paiton Energy.</p>\n<p>Khusus di Desa Kedungdalem, sebanyak 15 anggota SIBAT telah mendapatkan pelatihan dan pembinaan dari fasilitator PMI Provinsi Jawa Timur. Pembekalan tersebut menjadi modal bagi anggota tim untuk memahami penanganan kebencanaan dan menjalankan peran di lingkungan masing-masing.</p>\n<p>&quot;Pada 2025, kami sudah membentuk tim SIBAT di Desa Kedungdalem dan Desa Dringu. Sebanyak 15 anggota SIBAT di Kedungdalem juga telah dilatih dan dibina oleh fasilitator PMI Provinsi Jawa Timur, sehingga mereka memiliki bekal yang cukup dalam bidang kebencanaan,&quot; ungkapnya.</p>\n<p>Ia menambahkan, keterlibatan PMI dalam kegiatan kemanusiaan tidak terbatas pada pelayanan donor darah. Organisasi tersebut juga menjalankan berbagai kegiatan sosial, penanggulangan bencana, edukasi kesiapsiagaan dan pemberdayaan masyarakat.</p>\n<p>&quot;Alhamdulillah, PMI dalam kegiatan kemanusiaan memiliki banyak ruang untuk terlibat. Tidak hanya kegiatan donor darah, tetapi juga pendampingan masyarakat dan kesiapsiagaan menghadapi bencana,&quot; terangnya.</p>\n<p>Melalui implementasi SIBAT, PMI Kabupaten Probolinggo berharap kapasitas anggota tim dan kesadaran masyarakat terhadap risiko bencana semakin meningkat. Keberadaan relawan di tingkat desa diharapkan dapat memperkuat respons awal ketika terjadi keadaan darurat, sekaligus mendukung koordinasi dengan pihak terkait.</p>\n<p>Kegiatan di Desa Kedungdalem ini menjadi bagian dari penguatan peran masyarakat dalam penanggulangan bencana. Dengan dukungan pemerintah desa, PMI, mitra CSR dan relawan, kesiapsiagaan diharapkan tumbuh sebagai tanggung jawab bersama. ***</p>",
+    "published_at": "2026-12-28T15:23:00",
+    "processed_at": "2026-12-28T19:45:52.489659"
+  },
+  {
+    "versi": 3,
+    "id": "0fb426acc2f0",
+    "lokasi": "Indonesia",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://palangkaraya.go.id/selamat-hari-natal-2026-tahun-baru-2027/",
+    "source_name": "Kota Palangkaraya",
+    "images": [
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-28-at-14.43.03-240x300-2.jpg"
+    ],
+    "seo_title": "Selamat Natal 2026 & Tahun Baru 2027",
+    "meta_description": "Pemerintah Kota Palangka Raya menyampaikan ucapan Selamat Hari Natal 25 Desember 2026 dan Selamat Tahun Baru 1 Januari 2027 kepada seluruh...",
+    "labels": [
+      "Nasional"
+    ],
+    "ringkasan": "Pemerintah Kota Palangka Raya menyampaikan ucapan Selamat Hari Natal 25 Desember 2026 dan Selamat Tahun Baru 1 Januari 2027 kepada seluruh masyarakat. Momentum perayaan diharapkan membawa damai, kasih, dan harapan baru. BKPSDM juga mengajak ASN untuk meningkatkan kualitas pelayanan publik.",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kota Palangkaraya",
+    "image_alt": "Selamat Natal 2026 & Tahun Baru 2027",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Pemerintah Kota Palangka Raya menyampaikan ucapan Selamat Hari Natal 25 Desember 2026 dan Selamat Tahun Baru 1 Januari 2027 kepada seluruh masyarakat. Momentum perayaan diharapkan membawa damai, kasih, dan harapan baru. BKPSDM juga mengajak ASN untuk meningkatkan kualitas pelayanan publik.</div>\n<p><b>INDONESIA, Liputan Kabar Kota</b> — Palangka Raya – Pemerintah Kota Palangka Raya melalui Badan Kepegawaian dan Pengembangan Sumber Daya Manusia (BKPSDM) Kota Palangka Raya menyampaikan ucapan Selamat Hari Natal, 25 Desember 2026, dan Selamat Tahun Baru 1 Januari 2027 kepada seluruh masyarakat yang merayakan.</p>\n<p>Momentum perayaan Natal diharapkan senantiasa membawa damai, sukacita, kasih, kebahagiaan, serta harapan baru bagi seluruh masyarakat. Nilai-nilai Natal juga menjadi pengingat pentingnya menjaga kerukunan, toleransi, dan persaudaraan dalam kehidupan bermasyarakat.</p>\n<p>Memasuki Tahun Baru 2027, diharapkan menjadi momentum untuk mempererat persaudaraan, memperkuat kebersamaan, serta menumbuhkan semangat baru dalam menjalankan tugas dan pengabdian kepada masyarakat.</p>\n<p>BKPSDM Kota Palangka Raya juga mengajak seluruh Aparatur Sipil Negara (ASN) untuk terus meningkatkan semangat kerja, profesionalisme, integritas, dan kualitas pelayanan publik demi mendukung pembangunan daerah.</p>\n<p>Melalui semangat Natal dan Tahun Baru, diharapkan tercipta kebersamaan dan optimisme dalam mewujudkan Kota Palangka Raya yang semakin maju, sejahtera, dan harmonis.</p>\n<p>Damai Natal, Semangat Baru, Palangka Raya Semakin KEREN!</p>",
+    "published_at": "2026-12-28T14:54:08",
+    "processed_at": "2026-12-28T19:46:03.164221"
+  },
+  {
+    "versi": 3,
+    "id": "95108a02a1a1",
+    "lokasi": "Indonesia",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://palangkaraya.go.id/selamat-hari-ibu-22-desember-2026/",
+    "source_name": "Kota Palangkaraya",
+    "images": [
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-28-at-14.43.04-240x300-2.jpg"
+    ],
+    "seo_title": "SELAMAT HARI IBU 22 DESEMBER 2026",
+    "meta_description": "Dalam rangka memperingati Hari Ibu 22 Desember 2026, Palangka Raya menyampaikan ucapan selamat dan apresiasi kepada perempuan yang berperan dalam...",
+    "labels": [
+      "Nasional"
+    ],
+    "ringkasan": "Dalam rangka memperingati Hari Ibu 22 Desember 2026, Palangka Raya menyampaikan ucapan selamat dan apresiasi kepada perempuan yang berperan dalam keluarga, masyarakat, dan bangsa. Perempuan memiliki peran strategis dalam membangun Indonesia, dan peringatan ini mengingatkan pentingnya pemberdayaan perempuan.",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kota Palangkaraya",
+    "image_alt": "SELAMAT HARI IBU 22 DESEMBER 2026",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Dalam rangka memperingati Hari Ibu 22 Desember 2026, Palangka Raya menyampaikan ucapan selamat dan apresiasi kepada perempuan yang berperan dalam keluarga, masyarakat, dan bangsa. Perempuan memiliki peran strategis dalam membangun Indonesia, dan peringatan ini mengingatkan pentingnya pemberdayaan perempuan.</div>\n<p><b>INDONESIA, Liputan Kabar Kota</b> — Palangka Raya – Dalam rangka memperingati Hari Ibu yang jatuh pada 22 Desember 2026, disampaikan ucapan selamat dan apresiasi kepada seluruh perempuan hebat dan luar biasa atas peran, dedikasi, serta kontribusinya dalam kehidupan keluarga, masyarakat, dan bangsa.</p>\n<p>Hari Ibu menjadi momentum penting untuk mengenang dan menghargai kasih sayang, ketulusan, serta pengorbanan perempuan yang senantiasa menjadi sumber inspirasi dan kekuatan dalam berbagai aspek kehidupan.</p>\n<p>Perempuan memiliki peran strategis dalam membangun keluarga yang kuat, menciptakan lingkungan masyarakat yang harmonis, serta turut berkontribusi dalam pembangunan bangsa. Dengan semangat, kemampuan, dan dedikasi yang dimiliki, perempuan terus menunjukkan peran penting dalam mewujudkan Indonesia yang lebih maju.</p>\n<p>Peringatan Hari Ibu tahun ini juga menjadi pengingat bahwa pemberdayaan perempuan merupakan bagian penting dalam menciptakan sumber daya manusia yang berkualitas, berdaya saing, dan berkontribusi bagi kemajuan bangsa.</p>\n<p>Melalui momentum ini, mari terus memberikan penghargaan dan dukungan terhadap setiap perempuan agar semakin berdaya, mandiri, dan memiliki kesempatan yang setara untuk berkarya serta memberikan kontribusi terbaik.</p>\n<p>Perempuan Berdaya, Indonesia Maju.</p>\n<p>Selamat Hari Ibu, 22 Desember 2026!</p>",
+    "published_at": "2026-12-28T14:51:36",
+    "processed_at": "2026-12-28T19:46:23.927783"
+  },
+  {
+    "versi": 3,
+    "id": "c2938265ed6b",
+    "lokasi": "Indonesia",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://palangkaraya.go.id/pengelolaan-sampah-jadi-prioritas/",
+    "source_name": "Kota Palangkaraya",
+    "images": [
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-12.24.29-PM-scaled-2-1024x683-1-845x321.jpg",
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-12.24.29-PM-scaled-2-1024x683-2.jpg"
+    ],
+    "seo_title": "Pengelolaan Sampah Jadi Prioritas",
+    "meta_description": "Wali Kota Palangka Raya, Fairid Naparin, menyerahkan hadiah Kampung Keren dan Sekolah Berseri kepada pemenang lomba di Palangka Raya. Pengelolaan...",
+    "labels": [
+      "Nasional",
+      "Lingkungan",
+      "Pendidikan"
+    ],
+    "ringkasan": "Wali Kota Palangka Raya, Fairid Naparin, menyerahkan hadiah Kampung Keren dan Sekolah Berseri kepada pemenang lomba di Palangka Raya. Pengelolaan sampah menjadi prioritas dalam upaya mewujudkan kota bersih.",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kota Palangkaraya",
+    "image_alt": "Pengelolaan Sampah Jadi Prioritas",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Wali Kota Palangka Raya, Fairid Naparin, menyerahkan hadiah Kampung Keren dan Sekolah Berseri kepada pemenang lomba di Palangka Raya. Pengelolaan sampah menjadi prioritas dalam upaya mewujudkan kota bersih.</div>\n<p><b>INDONESIA, Liputan Kabar Kota</b> — Pengelolaan Sampah Jadi Prioritas Wali Kota Palangka Raya, Fairid Naparin bersama Wakil Wali Kota Palangka Raya, Achmad Zaini usai menyerahkan hadiah kepada para pemenang lomba Kampung Keren dan Sekolah Berseri Tahun 2026, di Aula Peteng Karuhei II, Palangka Raya, Selasa (22/12). Wali Kota Serahkan Hadiah Kampung Keren dan Sekolah Berseri PALANGKA RAYA, Kaltengonline.com – …</p>\n<p>Sumber: Web Resmi DLH Kota Palangka Raya</p>\n<p>683 1024 doramey doramey2026-12-28 14:42:092026-12-28 22:02:08Pengelolaan Sampah Jadi Prioritas</p>",
+    "published_at": "2026-12-28T14:42:09",
+    "processed_at": "2026-12-28T19:46:38.849728"
+  },
+  {
+    "versi": 3,
+    "id": "69ba28971a46",
+    "lokasi": "Indonesia",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://palangkaraya.go.id/pengelolaan-sampah-jadi-prioritas-fairid-dorong-kampung-keren-dan-sekolah-berseri-berkelanjutan/",
+    "source_name": "Kota Palangkaraya",
+    "images": [
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-12.24.29-PM-scaled-2-1024x683-3-845x321.jpg",
+      "https://palangkaraya.go.id/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-12.24.29-PM-scaled-2-1024x683-4.jpg"
+    ],
+    "seo_title": "Pengelolaan Sampah Jadi Prioritas Fairid Dorong Kampung Keren dan Sekolah Berseri Berkelanjutan",
+    "meta_description": "Wali Kota Palangkaraya Fairid Naparin menyerahkan hadiah kepada para pemenang lomba Kampung Keren dan Sekolah Berseri di Aula Peteng Karuhei II,...",
+    "labels": [
+      "Nasional",
+      "Pendidikan",
+      "Lingkungan"
+    ],
+    "ringkasan": "Wali Kota Palangkaraya Fairid Naparin menyerahkan hadiah kepada para pemenang lomba Kampung Keren dan Sekolah Berseri di Aula Peteng Karuhei II, Selasa (22/12/2026). Upaya ini menekankan pentingnya pengelolaan sampah untuk kesejahteraan masyarakat dan lingkungan.",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kota Palangkaraya",
+    "image_alt": "Pengelolaan Sampah Jadi Prioritas Fairid Dorong Kampung Keren dan Sekolah Berseri Berkelanjutan",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Wali Kota Palangkaraya Fairid Naparin menyerahkan hadiah kepada para pemenang lomba Kampung Keren dan Sekolah Berseri di Aula Peteng Karuhei II, Selasa (22/12/2026). Upaya ini menekankan pentingnya pengelolaan sampah untuk kesejahteraan masyarakat dan lingkungan.</div>\n<p><b>INDONESIA, Liputan Kabar Kota</b> — Pengelolaan Sampah Jadi Prioritas, Fairid Dorong Kampung Keren dan Sekolah Berseri Berkelanjutan Wali Kota Palangka Raya Fairid Naparin bersama Wakil Wali Kota Palangka Raya Achmad Zaini usai menyerahkan hadiah kepada para pemenang lomba Kampung Keren dan Sekolah Berseri Tahun 2026 di Aula Peteng Karuhei II, Selasa (22/12/2026).(Kamila/Kalteng Pos) PALANGKA RAYA – Penanganan …</p>\n<p>Sumber: Web Resmi DLH Kota Palangka Raya</p>\n<p>683 1024 doramey doramey2026-12-28 14:36:032026-12-28 22:02:12Pengelolaan Sampah Jadi Prioritas Fairid Dorong Kampung Keren Dan Sekolah Berseri Berkelanjutan</p>",
+    "published_at": "2026-12-28T14:36:03",
+    "processed_at": "2026-12-28T19:46:57.760820"
+  },
+  {
+    "versi": 3,
+    "id": "4f4038df05f2",
+    "lokasi": "Diskominfo Kepri",
+    "status": "terbit",
+    "region": "Indonesia",
+    "category": "Berita",
+    "source_url": "https://kepriprov.go.id/berita/pemprov-kepri/peringati-hksn-2026-gubernur-ansar-salurkan-2820-paket-sembako-untuk-masyarakat-tanjungpinang",
+    "source_name": "Kepulauan Riau",
+    "images": [
+      "https://cms.kepriprov.go.id/api/files/uploads/2026/12/877a1ad9-7790-4530-a98d-ae8a847af8c5.jpeg"
+    ],
+    "seo_title": "Gubernur Ansar Salurkan 2.820 Paket Sembako ke Tanjungpinang",
+    "meta_description": "Gubernur Kepulauan Riau Ansar Ahmad menyerahkan 2.820 paket sembako kepada masyarakat Kota Tanjungpinang, sebagai bagian dari komitmen Pemprov...",
+    "labels": [
+      "Nasional",
+      "Diskominfo Kepri",
+      "Ekonomi",
+      "Pemerintahan"
+    ],
+    "ringkasan": "Gubernur Kepulauan Riau Ansar Ahmad menyerahkan 2.820 paket sembako kepada masyarakat Kota Tanjungpinang, sebagai bagian dari komitmen Pemprov Kepri dalam membantu masyarakat. Penyerahan dilakukan secara simbolis di Kecamatan Tanjungpinang Timur, Senin (28/12/2026).",
+    "ringkasan_oleh": "ollama",
+    "image_caption": "Foto: Kepulauan Riau",
+    "image_alt": "Gubernur Ansar Salurkan 2.820 Paket Sembako ke Tanjungpinang",
+    "article_html": "<div style=\"border-left:4px solid #c00;background:#f6f6f6;color:#222;padding:10px 14px;margin:0 0 18px 0;\"><b>Ringkasan Berita:</b> Gubernur Kepulauan Riau Ansar Ahmad menyerahkan 2.820 paket sembako kepada masyarakat Kota Tanjungpinang, sebagai bagian dari komitmen Pemprov Kepri dalam membantu masyarakat. Penyerahan dilakukan secara simbolis di Kecamatan Tanjungpinang Timur, Senin (28/12/2026).</div>\n<p><b>DISKOMINFO KEPRI, Liputan Kabar Kota</b> — Memperingati Hari Kesetiakawanan Sosial Nasional (HKSN) 2026, Gubernur Kepulauan Riau Ansar Ahmad menyerahkan sebanyak 2.820 paket sembako kepada masyarakat Kota Tanjungpinang. Bantuan tersebut merupakan bagian dari komitmen Pemerintah Provinsi Kepulauan Riau dalam memperkuat kepedulian sosial dan membantu meringankan beban masyarakat.</p>\n<p>Penyerahan bantuan secara simbolis dilaksanakan bersamaan dengan penyerahan berbagai bantuan Pemerintah Provinsi Kepri Tahun 2026, termasuk bantuan jaminan sosial BPJS Ketenagakerjaan dan bantuan penyambungan jaringan listrik bagi masyarakat. Kegiatan berlangsung di Halaman Kantor Camat Tanjungpinang Timur, Senin (28/12/2026) sore.</p>\n<p>Dalam sambutannya, Ansar menyampaikan bahwa pada peringatan HKSN tahun ini, Pemerintah Provinsi Kepri menyiapkan sebanyak 9.000 paket sembako yang akan disalurkan kepada masyarakat di seluruh kabupaten dan kota se-Kepri.</p>\n<p>&quot;Dari jumlah tersebut, Kota Tanjungpinang mendapatkan alokasi sebanyak 2.820 paket sembako. Sementara itu, untuk penyerahan secara simbolis hari ini di Kecamatan Tanjungpinang Timur, kita salurkan sebanyak 350 paket,&quot; ujar Ansar.</p>\n<p>Adapun paket sembako yang diberikan terdiri atas beras, gula, minyak goreng, tepung terigu, dan susu kental manis.</p>\n<p>&quot;Semoga bantuan ini dapat bermanfaat bagi bapak dan ibu semua. Pemerintah Provinsi Kepri akan terus berupaya memaksimalkan anggaran yang terbatas untuk memberikan manfaat sebesar-besarnya bagi masyarakat, khususnya di Kota Tanjungpinang,&quot; ujarnya.</p>\n<p>Selain bantuan sembako, Ansar juga menyerahkan secara simbolis bantuan perlindungan jaminan sosial melalui BPJS Ketenagakerjaan kepada nelayan, petani, dan pengemudi ojek daring, serta bantuan penyambungan jaringan listrik bagi masyarakat yang membutuhkan.</p>\n<p>Ansar menjelaskan, kedua jenis bantuan tersebut merupakan bagian dari program strategis Pemerintah Provinsi Kepri. Program perlindungan BPJS Ketenagakerjaan telah dilaksanakan sejak dua tahun terakhir dengan menyasar sekitar 31 ribu nelayan dan petani di Kepri.</p>\n<p>Pada tahun ini, cakupan program tersebut diperluas dengan memberikan perlindungan BPJS Ketenagakerjaan kepada 950 pengemudi ojek daring di seluruh Kepri.</p>\n<p>&quot;Untuk Kota Tanjungpinang, bantuan ini diberikan kepada 230 pengemudi ojek daring dan pengemudi becak,&quot; jelasnya.</p>\n<p>Sementara itu, bantuan penyambungan jaringan listrik merupakan bagian dari program Kepri Terang. Hingga saat ini, sebanyak 16.577 rumah tangga telah menerima manfaat program tersebut, termasuk 350 rumah tangga di Kota Tanjungpinang.</p>\n<p>&quot;Program ini kita hadirkan agar masyarakat yang belum menikmati akses listrik dapat memperoleh penerangan dan merasakan manfaat pembangunan secara merata,&quot; ungkap Ansar.</p>\n<p>Pada kesempatan yang sama, Gubernur Ansar juga menyerahkan berbagai bantuan dan dukungan pembangunan Pemerintah Provinsi Kepri untuk Kota Tanjungpinang sepanjang tahun 2026.</p>\n<p>Bantuan tersebut meliputi hibah kepada Badan Kontak Majelis Taklim (BKMT), pengurus masjid, guru Taman Pendidikan Al-Qur&#x27;an (TPQ), serta imam masjid. Selain itu, terdapat beasiswa bagi mahasiswa jenjang S1 dan S2, bantuan bubuk ketam dan mesin diesel bagi nelayan, serta bantuan transportasi laut bagi siswa.</p>\n<p>Dukungan lainnya berupa hibah sarana dan prasarana kesehatan, pembangunan jalan, insentif bagi camat dan lurah, insentif RT/RW, hibah posyandu, rumah ibadah, serta bantuan kepada BPBD.</p>\n<p>Di bidang pembangunan infrastruktur, sejumlah kegiatan juga dilaksanakan, di antaranya normalisasi sungai dan jalan, rehabilitasi pagar Gedung Daerah dan RSUD Tanjungpinang, pengecatan Masjid Dompak, revitalisasi Kepri Expo, pengadaan lampu taman Gurindam XII, pembangunan Monumen dan Museum Bahasa di Pulau Penyengat, pemasangan lampu di Jembatan Dompak, peningkatan dan pemeliharaan jalan, revitalisasi gedung dan fasilitas Asrama Haji, serta pembangunan semenisasi jalan di Kota Tanjungpinang.</p>\n<p>&quot;Masih banyak pembangunan yang telah kita laksanakan sepanjang tahun 2026. Ke depan, Pemerintah Provinsi Kepri akan terus memperkuat kolaborasi dengan Pemerintah Kota Tanjungpinang untuk melaksanakan berbagai pembangunan dan memperindah wajah kota ini,&quot; tegas Ansar.</p>\n<p>Sementara itu, Wali Kota Tanjungpinang Lis Darmansyah menyampaikan apresiasi dan terima kasih kepada Pemerintah Provinsi Kepri atas berbagai bantuan dan dukungan yang telah diberikan, baik secara langsung kepada masyarakat maupun untuk pembangunan Kota Tanjungpinang.</p>\n<p>&quot;Semoga bantuan yang diberikan ini dapat bermanfaat dan berguna bagi masyarakat, terutama di tengah kondisi ekonomi saat ini,&quot; ujar Lis.</p>\n<p>Turut hadir dalam kegiatan tersebut Camat Tanjungpinang Timur Najib Agus Setia Budi, Kepala Dinas Sosial Provinsi Kepri Mahadi Rahman, Kepala Badan Kesbangpol Kepri Muhammad Ikhsan, Kepala Dinas KP2KH Kepri Rika Azmi, Kepala Pelaksana BPBD Kepri Aludin Andi, Kepala Biro Kesra Kepri Sudianto, Kepala Biro Umum Pemprov Kepri Endri Joko Satrio, Kepala Dinas ESDM Kepri Darwin, Kepala Dinas Kelautan dan Perikanan Kepri Said Sudrajat, Staf Khusus Gubernur Suyono Saeran, serta perwakilan Kepala Cabang BPJS Ketenagakerjaan Tanjungpinang Rido. (va)</p>",
+    "published_at": "2026-12-28T13:22:55.427000",
+    "processed_at": "2026-12-28T19:47:09.992420"
   }
 ]
